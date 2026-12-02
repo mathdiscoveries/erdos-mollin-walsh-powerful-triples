@@ -1,0 +1,260 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Structural exclusions, polynomial Wronskian barriers, and power-of-two bounds for the Erdős–Mollin–Walsh conjecture"
+  description: "The Erdős–Mollin–Walsh Conjecture (#364) asserts no natural n >= 2 makes n - 1, n, n + 1 all powerful (positive integers m where p^2 | m for every prime p | m). This pure-kernel Lean 4 package formalizes 58 compared theorems (32 main, 26 supporting; 57 unconditional, 1 assuming CatalanHypothesis; standard axioms only): polynomial Wronskian barriers (general bound attained at (4, 3), odd-degree at (7, 6)), degree {1, 2, 3, 5} exclusions, k <= 3 AP bounds; canonical a^2 b^3 uniqueness, mod-8 outer-kernel split, adjacent-square and Catalan-conditional pure-power exclusions; a least triple center cannot be z^(2k) (k >= 2), and for powerful w (r >= 2 or 2 | w) a triple at 4^r w^2 descends to 2^r w; Chebyshev-Jacobi, cube-middle FLT(3), and 54-digit LTE divisor L forcing a >= L and 2^a > 10^(7.08 x 10^52) for any power-of-two triple center; Wing-1 T_{d'}(T_1) > 10^23 for admissible parameters (d > 250,000), n <= 10^6 and fourth-power z^4 <= 10^{12} exclusions, ABC exclusions, Hensel stabilization for k >= 2, and CRT density through P = 997. https://mathdiscoveries.org/results/erdos-mollin-walsh-powerful-triples"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D41", "11D09", "11N32"]
+
+sources:
+  - title: "Structural exclusions, polynomial Wronskian barriers, and power-of-two bounds for the Erdős–Mollin–Walsh conjecture"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/erdos-mollin-walsh-powerful-triples"
+    type: other
+    location: "https://mathdiscoveries.org/results/erdos-mollin-walsh-powerful-triples"
+    relationship: other
+    author_endorsement: participated
+    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Problems and results on number theoretic properties of consecutive integers and related questions"
+    authors:
+      - "Paul Erdős"
+    type: paper
+    location: "Proc. Fifth Manitoba Conf. Numerical Math. (1976), 25-44"
+    relationship: background
+    note: "Poses Erdős Problem #364 on consecutive powerful triples."
+  - title: "Occurrences of consecutive odd powerful numbers"
+    authors:
+      - "W. A. Sentance"
+    type: paper
+    location: "Amer. Math. Monthly 88 (1981), no. 4, 272-274"
+    relationship: background
+    note: "Classical Pell characterization of consecutive odd powerful numbers."
+  - title: "Polynomial identities and Hauptmoduln"
+    authors:
+      - "W. W. Stothers"
+    type: paper
+    location: "Quart. J. Math. Oxford Ser. (2) 32 (1981), 349-370"
+    relationship: independently-proves
+    note: "Function-field ABC inequality; polynomial constant-shift impossibility (a consequence of Stothers-Mason) is independently proved in no_two_powerful_constant_shifts."
+  - title: "Diophantine Equations over Function Fields"
+    authors:
+      - "R. C. Mason"
+    type: book
+    location: "LMS Lecture Note Series 96, Cambridge Univ. Press (1984)"
+    relationship: background
+    note: "Mason-Stothers polynomial ABC theorem background."
+  - title: "A note on powerful numbers, quadratic fields and the Pellian"
+    authors:
+      - "R. A. Mollin"
+      - "P. G. Walsh"
+    type: paper
+    location: "C. R. Math. Rep. Acad. Sci. Canada 8 (1986), no. 2, 109-114"
+    relationship: background
+    note: "Formulates the Erdős–Mollin–Walsh conjecture and Pell reduction."
+  - title: "Zur Theorie der Gleichung x^2 + 1 = D y^4"
+    authors:
+      - "W. Ljunggren"
+    type: paper
+    location: "Avh. Norske Vid. Akad. Oslo I (1942), no. 5, 1-27"
+    relationship: background
+    note: "Classical square-Pell literature context for Chebyshev-Jacobi obstructions."
+  - title: "The Diophantine equation x^4 - D y^2 = 1 II"
+    authors:
+      - "J. H. E. Cohn"
+    type: paper
+    location: "Acta Arith. 78 (1997), no. 4, 401-403"
+    relationship: background
+    note: "Classical square-Pell literature context."
+  - title: "The Diophantine equation b^2 X^4 - d Y^2 = 1"
+    authors:
+      - "M. A. Bennett"
+      - "P. G. Walsh"
+    id: "https://doi.org/10.1090/S0002-9939-99-05041-8"
+    type: paper
+    location: "Proc. Amer. Math. Soc. 127 (1999), no. 12, 3481-3491"
+    relationship: background
+    note: "Classical square-Pell literature context."
+  - title: "Primary cyclotomic units and a proof of Catalan's conjecture"
+    authors:
+      - "Preda Mihăilescu"
+    id: "https://doi.org/10.1515/crll.2004.048"
+    type: paper
+    location: "J. Reine Angew. Math. 572 (2004), 167-195"
+    relationship: background
+    note: "Theorem stated explicitly as CatalanHypothesis in no_adjacent_pure_powers_of_catalan_elim."
+  - title: "Three-term arithmetic progressions of consecutive powerful numbers"
+    authors:
+      - "Wouter van Doorn"
+    id: "https://arxiv.org/abs/2605.06697"
+    type: paper
+    location: "arXiv:2605.06697 (2026)"
+    relationship: background
+    note: "Integer 3-APs of powerful numbers context for the polynomial Wronskian barrier."
+  - title: "Triples of Consecutive Powerful Numbers: Pell Addresses, a Height Inequality, and Witnesses"
+    authors:
+      - "Berkay Yüksel Sayim"
+    id: "https://doi.org/10.5281/zenodo.23271948"
+    type: paper
+    location: "Zenodo 10.5281/zenodo.23271948 (Oct. 2026)"
+    relationship: background
+    note: "Preprint on triples of consecutive powerful numbers, Pell addresses, height inequalities, and witnesses; primary text verified and credited in the companion paper."
+
+related_formalizations: []
+
+status:
+  scope: "Lean 4 + Mathlib formalization of 58 compared theorems, comprising 32 main and 26 supporting (58/58 compared in Challenge.lean/comparator.json; erratum: frozen Challenge.lean header synopsis writes '58 compared main theorems'), with 172 declarations separately axiom-checked in Verify.lean (9 .lean files, 6,421 lines, zero sorry in the proof implementation excluding the 58 specification placeholders in Challenge.lean, zero native_decide, standard axioms only). 57 compared theorems are unconditional and 1 (no_adjacent_pure_powers_of_catalan_elim) takes CatalanHypothesis (Mihăilescu 2004) explicitly; general Erdős #364 remains open."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI research systems"
+      tool_setup: "AI research systems."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud and local compute"
+      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "Of the 58 compared theorems (32 main, 26 supporting), 57 are proved unconditionally in pure-kernel Lean 4 and 1 (no_adjacent_pure_powers_of_catalan_elim) takes CatalanHypothesis (Mihăilescu 2004) as an explicit Prop hypothesis. Positive-solution generation from the fundamental Pell solution (Sentance 1981; Mollin & Walsh 1986) is cited separately outside the compared package: the compared theorems take their Pell/Chebyshev parameters explicitly, and the package does not compare a proof of fundamental-solution generation or its identification with the chebT and chebU recurrences. Bundled external zero-float Python computations certified in m1_receipt.json (D_max = 250,000 CF Pell scan covering 25,334 squarefree kernels d = 7 mod 8, 10^{11} two-wing sieve checking 102,944 survivors, 18-kernel multi-witness ladders, and 17-prime 54-digit LTE cross-check) are documented separately in BARRIERS.md outside this Lean kernel package."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review systems"
+  notes: "Checked via ErdosMollinWalsh/Verify.lean (172 declarations axiom-checked) and ErdosMollinWalsh/Sanity.lean (84 public theorems: 49 non-vacuity witnesses plus 35 definition tests covering 13 of 14 public definitions; zero sorry in the proof implementation excluding the 58 specification placeholders in Challenge.lean, zero native_decide, standard axioms only). Mechanical statement comparison matched all 58/58 theorems; no Palomar registry submission has been made yet. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "ErdosMollinWalsh"
+  theorems:
+    - name: "isPowerfulPoly_iff_forall_irreducible_sq_dvd"
+      informal: "Over an algebraically closed field K, IsPowerfulPoly F holds iff F != 0 and every irreducible factor q of F in K[X] satisfies q^2 | F."
+    - name: "isPowerfulPoly_map_algebraMap_iff"
+      informal: "Characteristic-0 base change: for a field K of characteristic 0 and algebraically closed extension L/K, F mapped to L[X] is IsPowerfulPoly iff F != 0 and every irreducible factor q of F in K[X] satisfies q^2 | F."
+    - name: "isPowerfulPoly_map_intCast_iff_primitive_sq_dvd"
+      informal: "Gauss-lemma characterization: F : Z[X] mapped to C[X] is IsPowerfulPoly iff F != 0 and every primitive irreducible factor q of F in Z[X] satisfies q^2 | F."
+    - name: "no_two_powerful_constant_shifts"
+      informal: "Over an algebraically closed field K of characteristic 0, no non-constant polynomial P (1 <= deg P) has two distinct constant shifts P + c1, P + c2 both powerful."
+    - name: "no_powerful_consecutive_poly"
+      informal: "Over an algebraically closed field K of characteristic 0, no non-constant polynomial P (1 <= deg P) makes (P - 1, P, P + 1) simultaneously powerful."
+    - name: "no_powerful_consecutive_int_poly"
+      informal: "No non-constant integer polynomial P (1 <= deg P) makes P - 1 and P + 1 simultaneously powerful in C[X]."
+    - name: "no_powerful_triple_int_poly"
+      informal: "No non-constant integer polynomial P (1 <= deg P) makes (P - 1, P, P + 1) simultaneously powerful in C[X]."
+    - name: "wronskian_coprime_powerful_3ap_bound"
+      informal: "Over an algebraically closed field K of characteristic 0, with IsCoprime P Delta, Delta != 0, deg Delta < deg P, and P - Delta, P, P + Delta all powerful, 3 * ceil(deg P / 2) <= deg P + deg Delta - 1."
+    - name: "wronskian_coprime_powerful_3ap_deg_delta"
+      informal: "Over an algebraically closed field K of characteristic 0, with IsCoprime P Delta, Delta != 0, deg Delta < deg P, and P - Delta, P, P + Delta all powerful, ceil(deg P / 2) + 1 <= deg Delta."
+    - name: "wronskian_coprime_powerful_3ap_odd_deg_delta"
+      informal: "Over an algebraically closed field K of characteristic 0, with IsCoprime P Delta, Delta != 0, deg Delta < deg P, deg P odd, and P - Delta, P, P + Delta all powerful, ceil(deg P / 2) + 2 <= deg Delta."
+    - name: "no_coprime_powerful_3ap_deg_1_2_3_5"
+      informal: "Over an algebraically closed field K of characteristic 0, with IsCoprime P Delta, Delta != 0, deg Delta < deg P, and deg P in {1, 2, 3, 5}, P - Delta, P, and P + Delta are not simultaneously powerful."
+    - name: "wronskian_coprime_powerful_kap_le_three"
+      informal: "Over an algebraically closed field K of characteristic 0, with IsCoprime P Delta, Delta != 0, and deg Delta < deg P, if P + j*Delta is powerful for all j < k, then k <= 3."
+    - name: "no_four_term_coprime_powerful_poly_ap"
+      informal: "Over an algebraically closed field K of characteristic 0, with IsCoprime P Delta, Delta != 0, and deg Delta < deg P, at least one of the four shifts P + j*Delta (j < 4) fails to be powerful."
+    - name: "wronskian_P_4_3_Delta_4_3"
+      informal: "Exact Wronskian identity Delta_4_3 * P_4_3' - Delta_4_3' * P_4_3 = 4*(X^2 + 1)*(X^2 - 2*X - 1)*(X^2 + 2*X - 1) in Z[X]."
+    - name: "sharp_4_3_wronskian_witness_exact"
+      informal: "Certification of the extremal (4, 3) coprime powerful polynomial 3-AP witness (PC - DC, PC, PC + DC) over C[X] attaining the general degree bound."
+    - name: "isPowerful_iff_exists_sq_mul_cube_squarefree"
+      informal: "Canonical representation: a natural m is powerful iff m = a^2 * b^3 with natural a, b >= 1 and b squarefree."
+    - name: "sq_mul_cube_squarefree_unique"
+      informal: "Uniqueness of the canonical (a, b) decomposition m = a^2 * b^3 with natural a, b >= 1 and b squarefree."
+    - name: "no_powerfulTriple_not_four_dvd"
+      informal: "No natural n not divisible by 4 is a powerful-triple center."
+    - name: "outer_powerful_mod8_split"
+      informal: "Unconditional mod-8 outer-kernel split (Case A: 8 | n, b_m = 7, b_p = 1 mod 8; Case B: n = 4 mod 8, b_m = 3, b_p = 5 mod 8, composite >= 15) for n >= 4 with 4 | n and canonical outer decompositions of n +/- 1."
+    - name: "no_even_power_pred_powerfulTriple"
+      informal: "No natural n with n - 1 = y^(2*r) (r >= 1) is a powerful-triple center."
+    - name: "no_adjacent_squares_powerfulTriple"
+      informal: "Unconditional exclusion of adjacent squares (n - 1, n) or (n, n + 1) inside a powerful triple."
+    - name: "no_adjacent_pure_powers_of_catalan_elim"
+      informal: "Exclusion of adjacent pure powers inside a powerful triple assuming CatalanHypothesis (Mihăilescu 2004)."
+    - name: "no_squared_powerfulTriple_of_not_smaller"
+      informal: "Squared-powerful descent: for powerful m, a powerful triple at m^2 forces a strictly smaller triple at m with 4 | m, 4 <= m, and m^2 + 1 powerful."
+    - name: "no_minimal_powerfulTriple_even_power"
+      informal: "Unconditional least-center exclusion: a least powerful-triple center cannot equal z^(2*k) with k >= 2."
+    - name: "isPowerful_and_four_dvd_two_pow_mul_iff"
+      informal: "Exact necessary and sufficient condition (2 <= r or 2 | w) for 2^r * w to be powerful and divisible by 4 when w is powerful."
+    - name: "no_four_pow_mul_sq_powerfulTriple_of_not_smaller"
+      informal: "Exact 4^r * w^2 descent: for powerful w with r >= 2 or 2 | w, a powerful triple at 4^r * w^2 forces a strictly smaller triple at 2^r * w and powerful 4^r * w^2 + 1."
+    - name: "r1_odd_w_counterexample"
+      informal: "Sharp boundary witness at r = 1 with odd powerful w in {9, 49} showing 2*w is not powerful."
+    - name: "pell_chebyshev_invariance"
+      informal: "Pell invariance: x^2 - d*y^2 = 1 implies (chebT k x)^2 - d*(y * chebU k x)^2 = 1 for every natural k."
+    - name: "chebT_growth_lower_bound"
+      informal: "Zero-float Chebyshev growth lower bound x * (2*x - 1)^(k - 1) <= chebT k x for integer x >= 2 and natural k >= 1."
+    - name: "chebyshev_jacobi_modulus"
+      informal: "Constructs odd M > 1, M = 7 (mod 8), dividing T_k(x) + T_{k/p}(x) with Jacobi symbols (T_k(x) | M) = (2*T_k(x) | M) = -1 when 4 | x >= 4, odd k > 1, prime p | k, p = 3, 5 (mod 8)."
+    - name: "chebyshev_jacobi_not_sq_or_two_sq"
+      informal: "Chebyshev-Jacobi obstruction: T_k(x) != X^2 and T_k(x) != 2*Z^2 for all integers X, Z when 4 | x >= 4, odd k > 1, prime p | k, p = 3, 5 (mod 8)."
+    - name: "no_cube_middle_div_three"
+      informal: "Unconditional FLT(3) exclusion of x^3 = t_j * (4*t_j^2 - 3) for integers x >= 2, t_j >= 4 with 4 | t_j and 3 | t_j."
+    - name: "cube_middle_div3_impossible"
+      informal: "Pell-Chebyshev cube-middle exclusion x^3 != T_{3*j}(d_1) for integers x >= 2, 4 | d_1 >= 4, odd j, and 3 | T_j(d_1)."
+    - name: "no_power_of_two_two_pow_exp"
+      informal: "No integer 2^(2^s) is a powerful-triple center."
+    - name: "no_power_of_two_even_descent"
+      informal: "Even-exponent descent: for odd u, a powerful triple at 2^(2^s * u) forces 3 <= u and a powerful triple at 2^u."
+    - name: "no_power_of_two_powerfulTriple_not_dvd_54_digit"
+      informal: "Deterministic 17-prime LTE divisor: if 2^a is a powerful-triple center, then the 54-digit divisor L divides a."
+    - name: "no_power_of_two_powerfulTriple_le_10_pow_7e52"
+      informal: "Unconditional power-of-two bound: if 2^a <= 10^(3 * floor(L / 10)) (exponent > 7.08 x 10^52), then 2^a is not a powerful-triple center."
+    - name: "chebT_rank_amplification"
+      informal: "Multi-witness Chebyshev rank amplification: v_q(T_{k0}(x)) = 1 and q^2 | T_{k0*m}(x) force q | m for odd k0, odd m, prime q."
+    - name: "pell_wing1_t1_sq_bounds"
+      informal: "Pell Wing-1 square bounds d' <= d, d < t1^2, and d^3 < d'^2 * t1^2 for d, u1 >= 1, d' = d / gcd(d, u1), and t1^2 - d*u1^2 = 1."
+    - name: "wing1_analytic_gt_250000"
+      informal: "Analytic Wing-1 lower bound 10^23 < T_{d'}(T_1) for all admissible parameters d > 250,000, odd 3 <= d' <= d, T_1 >= 1, and d^3 < d'^2 * T_1^2."
+    - name: "wing1_d7_k7_not_powerful"
+      informal: "Concrete Wing-1 refutation at (d, k) = (7, 7), n = 130576328 via v_29(n) = 1."
+    - name: "wing1_d15_k15_not_powerful"
+      informal: "Concrete Wing-1 refutation at (d, k) = (15, 15), n = 13837575261124 via v_19(n) = 1."
+    - name: "wing1_d7_k21_not_powerful"
+      informal: "Concrete Wing-1 refutation at (d, k) = (7, 21), n = 8905398244301708746029224 via v_11(n) = 1."
+    - name: "no_powerfulTriple_le_million"
+      informal: "Unconditional in-kernel two-wing exclusion: no natural center n <= 10^6 is a powerful-triple center."
+    - name: "no_fourth_power_powerfulTriple_le_trillion"
+      informal: "Unconditional in-kernel fourth-power middle exclusion: no fourth-power center z^4 <= 10^{12} is a powerful-triple center."
+    - name: "no_powerfulTriple_violating_abc_global_slack"
+      informal: "Global radical slack ABC cutoff: if n^6 <= 196 * rad(n*(n^2 - 1))^4, then n is not a powerful-triple center."
+    - name: "even_sq_sub_one_ne_cube"
+      informal: "Unconditional elimination of n^2 - 1 = d^3 for every even natural n >= 2."
+    - name: "radPrimeToD_cubed_le_sq_of_isPowerful"
+      informal: "Non-vacuity of the restricted cofactor regime: IsPowerful m implies radPrimeToD(m, d)^3 <= rad(m)^3 <= m^2."
+    - name: "no_powerfulTriple_violating_abc_restricted_reyssat"
+      informal: "Restricted-radical cofactor ABC cutoff (q > 12/7): if d >= 1 is squarefree, m >= 1, n^2 - 1 = d^3 * m^2, radPrimeToD(m, d)^3 <= m^2, and n^14 <= rad(n*(n^2 - 1))^12, then n is not a powerful-triple center."
+    - name: "no_mth_power_powerfulTriple_violating_abc_cutoff"
+      informal: "Both-wing m-th power middle ABC cutoff (factor 7^m): for m >= 1, if (z^(2*m))^(m + 1) <= 7^m * rad(z^m*(z^(2*m) - 1))^(2*m), then z^m is not a powerful-triple center."
+    - name: "no_fifth_power_powerfulTriple_violating_reyssat"
+      informal: "Both-wing m >= 5 middle ABC cutoff (q > 5/3): for m >= 5, if (z^(2*m))^3 <= rad(z^m*(z^(2*m) - 1))^5, then z^m is not a powerful-triple center."
+    - name: "reyssat_abc_comparison"
+      informal: "Exact integer-power certification of Reyssat's ABC triple (2, 3^10 * 109, 23^5) against the 12/7 and 5/3 cutoffs."
+    - name: "mem_localAdmissible_iff_exists_lift"
+      informal: "Equivalence of membership in localAdmissible p k (prime p, k >= 2) with existence of a positive lift N >= 1 avoiding v_p = 1 on (N - 1, N, N + 1)."
+    - name: "hensel_stabilization_all_k"
+      informal: "Universal Hensel stabilization at p^2: |A(p^k)| = |A(p^2)| * p^(k - 2) for all p >= 2 and every k >= 2."
+    - name: "hensel_local_count_two"
+      informal: "Complete p = 2 Hensel count |A(2^k)| = 2^(k - 2) and 4 * |A(2^k)| = 2^k for every k >= 2."
+    - name: "hensel_local_count_odd_prime"
+      informal: "Complete odd-prime Hensel count |A(p^k)| = (p^2 - 3*p + 3) * p^(k - 2) with 3 <= p^2 - 3*p + 3 and p^2 * |A(p^k)| = (p^2 - 3*p + 3) * p^k for every odd prime p >= 3 and every k >= 2."
+    - name: "sieve_density_milestones"
+      informal: "Exact CRT sieve density milestones delta(3) = 1/12, delta(5) = 13/300, delta(7) = 403/14700."
+    - name: "sieve_density_997_finset"
+      informal: "Pure-Finset CRT local density product through prime P = 997 proving 0 < delta(997), 818 * delta(997) <= 1 < 819 * delta(997), and 800 * delta(997) < 1."

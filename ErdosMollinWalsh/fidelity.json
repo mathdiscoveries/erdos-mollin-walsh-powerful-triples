@@ -1,0 +1,1032 @@
+{
+  "schema_version": 2,
+  "target": "ErdosMollinWalsh",
+  "spec_module": "Challenge",
+  "source_doc": "sources/claims.md",
+  "sources_sha256": "bdaafe34472ea9b42d99b188bdfdf7bd80f387bbc64b191f802f338e5ea6c9a6",
+  "packet_sha256": "4474e90a9b00d862e39d790f9fb147dc5c090459c316516d929235885964abe8",
+  "first_reading_sha256": "ad6f6a3a5762bc8a95f80ad98823fd54ff8f8398229f9ff5af06850018a98488",
+  "backtranslation_sha256": "5200f472a4d2cee59c63e8dd3f79e64f268e173f705d2110b00389b35882bcd4",
+  "auditors": [
+    {
+      "verdict": "PASS",
+      "blocking_reds": 0,
+      "first_reading_sha256": "ad6f6a3a5762bc8a95f80ad98823fd54ff8f8398229f9ff5af06850018a98488",
+      "backtranslation_sha256": "5200f472a4d2cee59c63e8dd3f79e64f268e173f705d2110b00389b35882bcd4",
+      "effort": "high",
+      "locked_sandbox": true
+    }
+  ],
+  "scope": "C01–C58 retain their audited meanings across 32 main and 26 supporting theorems. C22 alone assumes the cited CatalanHypothesis. The comparison covers 14 public definitions, 49 non-vacuity witnesses and 48 arithmetic sign-offs. The revised documentation accurately reports the bundled computation receipt’s overall status of PASS. The general conjecture remains open.",
+  "external_hypotheses": [
+    {
+      "name": "ErdosMollinWalsh.CatalanHypothesis",
+      "declaration": "ErdosMollinWalsh.CatalanHypothesis",
+      "class": "external_literature_not_in_mathlib",
+      "atomic": true,
+      "citation": "Preda Mihailescu, Primary cyclotomic units and a proof of Catalan's conjecture, J. Reine Angew. Math. 572 (2004), 167-195 (doi:10.1515/crll.2004.048).",
+      "barrier": "Mihailescu's cyclotomic-field proof of Catalan's conjecture (J. Reine Angew. Math. 572, 2004, 167-195) is a substantial standalone theorem not imported from Mathlib v4.35.0 in this package (see BARRIERS.md).",
+      "used_by": [
+        "ErdosMollinWalsh.no_adjacent_pure_powers_of_catalan_elim"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C01",
+      "role": "supporting",
+      "is_main": false,
+      "lean_theorem": "ErdosMollinWalsh.isPowerfulPoly_iff_forall_irreducible_sq_dvd",
+      "lean_statement_sha256": "e1536ae429537493597ab9a9b41f656f743b5970d2fd614c9db51b4f70640580",
+      "paper_ref": "algebraically closed characterization",
+      "informal_statement": "Over any algebraically closed field K, a polynomial F : Polynomial K satisfies IsPowerfulPoly F if and only if F ≠ 0 and every irreducible polynomial q : Polynomial K dividing F satisfies q ^ 2 ∣ F.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.isPowerfulPoly_iff_forall_irreducible_sq_dvd_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The equivalence tests every irreducible divisor in K[X]. Algebraic closure is assumed and characteristic zero is unnecessary here."
+    },
+    {
+      "claim_id": "C02",
+      "role": "supporting",
+      "is_main": false,
+      "lean_theorem": "ErdosMollinWalsh.isPowerfulPoly_map_algebraMap_iff",
+      "lean_statement_sha256": "d7f38101100a0569452925eb51de0d3a61fe7772997f5987f74cc9588799cec8",
+      "paper_ref": "characteristic-0 base change",
+      "informal_statement": "For any field K of characteristic 0, algebraically closed field L with an algebra structure Algebra K L, and polynomial F : Polynomial K, the mapped polynomial Polynomial.map (algebraMap K L) F satisfies IsPowerfulPoly if and only if F ≠ 0 and every irreducible polynomial q : Polynomial K dividing F satisfies q ^ 2 ∣ F.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.isPowerfulPoly_map_algebraMap_iff_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The left side maps to L[X] via the given K-algebra. Irreducibility and square divisibility on the right are tested back in K[X], with K of characteristic zero."
+    },
+    {
+      "claim_id": "C03",
+      "role": "supporting",
+      "is_main": false,
+      "lean_theorem": "ErdosMollinWalsh.isPowerfulPoly_map_intCast_iff_primitive_sq_dvd",
+      "lean_statement_sha256": "4f84bc04dd553d661e2cc1bceeb383d5b6db41b7697973e069c431e64786a6de",
+      "paper_ref": "Gauss-lemma integer-polynomial characterization",
+      "informal_statement": "For every integer polynomial F : Polynomial ℤ, the complexified polynomial Polynomial.map (Int.castRingHom ℂ) F satisfies IsPowerfulPoly if and only if F ≠ 0 and every primitive irreducible polynomial q : Polynomial ℤ dividing F satisfies q ^ 2 ∣ F.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.isPowerfulPoly_map_intCast_iff_primitive_sq_dvd_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Complex roots are tested after the integer coefficient map. The divisibility test in ℤ[X] includes primitivity, excluding content primes."
+    },
+    {
+      "claim_id": "C04",
+      "role": "main",
+      "is_main": true,
+      "lean_theorem": "ErdosMollinWalsh.no_two_powerful_constant_shifts",
+      "lean_statement_sha256": "b40b20a41a980dbe94c338223ff0582f5b5ef48a7fc17634539852230fa4107f",
+      "paper_ref": "Theorem 1.1(1) constant-shift impossibility",
+      "informal_statement": "Over any algebraically closed field K of characteristic 0, for any polynomial P : Polynomial K with 1 ≤ P.natDegree and any distinct constants c₁ ≠ c₂ in K, it is impossible for both P + Polynomial.C c₁ and P + Polynomial.C c₂ to satisfy IsPowerfulPoly.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.no_two_powerful_constant_shifts_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Distinct constants, positive natural degree, algebraic closure and characteristic zero are all present in the two-shift exclusion."
+    },
+    {
+      "claim_id": "C05",
+      "role": "supporting",
+      "is_main": false,
+      "lean_theorem": "ErdosMollinWalsh.no_powerful_consecutive_poly",
+      "lean_statement_sha256": "26db1d00e5d9a803898bd5d8670051650f56f915da451414d97562d72739db5b",
+      "paper_ref": "consecutive polynomial triple impossibility over `K[X]`",
+      "informal_statement": "Over any algebraically closed field K of characteristic 0, for any polynomial P : Polynomial K with 1 ≤ P.natDegree, it is impossible for P - 1, P, and P + 1 to simultaneously satisfy IsPowerfulPoly.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.no_powerful_consecutive_poly_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The negation covers the conjunction for P−1, P and P+1 over the same algebraically closed characteristic-zero field."
+    },
+    {
+      "claim_id": "C06",
+      "role": "supporting",
+      "is_main": false,
+      "lean_theorem": "ErdosMollinWalsh.no_powerful_consecutive_int_poly",
+      "lean_statement_sha256": "7a55f46c92d2d47dba7a7c52deabf3884b25e0e5bbb3f38dc36fd718a96650dd",
+      "paper_ref": "consecutive integer-polynomial pair impossibility",
+      "informal_statement": "For every integer polynomial P : Polynomial ℤ with 1 ≤ P.natDegree, it is impossible for both Polynomial.map (Int.castRingHom ℂ) (P - 1) and Polynomial.map (Int.castRingHom ℂ) (P + 1) to satisfy IsPowerfulPoly.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.no_powerful_consecutive_int_poly_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Only the two outer integer shifts occur. Their powerfulness is tested after mapping to ℂ[X], with positive degree imposed before mapping."
+    },
+    {
+      "claim_id": "C07",
+      "role": "main",
+      "is_main": true,
+      "lean_theorem": "ErdosMollinWalsh.no_powerful_triple_int_poly",
+      "lean_statement_sha256": "bc27c4ac20512b54487faba9d17f9fbda79672d2e1182fe6ceeac0a94928f503",
+      "paper_ref": "Theorem 1.1(1) integer-polynomial triple impossibility",
+      "informal_statement": "For every integer polynomial P : Polynomial ℤ with 1 ≤ P.natDegree, it is impossible for Polynomial.map (Int.castRingHom ℂ) (P - 1), Polynomial.map (Int.castRingHom ℂ) P, and Polynomial.map (Int.castRingHom ℂ) (P + 1) to simultaneously satisfy IsPowerfulPoly.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.no_powerful_triple_int_poly_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "All three integer polynomials are mapped to ℂ[X]. The outer-pair statement in C06 implies this three-term exclusion."
+    },
+    {
+      "claim_id": "C08",
+      "role": "main",
+      "is_main": true,
+      "lean_theorem": "ErdosMollinWalsh.wronskian_coprime_powerful_3ap_bound",
+      "lean_statement_sha256": "e1cac36812d22b8658764ac2e1932e8198d960faa8b08aca79e43895f5f220c4",
+      "paper_ref": "Theorem 1.1(2) Wronskian degree inequality",
+      "informal_statement": "Over any algebraically closed field K of characteristic 0, if polynomials P, Δ : Polynomial K satisfy IsCoprime P Δ, Δ ≠ 0, Δ.natDegree < P.natDegree, IsPowerfulPoly (P - Δ), IsPowerfulPoly P, and IsPowerfulPoly (P + Δ), then 3 * ((P.natDegree + 1) / 2) ≤ P.natDegree + Δ.natDegree - 1.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.wronskian_coprime_powerful_3ap_bound_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "With P and Δ coprime, Δ nonzero and E<D, three powerful terms imply 3⌈D/2⌉≤D+E−1. The subtraction is exact even when E=0."
+    },
+    {
+      "claim_id": "C09",
+      "role": "main",
+      "is_main": true,
+      "lean_theorem": "ErdosMollinWalsh.wronskian_coprime_powerful_3ap_deg_delta",
+      "lean_statement_sha256": "bb824d857145e67de5b8d5f8b703f70326dcffdd76e660d3b87f9016a7e8f0a8",
+      "paper_ref": "Theorem 1.1(2) general lower bound on `deg Δ`",
+      "informal_statement": "Over any algebraically closed field K of characteristic 0, if polynomials P, Δ : Polynomial K satisfy IsCoprime P Δ, Δ ≠ 0, Δ.natDegree < P.natDegree, IsPowerfulPoly (P - Δ), IsPowerfulPoly P, and IsPowerfulPoly (P + Δ), then (P.natDegree + 1) / 2 + 1 ≤ Δ.natDegree.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.wronskian_coprime_powerful_3ap_deg_delta_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Under the same three powerfulness assumptions, the lower bound on E is ⌈D/2⌉+1. The (4,3) example realizes equality."
+    },
+    {
+      "claim_id": "C10",
+      "role": "main",
+      "is_main": true,
+      "lean_theorem": "ErdosMollinWalsh.wronskian_coprime_powerful_3ap_odd_deg_delta",
+      "lean_statement_sha256": "cfcb3d1ab326c2a22161f06182eac35b6ab5bb87df1656b86de70c0845d37be4",
+      "paper_ref": "Theorem 1.1(2) sharpened odd-degree bound on `deg Δ`",
+      "informal_statement": "Over any algebraically closed field K of characteristic 0, if polynomials P, Δ : Polynomial K satisfy IsCoprime P Δ, Δ ≠ 0, Δ.natDegree < P.natDegree, Odd P.natDegree, IsPowerfulPoly (P - Δ), IsPowerfulPoly P, and IsPowerfulPoly (P + Δ), then (P.natDegree + 1) / 2 + 2 ≤ Δ.natDegree.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.wronskian_coprime_powerful_3ap_odd_deg_delta_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Oddness applies to D. The extra unit raises the lower bound on E to ⌈D/2⌉+2, attained by the (7,6) Sanity construction."
+    },
+    {
+      "claim_id": "C11",
+      "role": "main",
+      "is_main": true,
+      "lean_theorem": "ErdosMollinWalsh.no_coprime_powerful_3ap_deg_1_2_3_5",
+      "lean_statement_sha256": "c0a9e49d64bbab2b7c7dd9bfe6e1d6f7036b0d3f75674dba68f0f49ec913d72e",
+      "paper_ref": "excluded small degrees `D ∈ {1, 2, 3, 5}`",
+      "informal_statement": "Over any algebraically closed field K of characteristic 0, if polynomials P, Δ : Polynomial K satisfy IsCoprime P Δ, Δ ≠ 0, Δ.natDegree < P.natDegree, and P.natDegree ∈ {1, 2, 3, 5}, then it is impossible for P - Δ, P, and P + Δ to simultaneously satisfy IsPowerfulPoly.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.no_coprime_powerful_3ap_deg_1_2_3_5_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The negated conjunction uses exactly D∈{1,2,3,5}, the strict degree order, nonzero difference and coprimality."
+    },
+    {
+      "claim_id": "C12",
+      "role": "main",
+      "is_main": true,
+      "lean_theorem": "ErdosMollinWalsh.wronskian_coprime_powerful_kap_le_three",
+      "lean_statement_sha256": "bcce751eeabe993e652d678138d1a2c39191e37113144d7c2e8ab3c46c079979",
+      "paper_ref": "`k ≤ 3` AP length bound",
+      "informal_statement": "Over any algebraically closed field K of characteristic 0, if polynomials P, Δ : Polynomial K and a natural number k satisfy IsCoprime P Δ, Δ ≠ 0, Δ.natDegree < P.natDegree, and IsPowerfulPoly (P + Polynomial.C (j : K) * Δ) for every j < k, then k ≤ 3.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.wronskian_coprime_powerful_kap_le_three_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The natural indices start at zero. Each is cast into K before forming the constant coefficient, and the k=0 instance satisfies k≤3."
+    },
+    {
+      "claim_id": "C13",
+      "role": "supporting",
+      "is_main": false,
+      "lean_theorem": "ErdosMollinWalsh.no_four_term_coprime_powerful_poly_ap",
+      "lean_statement_sha256": "7e145cec8532fbf9d6df5ba1653153d133306d6e2d53d2d245cddacd6f1dd105",
+      "paper_ref": "non-existence of 4-term coprime powerful polynomial APs",
+      "informal_statement": "Over any algebraically closed field K of characteristic 0, for any polynomials P, Δ : Polynomial K satisfying IsCoprime P Δ, Δ ≠ 0, and Δ.natDegree < P.natDegree, at least one of the four shifts P + Polynomial.C (j : K) * Δ (j < 4) fails to satisfy IsPowerfulPoly.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.no_four_term_coprime_powerful_poly_ap_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Negating powerfulness at all four indices gives a failing shift among j=0,1,2,3. The source fixes j to ℕ."
+    },
+    {
+      "claim_id": "C14",
+      "role": "supporting",
+      "is_main": false,
+      "lean_theorem": "ErdosMollinWalsh.wronskian_P_4_3_Delta_4_3",
+      "lean_statement_sha256": "076a5a33a22e1a778d1ac1cb95f05830a5db8699a6aaca3e21d8df1cfe13e7c1",
+      "paper_ref": "exact `(4, 3)` Wronskian identity in `ℤ[X]`",
+      "informal_statement": "In Polynomial ℤ, Delta_4_3 * Polynomial.derivative P_4_3 - Polynomial.derivative Delta_4_3 * P_4_3 = 4 * (Polynomial.X ^ 2 + 1) * (Polynomial.X ^ 2 - 2 * Polynomial.X - 1) * (Polynomial.X ^ 2 + 2 * Polynomial.X - 1).",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The derivative order is ΔP′−Δ′P in ℤ[X]. Polynomial multiplication reproduces the sign and all three factors."
+    },
+    {
+      "claim_id": "C15",
+      "role": "main",
+      "is_main": true,
+      "lean_theorem": "ErdosMollinWalsh.sharp_4_3_wronskian_witness_exact",
+      "lean_statement_sha256": "a670d10ecd332a226bd7e2a4d8c74cb2a0f0b57a62b9e4187791244cdce7dc90",
+      "paper_ref": "Theorem 1.1(2) sharp `(4, 3)` saturation witness for the general degree bound",
+      "informal_statement": "Setting PC := Polynomial.map (Int.castRingHom ℂ) P_4_3 and DC := Polynomial.map (Int.castRingHom ℂ) Delta_4_3, we have PC.natDegree = 4, DC.natDegree = 3, DC.natDegree = (PC.natDegree + 1) / 2 + 1, IsCoprime (PC - DC) PC, IsCoprime PC (PC + DC), IsCoprime (PC - DC) (PC + DC), IsPowerfulPoly (PC - DC), IsPowerfulPoly PC, and IsPowerfulPoly (PC + DC).",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The two lets select complex images. Positive degrees, equality in C09, all three coprimality pairs and all three powerfulness clauses are explicit."
+    },
+    {
+      "claim_id": "C16",
+      "role": "supporting",
+      "is_main": false,
+      "lean_theorem": "ErdosMollinWalsh.isPowerful_iff_exists_sq_mul_cube_squarefree",
+      "lean_statement_sha256": "b357f11da38300247f05eead52702b770c1b56415f013a9ceb5800aeb7d37685",
+      "paper_ref": "canonical `a^2 * b^3` representation",
+      "informal_statement": "For every natural number m, IsPowerful m holds if and only if there exist natural numbers a and b with 1 ≤ a, 1 ≤ b, Squarefree b, and m = a ^ 2 * b ^ 3.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.isPowerful_iff_exists_sq_mul_cube_squarefree_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Existence and the converse both require a,b≥1 and squarefree b. The unit m=1 admits (1,1)."
+    },
+    {
+      "claim_id": "C17",
+      "role": "supporting",
+      "is_main": false,
+      "lean_theorem": "ErdosMollinWalsh.sq_mul_cube_squarefree_unique",
+      "lean_statement_sha256": "399db76eb4a5f01dd505f6828f90f51cfea3f42c6555adcae52fe89f27086220",
+      "paper_ref": "uniqueness of canonical `a^2 * b^3` representation",
+      "informal_statement": "For all natural numbers a₁, b₁, a₂, b₂ with 1 ≤ a₁, 1 ≤ b₁, Squarefree b₁, 1 ≤ a₂, 1 ≤ b₂, Squarefree b₂, and a₁ ^ 2 * b₁ ^ 3 = a₂ ^ 2 * b₂ ^ 3, we have a₁ = a₂ and b₁ = b₂.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.sq_mul_cube_squarefree_unique_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Equality of two represented values forces both coordinates equal. Each decomposition has its own positivity and squarefreeness assumptions."
+    },
+    {
+      "claim_id": "C18",
+      "role": "supporting",
+      "is_main": false,
+      "lean_theorem": "ErdosMollinWalsh.no_powerfulTriple_not_four_dvd",
+      "lean_statement_sha256": "d712d569dcb2cf175f338cb7ddb1f4be79b2a841853233530451991ea2e51659",
+      "paper_ref": "4-divisibility requirement",
+      "informal_statement": "For every natural number n, if ¬ 4 ∣ n, then ¬ IsPowerfulTriple n.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.no_powerfulTriple_not_four_dvd_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The implication from failure of 4-divisibility makes divisibility necessary for a triple. Divisibility alone gives no triple witness."
+    },
+    {
+      "claim_id": "C19",
+      "role": "main",
+      "is_main": true,
+      "lean_theorem": "ErdosMollinWalsh.outer_powerful_mod8_split",
+      "lean_statement_sha256": "ea110a5f147de9f49657d62f45602a64529b58d68a1164de80d8ff65eaf53709",
+      "paper_ref": "Theorem 1.2(1) unconditional mod-8 outer-kernel split",
+      "informal_statement": "For all natural numbers n, a_m, b_m, a_p, b_p with 4 ≤ n, 4 ∣ n, Squarefree b_m, Squarefree b_p, n - 1 = a_m ^ 2 * b_m ^ 3, and n + 1 = a_p ^ 2 * b_p ^ 3, we have (n - 1).Coprime (n + 1), (n - 1).Coprime n, n.Coprime (n + 1), b_m.Coprime b_p, Squarefree (b_m * b_p), (b_m * b_p) % 8 = 7, 7 ≤ b_m * b_p, n - 1 ≠ y ^ (2 * r) for all natural numbers y and r ≥ 1, and either (8 ∣ n, b_m % 8 = 7, b_p % 8 = 1, and 7 ≤ b_m) or (n % 8 = 4, b_m % 8 = 3, b_p % 8 = 5, 3 ≤ b_m, 5 ≤ b_p, 15 ≤ b_m * b_p, ¬ Nat.Prime (b_m * b_p), and n + 1 ≠ y ^ (2 * r) for all natural numbers y and r ≥ 1).",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.outer_powerful_mod8_split_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Outer factorizations suffice without assuming a powerful middle. Both branches give the predecessor exclusion. Only the 4-mod-8 branch gives the successor exclusion and a nonprime kernel product ≥15."
+    },
+    {
+      "claim_id": "C20",
+      "role": "main",
+      "is_main": true,
+      "lean_theorem": "ErdosMollinWalsh.no_even_power_pred_powerfulTriple",
+      "lean_statement_sha256": "6fe160eebaab9238b1b1def970c9dbf66fadcd361cacfbf15d1fe2315d79121c",
+      "paper_ref": "Theorem 1.2(1) predecessor even-power exclusion",
+      "informal_statement": "For all natural numbers n, y, r with 1 ≤ r and n - 1 = y ^ (2 * r), we have ¬ IsPowerfulTriple n.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.no_even_power_pred_powerfulTriple_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The predecessor is y^(2r), with natural y unrestricted and r≥1. The consequent also holds at n≤1 by the center guard."
+    },
+    {
+      "claim_id": "C21",
+      "role": "main",
+      "is_main": true,
+      "lean_theorem": "ErdosMollinWalsh.no_adjacent_squares_powerfulTriple",
+      "lean_statement_sha256": "2279cb240a474102b18dba1685eccfec68c840b5fc8a2531b0ba2d910f55aa17",
+      "paper_ref": "Theorem 1.4(1) unconditional adjacent-squares exclusion",
+      "informal_statement": "For all natural numbers n, x, y, if either (n - 1 = x ^ 2 ∧ n = y ^ 2) or (n = x ^ 2 ∧ n + 1 = y ^ 2), then ¬ IsPowerfulTriple n.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.no_adjacent_squares_powerfulTriple_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Both orders of consecutive squares are tested with natural roots, including zero. No literature premise occurs."
+    },
+    {
+      "claim_id": "C22",
+      "role": "main",
+      "is_main": true,
+      "lean_theorem": "ErdosMollinWalsh.no_adjacent_pure_powers_of_catalan_elim",
+      "lean_statement_sha256": "04f725874e9552210a8950dd8844733d1c35a0692aef4e2ed4100da187ee98b5",
+      "paper_ref": "Theorem 1.4(1) adjacent pure-powers exclusion",
+      "informal_statement": "Assuming the cited external literature hypothesis CatalanHypothesis (Mihăilescu 2004), for every natural number n, if either (IsPurePower (n - 1) ∧ IsPurePower n) or (IsPurePower n ∧ IsPurePower (n + 1)), then ¬ IsPowerfulTriple n.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.no_adjacent_pure_powers_of_catalan_elim_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The only cited premise applies to either adjacent pair of pure powers. After stripping it, n=9 supplies the pair 8,9 for the remaining premise."
+    },
+    {
+      "claim_id": "C23",
+      "role": "main",
+      "is_main": true,
+      "lean_theorem": "ErdosMollinWalsh.no_squared_powerfulTriple_of_not_smaller",
+      "lean_statement_sha256": "e63d9eb3f58a921f2be087d0a4d665bfb5376eb10f79fb60d284105454912131",
+      "paper_ref": "Theorem 1.2(2) squared-powerful descent",
+      "informal_statement": "For every natural number m satisfying IsPowerful m, if ¬ (4 ∣ m ∧ 4 ≤ m ∧ m < m ^ 2 ∧ IsPowerfulTriple m ∧ IsPowerful (m ^ 2 + 1)), then ¬ IsPowerfulTriple (m ^ 2).",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.no_squared_powerfulTriple_of_not_smaller_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "For powerful m, a triple at m² forces all five conditions, including strict descent and powerfulness of m²+1. The source and ledger use its negative implication."
+    },
+    {
+      "claim_id": "C24",
+      "role": "main",
+      "is_main": true,
+      "lean_theorem": "ErdosMollinWalsh.no_minimal_powerfulTriple_even_power",
+      "lean_statement_sha256": "b0c68014179f2a64d7effa4ac764d905c4dab32d904094a643aa358cc9be334d",
+      "paper_ref": "Theorem 1.2(2) unconditional least-center even-power exclusion",
+      "informal_statement": "For all natural numbers n, z, k, if ¬ IsPowerfulTriple n' holds for every n' < n, 2 ≤ k, and n = z ^ (2 * k), then ¬ IsPowerfulTriple n.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.no_minimal_powerfulTriple_even_power_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Excluding every smaller center is essential. The statement excludes z^(2k), k≥2, as a least center."
+    },
+    {
+      "claim_id": "C25",
+      "role": "supporting",
+      "is_main": false,
+      "lean_theorem": "ErdosMollinWalsh.isPowerful_and_four_dvd_two_pow_mul_iff",
+      "lean_statement_sha256": "57ed1f72c8a37d20d8fb5920b572a4a4c86b4c0f0d78d49d1c35e28c5048df77",
+      "paper_ref": "exact `2^r * w` powerfulness and 4-divisibility criterion",
+      "informal_statement": "For all natural numbers r and w with IsPowerful w, the conjunction IsPowerful (2 ^ r * w) ∧ 4 ∣ 2 ^ r * w holds if and only if 2 ≤ r ∨ 2 ∣ w.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.isPowerful_and_four_dvd_two_pow_mul_iff_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "For powerful w the biconditional concerns powerfulness and divisibility by four together. Its right side allows even w at r=0 or 1."
+    },
+    {
+      "claim_id": "C26",
+      "role": "main",
+      "is_main": true,
+      "lean_theorem": "ErdosMollinWalsh.no_four_pow_mul_sq_powerfulTriple_of_not_smaller",
+      "lean_statement_sha256": "8c5b6d3b0c6823971bc485b329d8a1b2697cfef6c04885d0197457a62015c531",
+      "paper_ref": "Theorem 1.2(2) `4^r * w^2` squared-powerful descent",
+      "informal_statement": "For all natural numbers r and w with IsPowerful w and 2 ≤ r ∨ 2 ∣ w, if ¬ (2 ^ r * w < 4 ^ r * w ^ 2 ∧ IsPowerfulTriple (2 ^ r * w) ∧ IsPowerful (4 ^ r * w ^ 2 + 1)), then ¬ IsPowerfulTriple (4 ^ r * w ^ 2).",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.no_four_pow_mul_sq_powerfulTriple_of_not_smaller_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "With powerful w and the stated disjunction, the negation spans strict descent, a triple at 2^r w and powerfulness of the larger successor."
+    },
+    {
+      "claim_id": "C27",
+      "role": "supporting",
+      "is_main": false,
+      "lean_theorem": "ErdosMollinWalsh.r1_odd_w_counterexample",
+      "lean_statement_sha256": "f9f7689e95e6d64bfb05a6459202357518ba2d5abaa82f52cb6f9221e9cce4f3",
+      "paper_ref": "sharp `r = 1` odd-`w` boundary counterexample",
+      "informal_statement": "We have IsPowerful 9, ¬ IsPowerful (2 ^ 1 * 9), IsPowerful 49, and ¬ IsPowerful (2 ^ 1 * 49).",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The closed conjunction gives 9 and 49 as powerful odd naturals. Both doubles have 2-adic valuation one."
+    },
+    {
+      "claim_id": "C28",
+      "role": "supporting",
+      "is_main": false,
+      "lean_theorem": "ErdosMollinWalsh.pell_chebyshev_invariance",
+      "lean_statement_sha256": "5a1d16daac02736bea72899c4feb61e50356a0da215fb4bd520009bd8289bebf",
+      "paper_ref": "Pell–Chebyshev invariance",
+      "informal_statement": "For all integers d, x, y and every natural number k, if x ^ 2 - d * y ^ 2 = 1, then chebT k x ^ 2 - d * (y * chebU k x) ^ 2 = 1.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.pell_chebyshev_invariance_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The Pell equation propagates from integer d,x,y to (T_k(x),yU_k(x)) for every natural k. Surjectivity onto all solutions is a separate claim."
+    },
+    {
+      "claim_id": "C29",
+      "role": "supporting",
+      "is_main": false,
+      "lean_theorem": "ErdosMollinWalsh.chebT_growth_lower_bound",
+      "lean_statement_sha256": "3bf62e85ba5ce332bc9c97e0a3b772b638b62f6bc5d5cd671cf927e8edf43fee",
+      "paper_ref": "Lemma 2.1(2) zero-float Chebyshev growth lower bound",
+      "informal_statement": "For every integer x ≥ 2 and every natural number k ≥ 1, we have x * (2 * x - 1) ^ (k - 1) ≤ chebT k x.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.chebT_growth_lower_bound_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The input x and both sides are integral. The index and exponent are natural, and k=1 gives equality."
+    },
+    {
+      "claim_id": "C30",
+      "role": "main",
+      "is_main": true,
+      "lean_theorem": "ErdosMollinWalsh.chebyshev_jacobi_modulus",
+      "lean_statement_sha256": "5f0a2433cead3c36bfc9a6f6827ca95c4599b77662dbea7e77d6f127e138eee8",
+      "paper_ref": "Theorem 1.3(1) Chebyshev–Jacobi modulus construction",
+      "informal_statement": "For every integer x with 4 ≤ x and 4 ∣ x, every odd natural number k > 1, and every prime p dividing k with p % 8 = 3 ∨ p % 8 = 5, there exists an odd natural number M > 1 with M % 8 = 7, (M : ℤ) ∣ chebT k x + chebT (k / p) x, jacobiSym (chebT k x) M = -1, and jacobiSym (2 * chebT k x) M = -1.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.chebyshev_jacobi_modulus_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The prime p divides the odd index k. The same odd M>1 with residue 7 divides the indicated sum over ℤ and gives both Jacobi symbols −1."
+    },
+    {
+      "claim_id": "C31",
+      "role": "main",
+      "is_main": true,
+      "lean_theorem": "ErdosMollinWalsh.chebyshev_jacobi_not_sq_or_two_sq",
+      "lean_statement_sha256": "ea501e52682f947640a43b936ac3985279c25f4099c2e2a9547ff89c1ea45cff",
+      "paper_ref": "Theorem 1.3(1) square and twice-square obstruction",
+      "informal_statement": "For every integer x with 4 ≤ x and 4 ∣ x, every odd natural number k > 1, and every prime p dividing k with p % 8 = 3 ∨ p % 8 = 5, we have chebT k x ≠ X ^ 2 for all integers X and chebT k x ≠ 2 * Z ^ 2 for all integers Z.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.chebyshev_jacobi_not_sq_or_two_sq_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Under C30’s input restrictions, T_k(x) differs from every integer square and twice every integer square. The two roots are independently quantified."
+    },
+    {
+      "claim_id": "C32",
+      "role": "supporting",
+      "is_main": false,
+      "lean_theorem": "ErdosMollinWalsh.no_cube_middle_div_three",
+      "lean_statement_sha256": "1d39cd3644285d3e0b3f33270654561905303bf36fb772f7a882491cb017db00",
+      "paper_ref": "Theorem 1.3(2) algebraic `FLT(3)` cube-middle elimination",
+      "informal_statement": "For all integers x ≥ 2 and t_j ≥ 4 with 4 ∣ t_j and 3 ∣ t_j, we have x ^ 3 ≠ t_j * (4 * t_j ^ 2 - 3).",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.no_cube_middle_div_three_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Both divisibilities apply to the integer t_j≥4. The exclusion is for x≥2 against precisely t_j(4t_j²−3)."
+    },
+    {
+      "claim_id": "C33",
+      "role": "main",
+      "is_main": true,
+      "lean_theorem": "ErdosMollinWalsh.cube_middle_div3_impossible",
+      "lean_statement_sha256": "2543b9f890d94f1286d4e5c03d7c843c1a59100ecf2f80dba72c95d8e46bda61",
+      "paper_ref": "Theorem 1.3(2) Pell–Chebyshev cube-middle `FLT(3)` elimination",
+      "informal_statement": "For all integers x ≥ 2 and d_1 ≥ 4 with 4 ∣ d_1 and every odd natural number j with 3 ∣ chebT j d_1, we have x ^ 3 ≠ chebT (3 * j) d_1.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.cube_middle_div3_impossible_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Here 4 divides the integer d₁ and 3 divides T_j(d₁). The odd natural index j is tripled inside T."
+    },
+    {
+      "claim_id": "C34",
+      "role": "supporting",
+      "is_main": false,
+      "lean_theorem": "ErdosMollinWalsh.no_power_of_two_two_pow_exp",
+      "lean_statement_sha256": "bfe0bb56609ab32ef9e0ab1e64aeb0d50c6804f47a236658b0358bd27594c38b",
+      "paper_ref": "exclusion of `2^(2^s)` middles",
+      "informal_statement": "For every natural number s, ¬ IsPowerfulTriple (2 ^ (2 ^ s)).",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.no_power_of_two_two_pow_exp_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The exponent itself is 2^s for arbitrary natural s, including zero. Parentheses in the source settle the power tower."
+    },
+    {
+      "claim_id": "C35",
+      "role": "supporting",
+      "is_main": false,
+      "lean_theorem": "ErdosMollinWalsh.no_power_of_two_even_descent",
+      "lean_statement_sha256": "a6b44e5d1e9a369fd7a55545e84a5d33924eb0e9c6e1bf21bd15e2fbe0aa35ee",
+      "paper_ref": "even-exponent descent for `2^a`",
+      "informal_statement": "For every natural number s and odd natural number u, if ¬ (3 ≤ u ∧ IsPowerfulTriple (2 ^ u)), then ¬ IsPowerfulTriple (2 ^ (2 ^ s * u)).",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.no_power_of_two_even_descent_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The odd part u is explicit. A triple at 2^((2^s)u) forces both u≥3 and a triple at 2^u, including the s=0 boundary."
+    },
+    {
+      "claim_id": "C36",
+      "role": "main",
+      "is_main": true,
+      "lean_theorem": "ErdosMollinWalsh.no_power_of_two_powerfulTriple_not_dvd_54_digit",
+      "lean_statement_sha256": "f637fb84c7b35b306e8cd63714268ed85c88bb8321b483bad41b44931539e2d0",
+      "paper_ref": "Theorem 1.4(2) 17-prime 54-digit forced LTE divisor",
+      "informal_statement": "For every natural number a, if 236292118378493202900985395194819406113736590850368283 does not divide a, then ¬ IsPowerfulTriple (2 ^ a).",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.no_power_of_two_powerfulTriple_not_dvd_54_digit_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The literal L divides every hypothetical exponent. A center requires 2^a≥2, hence a>0 and divisibility yields a≥L without Catalan."
+    },
+    {
+      "claim_id": "C37",
+      "role": "main",
+      "is_main": true,
+      "lean_theorem": "ErdosMollinWalsh.no_power_of_two_powerfulTriple_le_10_pow_7e52",
+      "lean_statement_sha256": "91fd5f05b8dbc28014c8730441e1eb3052e9510fd71039da7c0dd0bdd031bb0d",
+      "paper_ref": "Theorem 1.4(2) unconditional hypothetical power-of-two triple-center lower bound",
+      "informal_statement": "For every natural number a, if 2 ^ a ≤ 10 ^ (3 * (236292118378493202900985395194819406113736590850368283 / 10)), then ¬ IsPowerfulTriple (2 ^ a).",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.no_power_of_two_powerfulTriple_le_10_pow_7e52_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The inclusive excluded range ends at 10^(3⌊L/10⌋). The necessary lower bound on a hypothetical center is consequently strict."
+    },
+    {
+      "claim_id": "C38",
+      "role": "main",
+      "is_main": true,
+      "lean_theorem": "ErdosMollinWalsh.chebT_rank_amplification",
+      "lean_statement_sha256": "c2ead46d40d5b8fbf00a71d44d298496bce4fe8f6630dbe963ccb3ff21712fd0",
+      "paper_ref": "Lemma 2.1(3) multi-witness Chebyshev rank amplification",
+      "informal_statement": "For all odd natural numbers k₀ and m, prime q, and integer x, if chebT k₀ x % (q : ℤ) = 0, chebT k₀ x % ((q : ℤ) ^ 2) ≠ 0, and chebT (k₀ * m) x % ((q : ℤ) ^ 2) = 0, then (q : ℤ) ∣ (m : ℤ).",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.chebT_rank_amplification_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The two initial remainder tests say q divides T at k₀ exactly once. The later q² test is at k₀m. Both indices are odd and the final divisibility is in ℤ."
+    },
+    {
+      "claim_id": "C39",
+      "role": "supporting",
+      "is_main": false,
+      "lean_theorem": "ErdosMollinWalsh.pell_wing1_t1_sq_bounds",
+      "lean_statement_sha256": "a5c9d5ad486099d7a3c277747ed17df0c909b62680cb4ffb3a05cdb00ca76202",
+      "paper_ref": "Lemma 2.1(2b) Pell Wing-1 `T_1^2` lower bounds",
+      "informal_statement": "For all natural numbers d ≥ 1, u1 ≥ 1, d' = d / d.gcd u1, and integer t1 satisfying t1 ^ 2 - (d : ℤ) * (u1 : ℤ) ^ 2 = 1, we have d' ≤ d, (d : ℤ) < t1 ^ 2, and (d : ℤ) ^ 3 < (d' : ℤ) ^ 2 * t1 ^ 2.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.pell_wing1_t1_sq_bounds_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The gcd quotient is natural and exact. The Pell equation and the last two strict bounds use integer casts, allowing either sign of t₁."
+    },
+    {
+      "claim_id": "C40",
+      "role": "main",
+      "is_main": true,
+      "lean_theorem": "ErdosMollinWalsh.wing1_analytic_gt_250000",
+      "lean_statement_sha256": "def89dc2b21142fd16130322e1be573fb9e8a798fbbc69b33bd05c2159c5826d",
+      "paper_ref": "Theorem 2.2 analytic Wing-1 bound for admissible parameters with `d > 250,000`",
+      "informal_statement": "For all natural numbers d > 250000 and odd d' with 3 ≤ d' ≤ d, and every integer T_1 ≥ 1 satisfying (d : ℤ) ^ 3 < (d' : ℤ) ^ 2 * T_1 ^ 2, we have (10 : ℤ) ^ 23 < chebT d' T_1.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.wing1_analytic_gt_250000_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The strict threshold is d>250000. The odd index obeys 3≤d′≤d, T₁≥1, and the integer cubic inequality is an explicit premise."
+    },
+    {
+      "claim_id": "C41",
+      "role": "supporting",
+      "is_main": false,
+      "lean_theorem": "ErdosMollinWalsh.wing1_d7_k7_not_powerful",
+      "lean_statement_sha256": "5d1419229a30c3c6a478b6a2cb8e0149b53577bf4f6957d95ac2056fee8d94d9",
+      "paper_ref": "concrete Wing-1 refutation `(d, k) = (7, 7)`",
+      "informal_statement": "We have (8 : ℤ) ^ 2 - 7 * (3 : ℤ) ^ 2 = 1, chebT 7 8 = 130576328, 29 ∣ 130576328, ¬ 29 ^ 2 ∣ 130576328, ¬ IsPowerful 130576328, and ¬ IsPowerfulTriple 130576328.",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The integral Pell identity and T₇(8) are explicit. Its value has 29-adic valuation one, ruling out both powerfulness and triple status."
+    },
+    {
+      "claim_id": "C42",
+      "role": "supporting",
+      "is_main": false,
+      "lean_theorem": "ErdosMollinWalsh.wing1_d15_k15_not_powerful",
+      "lean_statement_sha256": "d97e893f4806024438595a902aaaf9ccd318ef36b992e1e372fa5521a06f9aa3",
+      "paper_ref": "concrete Wing-1 refutation `(d, k) = (15, 15)`",
+      "informal_statement": "We have (4 : ℤ) ^ 2 - 15 * (1 : ℤ) ^ 2 = 1, chebT 15 4 = 13837575261124, 19 ∣ 13837575261124, ¬ 19 ^ 2 ∣ 13837575261124, ¬ IsPowerful 13837575261124, and ¬ IsPowerfulTriple 13837575261124.",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The integral Pell identity and T₁₅(4) are explicit. Its value has 19-adic valuation one, yielding both exclusions."
+    },
+    {
+      "claim_id": "C43",
+      "role": "supporting",
+      "is_main": false,
+      "lean_theorem": "ErdosMollinWalsh.wing1_d7_k21_not_powerful",
+      "lean_statement_sha256": "5effd4a84f8a3abf1773c07126a57ca3bb323e02846438082e7cead3a1d0f1bd",
+      "paper_ref": "concrete Wing-1 refutation `(d, k) = (7, 21)`",
+      "informal_statement": "We have chebT 21 8 = 8905398244301708746029224, 11 ∣ 8905398244301708746029224, ¬ 11 ^ 2 ∣ 8905398244301708746029224, ¬ IsPowerful 8905398244301708746029224, and ¬ IsPowerfulTriple 8905398244301708746029224.",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The five conjuncts start with T₂₁(8). The 11-adic valuation is one. This row includes no additional Pell identity."
+    },
+    {
+      "claim_id": "C44",
+      "role": "main",
+      "is_main": true,
+      "lean_theorem": "ErdosMollinWalsh.no_powerfulTriple_le_million",
+      "lean_statement_sha256": "4355917d66f6c62bfd1486f7ba286406aeb4833471d2e7f69e8281f5a9161186",
+      "paper_ref": "in-kernel exclusion of natural centers `n ≤ 10^6`",
+      "informal_statement": "For every natural number n ≤ 10 ^ 6, ¬ IsPowerfulTriple n.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.no_powerfulTriple_le_million_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "All natural centers through 10⁶ inclusive are excluded. The bounded universal in the result supplies the kernel binders."
+    },
+    {
+      "claim_id": "C45",
+      "role": "main",
+      "is_main": true,
+      "lean_theorem": "ErdosMollinWalsh.no_fourth_power_powerfulTriple_le_trillion",
+      "lean_statement_sha256": "92942e97e42a27b20e623a2e00923103692bb15fb936d7456dc29c79c094f7e9",
+      "paper_ref": "in-kernel exclusion of fourth-power centers `z^4 ≤ 10^{12}`",
+      "informal_statement": "For every natural number z with z ^ 4 ≤ 10 ^ 12, ¬ IsPowerfulTriple (z ^ 4).",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.no_fourth_power_powerfulTriple_le_trillion_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The inclusive limit 10¹² applies to z⁴. Its quantifier ranges over natural fourth roots z."
+    },
+    {
+      "claim_id": "C46",
+      "role": "main",
+      "is_main": true,
+      "lean_theorem": "ErdosMollinWalsh.no_powerfulTriple_violating_abc_global_slack",
+      "lean_statement_sha256": "db0c7c8ebac9631521df362522128476b4c2ccdf67525505d0fecaedab11e5c2",
+      "paper_ref": "Theorem 3.1(1) global radical-slack ABC cutoff",
+      "informal_statement": "For every natural number n, if n ^ 6 ≤ 196 * rad (n * (n ^ 2 - 1)) ^ 4, then ¬ IsPowerfulTriple n.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.no_powerfulTriple_violating_abc_global_slack_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The natural integer-power test uses n⁶, the constant 196, and the fourth power of rad(n(n²−1)). The weak inequality excludes the center."
+    },
+    {
+      "claim_id": "C47",
+      "role": "main",
+      "is_main": true,
+      "lean_theorem": "ErdosMollinWalsh.even_sq_sub_one_ne_cube",
+      "lean_statement_sha256": "1b877f97f46336ee906df61121f123812d40b3a1b83625e882c59891848941ac",
+      "paper_ref": "Theorem 3.1(2) unconditional elimination of `n^2 - 1 = d^3`",
+      "informal_statement": "For every even natural number n ≥ 2 and every natural number d, n ^ 2 - 1 ≠ d ^ 3.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.even_sq_sub_one_ne_cube_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Evenness and n≥2 are both present. Every natural cube d³ is excluded, including d=0."
+    },
+    {
+      "claim_id": "C48",
+      "role": "supporting",
+      "is_main": false,
+      "lean_theorem": "ErdosMollinWalsh.radPrimeToD_cubed_le_sq_of_isPowerful",
+      "lean_statement_sha256": "426d96a95f2d50cdce2f6e91b7add5145b7c1a0929a64d38291500d8fd6f2e24",
+      "paper_ref": "Theorem 3.1(3) non-vacuity of restricted cofactor regime",
+      "informal_statement": "For every natural number m satisfying IsPowerful m and every natural number d, radPrimeToD m d ^ 3 ≤ rad m ^ 3 and rad m ^ 3 ≤ m ^ 2.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.radPrimeToD_cubed_le_sq_of_isPowerful_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Filtering primes can only decrease the radical. Powerful m supplies the second bound, and d is arbitrary."
+    },
+    {
+      "claim_id": "C49",
+      "role": "main",
+      "is_main": true,
+      "lean_theorem": "ErdosMollinWalsh.no_powerfulTriple_violating_abc_restricted_reyssat",
+      "lean_statement_sha256": "3ecbc5e78acb613f9a82a0839cd4b41aa01bdd2ebbede83fe8c107edc9b0dc67",
+      "paper_ref": "Theorem 3.1(3) restricted-radical cofactor ABC cutoff `q > 12/7`",
+      "informal_statement": "For all natural numbers n, d, m with 1 ≤ d, Squarefree d, 1 ≤ m, n ^ 2 - 1 = d ^ 3 * m ^ 2, radPrimeToD m d ^ 3 ≤ m ^ 2, and n ^ 14 ≤ rad (n * (n ^ 2 - 1)) ^ 12, we have ¬ IsPowerfulTriple n.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.no_powerfulTriple_violating_abc_restricted_reyssat_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The 12/7 comparison requires a positive squarefree d, positive cofactor m, the exact factorization and the restricted radical bound. The last test uses n¹⁴ and the twelfth power."
+    },
+    {
+      "claim_id": "C50",
+      "role": "main",
+      "is_main": true,
+      "lean_theorem": "ErdosMollinWalsh.no_mth_power_powerfulTriple_violating_abc_cutoff",
+      "lean_statement_sha256": "15001c28b8fd7cd7effd3290fc7e373f28875d0c6e7cbcb1c67c7e14203ad0a9",
+      "paper_ref": "both-wing `m`-th power middle ABC cutoff with factor `7^m`",
+      "informal_statement": "For all natural numbers z and m with 1 ≤ m, if (z ^ (2 * m)) ^ (m + 1) ≤ 7 ^ m * rad (z ^ m * (z ^ (2 * m) - 1)) ^ (2 * m), then ¬ IsPowerfulTriple (z ^ m).",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.no_mth_power_powerfulTriple_violating_abc_cutoff_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The exponent range starts at m=1. The coefficient 7^m multiplies the radical power 2m, and the center is z^m."
+    },
+    {
+      "claim_id": "C51",
+      "role": "main",
+      "is_main": true,
+      "lean_theorem": "ErdosMollinWalsh.no_fifth_power_powerfulTriple_violating_reyssat",
+      "lean_statement_sha256": "f17d61eab47ddd3af4abbbdf010f60e364e4f6394ffe0154bfa9402b316f8759",
+      "paper_ref": "both-wing `m ≥ 5` ABC cutoff `q > 5/3`",
+      "informal_statement": "For all natural numbers z and m with 5 ≤ m, if (z ^ (2 * m)) ^ 3 ≤ rad (z ^ m * (z ^ (2 * m) - 1)) ^ 5, then ¬ IsPowerfulTriple (z ^ m).",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.no_fifth_power_powerfulTriple_violating_reyssat_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "All m≥5 qualify for the separate cubic versus fifth-power test. The base inside the cube is z^(2m)."
+    },
+    {
+      "claim_id": "C52",
+      "role": "supporting",
+      "is_main": false,
+      "lean_theorem": "ErdosMollinWalsh.reyssat_abc_comparison",
+      "lean_statement_sha256": "60a7531ef3aeb17c583e03a349ef4244aa234f1380187ebbdb17de78c6bed82e",
+      "paper_ref": "exact integer-power Reyssat ABC comparison",
+      "informal_statement": "We have 2 + 3 ^ 10 * 109 = 23 ^ 5, (23 ^ 5) ^ 7 < 15042 ^ 12, and (23 ^ 5) ^ 3 < 15042 ^ 5.",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The ABC sum and both strict integer inequalities agree, with c=23⁵ and radical numeral 15042."
+    },
+    {
+      "claim_id": "C53",
+      "role": "supporting",
+      "is_main": false,
+      "lean_theorem": "ErdosMollinWalsh.mem_localAdmissible_iff_exists_lift",
+      "lean_statement_sha256": "bb36739e58c1f5db7d1afd58ac3812ab73dd62aec0a12035afa2423e8f8d3e5f",
+      "paper_ref": "positive-lift equivalence for `localAdmissible`",
+      "informal_statement": "For every prime p, every natural number k ≥ 2, and every residue r : ZMod (p ^ k), we have r ∈ localAdmissible p k if and only if there exists a natural number N ≥ 1 with (N : ZMod (p ^ k)) = r such that none of N - 1, N, or N + 1 is divisible by p without being divisible by p ^ 2.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.mem_localAdmissible_iff_exists_lift_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Membership is equivalent to existence of a positive natural lift with three separate divisibility tests. The source specifies the cast back to ZMod(p^k)."
+    },
+    {
+      "claim_id": "C54",
+      "role": "main",
+      "is_main": true,
+      "lean_theorem": "ErdosMollinWalsh.hensel_stabilization_all_k",
+      "lean_statement_sha256": "f89ddd0b14c7e7d0ba18ef8c3f0eac4f82bef87af90e9acec33b4f9ff83f6336",
+      "paper_ref": "Theorem 3.2 universal Hensel stabilization for every `k ≥ 2`",
+      "informal_statement": "For all natural numbers p ≥ 2 and k ≥ 2, (localAdmissible p k).card = (localAdmissible p 2).card * p ^ (k - 2).",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.hensel_stabilization_all_k_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Stabilization assumes only p≥2 and k≥2. Composite bases are included and the factor is p^(k−2)."
+    },
+    {
+      "claim_id": "C55",
+      "role": "supporting",
+      "is_main": false,
+      "lean_theorem": "ErdosMollinWalsh.hensel_local_count_two",
+      "lean_statement_sha256": "d909f4399b4b91fcf894cd9268b6d990bba94c23206bea1f4fd6d4dac4813d91",
+      "paper_ref": "Theorem 3.2 `p = 2` Hensel count for `k ≥ 2`",
+      "informal_statement": "For every natural number k ≥ 2, (localAdmissible 2 k).card = 2 ^ (k - 2) and 4 * (localAdmissible 2 k).card = 2 ^ k.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.hensel_local_count_two_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "At base two the statement gives both the cardinality and its equivalent scaled equality, also at k=2."
+    },
+    {
+      "claim_id": "C56",
+      "role": "main",
+      "is_main": true,
+      "lean_theorem": "ErdosMollinWalsh.hensel_local_count_odd_prime",
+      "lean_statement_sha256": "ff0d92fb57e5c7a52a7815407b99b5455d7ed97b88e7723afc3a03f2a89dda87",
+      "paper_ref": "Theorem 3.2 odd-prime Hensel stabilization count for `k ≥ 2`",
+      "informal_statement": "For every prime p ≥ 3 and every natural number k ≥ 2, (localAdmissible p k).card = (p ^ 2 - 3 * p + 3) * p ^ (k - 2), 3 ≤ p ^ 2 - 3 * p + 3, and p ^ 2 * (localAdmissible p k).card = (p ^ 2 - 3 * p + 3) * p ^ k.",
+      "nonvacuous_witness": "ErdosMollinWalsh.Sanity.hensel_local_count_odd_prime_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "For prime p≥3 and k≥2 the conjunction gives the exact count, the numerator lower bound 3 and the scaled equality."
+    },
+    {
+      "claim_id": "C57",
+      "role": "supporting",
+      "is_main": false,
+      "lean_theorem": "ErdosMollinWalsh.sieve_density_milestones",
+      "lean_statement_sha256": "ee936ea9feada492104b080a9cdb319aa34798cc47c4a0f5aef8df332b5d5e3d",
+      "paper_ref": "exact CRT sieve density milestones",
+      "informal_statement": "In ℚ, (1 / 4 : ℚ) * oddLocalDensity 3 = 1 / 12, (1 / 4 : ℚ) * oddLocalDensity 3 * oddLocalDensity 5 = 13 / 300, and (1 / 4 : ℚ) * oddLocalDensity 3 * oddLocalDensity 5 * oddLocalDensity 7 = 403 / 14700.",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The 2-adic factor is 1/4 in ℚ throughout. Successive products at 3,5,7 give the three displayed rational numbers."
+    },
+    {
+      "claim_id": "C58",
+      "role": "main",
+      "is_main": true,
+      "lean_theorem": "ErdosMollinWalsh.sieve_density_997_finset",
+      "lean_statement_sha256": "7c601f9ddd7812fc43934bffb73dbb9ccc22ec0617d9d271efd62b9abe5a7534",
+      "paper_ref": "Theorem 3.2 pure-`Finset` CRT local density product through prime `P = 997`",
+      "informal_statement": "Setting δ := (1 / 4 : ℚ) * ((Finset.range 998).filter fun p => 3 ≤ p ∧ Nat.Prime p).prod oddLocalDensity, we have 0 < δ, 818 * δ ≤ 1, 1 < 819 * δ, and 800 * δ < 1.",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The finite product ranges through 997 inclusive, beginning with the odd prime 3. All four rational comparisons use the stated strictness."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosMollinWalsh.IsPowerfulTriple",
+      "justification": "Under 2≤n, the predecessor n−1 is a positive natural. The conjunction fails at both smaller centers."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosMollinWalsh.chebT",
+      "justification": "The recurrence subtracts the integer T_k(x) from an integer product. Only the index k and its increments are natural."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosMollinWalsh.chebT_growth_lower_bound",
+      "justification": "The exponent k−1 is natural and k≥1 makes it exact. At k=1 it is zero. The base 2x−1 is computed in ℤ."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosMollinWalsh.chebT_rank_amplification",
+      "justification": "All three remainders use ℤ with the prime q cast before squaring. The positive moduli q and q² correctly detect divisibility even for signed Chebyshev values."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosMollinWalsh.chebU",
+      "justification": "The U recurrence subtracts the integer U_k(x). Natural pattern matching on the index uses k+2 and never subtracts a value in ℕ."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosMollinWalsh.chebyshev_jacobi_modulus",
+      "justification": "The prime p divides the positive natural k. Thus k/p is a positive exact integral index of chebT."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosMollinWalsh.chebyshev_jacobi_modulus",
+      "justification": "The hypothesis uses natural p modulo 8 in {3,5}. The constructed natural M has residue 7 modulo 8, is odd, and exceeds one."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosMollinWalsh.chebyshev_jacobi_not_sq_or_two_sq",
+      "justification": "The residue restriction on the prime divisor p of k is computed modulo the fixed positive natural 8. Both 3 and 5 are permitted."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosMollinWalsh.even_sq_sub_one_ne_cube",
+      "justification": "Even n is at least two, hence n²≥4 and n²−1 is ordinary nonnegative subtraction."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosMollinWalsh.hensel_local_count_odd_prime",
+      "justification": "The prime p≥3 gives p²≥3p, and k≥2 protects k−2. At p=3 the numerator is 3. At k=2 the lifting factor is 1."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosMollinWalsh.hensel_local_count_two",
+      "justification": "The count at base two uses k−2 with k≥2. At the initial level it gives 2⁰=1 admissible residue modulo 4."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosMollinWalsh.hensel_stabilization_all_k",
+      "justification": "The stabilization exponent k−2 is exact for every k≥2, including composite bases p≥2. At level two the multiplier is 1."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosMollinWalsh.isLocalNonVpOne",
+      "justification": "For p=0, x%0=x, making the disjunction true for zero and nonzero x. For p=1 both remainders vanish. Valuation-one language is used at primes."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosMollinWalsh.localAdmissible",
+      "justification": "The minus in (r−1).val is modular subtraction before conversion to a natural representative. The zero-modulus branch returns the empty finset."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosMollinWalsh.mem_localAdmissible_iff_exists_lift",
+      "justification": "The existential lift requires N≥1. At the endpoint N−1=0 is exact and divisible by p², so the forbidden valuation-one condition fails there."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosMollinWalsh.no_adjacent_pure_powers_of_catalan_elim",
+      "justification": "Natural n−1 can truncate at zero. A zero predecessor is no pure power, and the triple predicate independently excludes n=0,1."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosMollinWalsh.no_adjacent_squares_powerfulTriple",
+      "justification": "Natural n−1 at n=0 is zero and an adjacent-square premise can hold there. The required negative triple status already follows from n<2."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosMollinWalsh.no_coprime_powerful_3ap_deg_1_2_3_5",
+      "justification": "The four allowed degrees of P are positive. Δ≠0 explicitly excludes a false degree-zero input for Δ, and a genuine nonzero constant difference is allowed."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosMollinWalsh.no_even_power_pred_powerfulTriple",
+      "justification": "Even with y=0 and truncated predecessor at n=0 the result holds since a center must be at least two. At n≥2 the subtraction is exact."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosMollinWalsh.no_fifth_power_powerfulTriple_violating_reyssat",
+      "justification": "For m≥5 and z≥1, z^(2m)≥1. At z=0 the radical argument truncates but the proposed center is zero, excluded by definition."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosMollinWalsh.no_four_term_coprime_powerful_poly_ap",
+      "justification": "For the four-shift exclusion, Δ≠0 and E<D force P to have positive degree. A constant nonzero Δ is legitimate."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosMollinWalsh.no_mth_power_powerfulTriple_violating_abc_cutoff",
+      "justification": "For m≥1, z≥1 prevents underflow in z^(2m)−1. At z=0 the prospective center is zero and cannot be a triple."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosMollinWalsh.no_power_of_two_powerfulTriple_le_10_pow_7e52",
+      "justification": "The positive divisor is 10. The bound multiplies the floor by three, and L=10⌊L/10⌋+3. The checked exponent is exactly 3⌊L/10⌋."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosMollinWalsh.no_powerfulTriple_violating_abc_global_slack",
+      "justification": "Only n=0 underflows in n²−1. Then the radical of the product is 1 and the consequent holds because the center fails the lower bound."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosMollinWalsh.no_powerfulTriple_violating_abc_restricted_reyssat",
+      "justification": "The identity n²−1=d³m² with d,m≥1 forces a positive predecessor of n². Both occurrences are exact and n≤1 is impossible."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosMollinWalsh.no_powerful_consecutive_int_poly",
+      "justification": "The original integer polynomial has natural degree at least one before mapping its two outer shifts into ℂ[X], excluding the zero input."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosMollinWalsh.no_powerful_consecutive_poly",
+      "justification": "The bound 1≤P.natDegree excludes zero and constants in the triple shifted by −1,0,1 over K."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosMollinWalsh.no_powerful_triple_int_poly",
+      "justification": "The integer polynomial has positive degree. Mapping its three shifts to characteristic-zero ℂ preserves the leading coefficient."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosMollinWalsh.no_two_powerful_constant_shifts",
+      "justification": "Positive natural degree is imposed on the common polynomial before adding either of the distinct field constants. Zero cannot meet the premise."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosMollinWalsh.oddLocalDensity",
+      "justification": "Division is in ℚ after casting. At p=0 its total value is 0. At every odd prime used in C57 and C58 the denominator p² is positive."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosMollinWalsh.oddLocalDensity",
+      "justification": "Subtraction precedes addition of 3 and the rational cast. At 1 and 2 it truncates, giving densities 3 and 3/4. The odd-prime range p≥3 ensures p²≥3p."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosMollinWalsh.outer_powerful_mod8_split",
+      "justification": "Every remainder uses positive modulus 8 in ℕ. The product residue is 7, while the two pairs of residues (7,1) and (3,5) correspond to n≡0 and 4."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosMollinWalsh.outer_powerful_mod8_split",
+      "justification": "The premise 4≤n forces n−1≥3 in the factorization, coprimality clauses and even-power exclusion. All refer to the same predecessor."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosMollinWalsh.pell_chebyshev_invariance",
+      "justification": "Both Pell differences lie in ℤ, including the transformed expression with the integer product yU_k(x). Only the index is natural."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosMollinWalsh.pell_wing1_t1_sq_bounds",
+      "justification": "The divisor gcd(d,u₁) is positive since d,u₁≥1 and divides d. Thus the natural quotient defining d′ is exact."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosMollinWalsh.pell_wing1_t1_sq_bounds",
+      "justification": "The Pell difference t₁²−d u₁² lies in ℤ after both natural factors are cast. The natural gcd quotient is a distinct operation."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosMollinWalsh.sharp_4_3_wronskian_witness_exact",
+      "justification": "For the displayed complex images D=4 and E=3, natural division yields (4+1)/2=2, giving E=2+1."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosMollinWalsh.sharp_4_3_wronskian_witness_exact",
+      "justification": "The closed witness specifies degrees of the two complex images as exactly 4 and 3. Neither can be the zero polynomial."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosMollinWalsh.sieve_density_997_finset",
+      "justification": "The leading 1/4 is rational with positive denominator. Every oddLocalDensity factor has p prime and 3≤p≤997, hence p²>0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosMollinWalsh.sieve_density_milestones",
+      "justification": "The rational denominators 4,12,300,14700 are positive. At the three odd primes 3,5,7 the local denominators p² are also positive."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosMollinWalsh.wronskian_coprime_powerful_3ap_bound",
+      "justification": "The natural quotient (D+1)/2 gives ⌈D/2⌉ for either parity. Three times that integer is the lower side of the Wronskian inequality."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosMollinWalsh.wronskian_coprime_powerful_3ap_bound",
+      "justification": "The triple bound assumes nonzero Δ and E<D. Hence D≥1 and P≠0, even if Δ is a nonzero constant with E=0."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosMollinWalsh.wronskian_coprime_powerful_3ap_bound",
+      "justification": "Since D>E≥0, D+E≥1. The kernel-only subtraction in D+E−1 is exact and the boundary D=1,E=0 gives zero."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosMollinWalsh.wronskian_coprime_powerful_3ap_deg_delta",
+      "justification": "The degree bound uses the floor (D+1)/2 before adding 1, giving the intended ⌈D/2⌉+1 and equality at (4,3)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosMollinWalsh.wronskian_coprime_powerful_3ap_deg_delta",
+      "justification": "For the general lower bound on E, Δ is explicitly nonzero and D>E excludes zero P. Degree-zero constants have their actual degree."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosMollinWalsh.wronskian_coprime_powerful_3ap_odd_deg_delta",
+      "justification": "With D odd and positive, D+1 is even. Its natural quotient by 2 is exact and the added offset is two."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosMollinWalsh.wronskian_coprime_powerful_3ap_odd_deg_delta",
+      "justification": "In the odd-degree bound, D>E and Δ≠0 exclude both zero inputs. In particular, natDegree(0)=0 cannot supply the odd D."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosMollinWalsh.wronskian_coprime_powerful_kap_le_three",
+      "justification": "The AP-length bound requires Δ≠0 and E<D independently of k. Hence P is nonconstant even at k=0 when its indexed premise is empty."
+    }
+  ]
+}

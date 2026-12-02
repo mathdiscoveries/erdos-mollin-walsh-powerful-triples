@@ -1,0 +1,775 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "ErdosMollinWalsh.CatalanHypothesis",
+      "type": "Prop",
+      "value": "∀ (x y p q : ℕ), 2 ≤ x → 2 ≤ y → 2 ≤ p → 2 ≤ q → x ^ p + 1 = y ^ q → x = 2 ∧ p = 3 ∧ y = 3 ∧ q = 2"
+    },
+    {
+      "equations": [
+        {
+          "name": "ErdosMollinWalsh.Delta_4_3.eq_1",
+          "statement": "ErdosMollinWalsh.Delta_4_3 = 4 * Polynomial.X * (Polynomial.X ^ 2 - 1)"
+        }
+      ],
+      "kind": "def",
+      "name": "ErdosMollinWalsh.Delta_4_3",
+      "type": "Polynomial ℤ",
+      "value": "4 * Polynomial.X * (Polynomial.X ^ 2 - 1)"
+    },
+    {
+      "kind": "def",
+      "name": "ErdosMollinWalsh.IsPowerful",
+      "type": "ℕ → Prop",
+      "value": "fun (m : ℕ) => 1 ≤ m ∧ ∀ (p : ℕ), Nat.Prime p → p ∣ m → p ^ 2 ∣ m"
+    },
+    {
+      "kind": "def",
+      "name": "ErdosMollinWalsh.IsPowerfulPoly",
+      "type": "{K : Type u_1} → [inst : CommRing K] → Polynomial K → Prop",
+      "value": "fun {K : Type u_1} [CommRing K] (F : Polynomial K) =>\n  F ≠ 0 ∧ ∀ (r : K), Polynomial.eval r F = 0 → 2 ≤ Polynomial.rootMultiplicity r F"
+    },
+    {
+      "kind": "def",
+      "name": "ErdosMollinWalsh.IsPowerfulTriple",
+      "type": "ℕ → Prop",
+      "value": "fun (n : ℕ) =>\n  2 ≤ n ∧ ErdosMollinWalsh.IsPowerful (n - 1) ∧ ErdosMollinWalsh.IsPowerful n ∧ ErdosMollinWalsh.IsPowerful (n + 1)"
+    },
+    {
+      "kind": "def",
+      "name": "ErdosMollinWalsh.IsPurePower",
+      "type": "ℕ → Prop",
+      "value": "fun (m : ℕ) => ∃ (x : ℕ) (p : ℕ), 2 ≤ x ∧ 2 ≤ p ∧ m = x ^ p"
+    },
+    {
+      "kind": "def",
+      "name": "ErdosMollinWalsh.P_4_3",
+      "type": "Polynomial ℤ",
+      "value": "(Polynomial.X ^ 2 + 1) ^ 2"
+    },
+    {
+      "equations": [
+        {
+          "name": "ErdosMollinWalsh.chebT.eq_1",
+          "statement": "∀ (x : ℤ), ErdosMollinWalsh.chebT 0 x = 1"
+        },
+        {
+          "name": "ErdosMollinWalsh.chebT.eq_2",
+          "statement": "∀ (x : ℤ), ErdosMollinWalsh.chebT 1 x = x"
+        },
+        {
+          "name": "ErdosMollinWalsh.chebT.eq_3",
+          "statement": "∀ (x : ℤ) (k : ℕ), ErdosMollinWalsh.chebT k.succ.succ x = 2 * x * ErdosMollinWalsh.chebT (k + 1) x - ErdosMollinWalsh.chebT k x"
+        }
+      ],
+      "kind": "def",
+      "name": "ErdosMollinWalsh.chebT",
+      "type": "ℕ → ℤ → ℤ",
+      "value": "fun (x : ℕ) (x_1 : ℤ) => Nat.brecOn (motive := fun (x : ℕ) => ℤ → ℤ) x ErdosMollinWalsh.chebT._f x_1"
+    },
+    {
+      "equations": [
+        {
+          "name": "ErdosMollinWalsh.chebU.eq_1",
+          "statement": "∀ (x : ℤ), ErdosMollinWalsh.chebU 0 x = 0"
+        },
+        {
+          "name": "ErdosMollinWalsh.chebU.eq_2",
+          "statement": "∀ (x : ℤ), ErdosMollinWalsh.chebU 1 x = 1"
+        },
+        {
+          "name": "ErdosMollinWalsh.chebU.eq_3",
+          "statement": "∀ (x : ℤ) (k : ℕ), ErdosMollinWalsh.chebU k.succ.succ x = 2 * x * ErdosMollinWalsh.chebU (k + 1) x - ErdosMollinWalsh.chebU k x"
+        }
+      ],
+      "kind": "def",
+      "name": "ErdosMollinWalsh.chebU",
+      "type": "ℕ → ℤ → ℤ",
+      "value": "fun (x : ℕ) (x_1 : ℤ) => Nat.brecOn (motive := fun (x : ℕ) => ℤ → ℤ) x ErdosMollinWalsh.chebU._f x_1"
+    },
+    {
+      "kind": "def",
+      "name": "ErdosMollinWalsh.isLocalNonVpOne",
+      "type": "ℕ → ℕ → Bool",
+      "value": "fun (p x : ℕ) => x % p != 0 || x % p ^ 2 == 0"
+    },
+    {
+      "equations": [
+        {
+          "name": "ErdosMollinWalsh.localAdmissible.eq_1",
+          "statement": "∀ (p k : ℕ), ErdosMollinWalsh.localAdmissible p k = if h : p ^ k = 0 then ∅ else {r : ZMod (p ^ k) | (ErdosMollinWalsh.isLocalNonVpOne p (r - 1).val && ErdosMollinWalsh.isLocalNonVpOne p r.val && ErdosMollinWalsh.isLocalNonVpOne p (r + 1).val) = true}"
+        }
+      ],
+      "kind": "def",
+      "name": "ErdosMollinWalsh.localAdmissible",
+      "type": "(p k : ℕ) → Finset (ZMod (p ^ k))",
+      "value": "fun (p k : ℕ) =>\n  if h : p ^ k = 0 then ∅\n  else\n    {r : ZMod (p ^ k) |\n      (ErdosMollinWalsh.isLocalNonVpOne p (r - 1).val && ErdosMollinWalsh.isLocalNonVpOne p r.val &&\n          ErdosMollinWalsh.isLocalNonVpOne p (r + 1).val) =\n        true}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "ErdosMollinWalsh.oddLocalDensity",
+      "type": "ℕ → ℚ",
+      "value": "fun (p : ℕ) => ↑(p ^ 2 - 3 * p + 3) / ↑p ^ 2",
+      "value_typed": "fun (p : ℕ) => (↑(p ^ 2 - 3 * p + 3) : ℚ) / (↑p : ℚ) ^ 2"
+    },
+    {
+      "kind": "def",
+      "name": "ErdosMollinWalsh.rad",
+      "type": "ℕ → ℕ",
+      "value": "fun (m : ℕ) => m.primeFactors.prod id"
+    },
+    {
+      "kind": "def",
+      "name": "ErdosMollinWalsh.radPrimeToD",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (m d : ℕ) => {p ∈ m.primeFactors | ¬p ∣ d}.prod id"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "ErdosMollinWalsh.IsPowerfulTriple",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.chebT_growth_lower_bound",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.chebT_rank_amplification",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Int"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.chebyshev_jacobi_modulus",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.chebyshev_jacobi_modulus",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.chebyshev_jacobi_not_sq_or_two_sq",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.even_sq_sub_one_ne_cube",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.hensel_local_count_odd_prime",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.hensel_local_count_two",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.hensel_stabilization_all_k",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.isLocalNonVpOne",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.mem_localAdmissible_iff_exists_lift",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.no_adjacent_pure_powers_of_catalan_elim",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.no_adjacent_squares_powerfulTriple",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.no_coprime_powerful_3ap_deg_1_2_3_5",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.no_even_power_pred_powerfulTriple",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.no_fifth_power_powerfulTriple_violating_reyssat",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.no_four_term_coprime_powerful_poly_ap",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.no_mth_power_powerfulTriple_violating_abc_cutoff",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.no_power_of_two_powerfulTriple_le_10_pow_7e52",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.no_powerfulTriple_violating_abc_global_slack",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.no_powerfulTriple_violating_abc_restricted_reyssat",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.no_powerful_consecutive_int_poly",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.no_powerful_consecutive_poly",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.no_powerful_triple_int_poly",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.no_two_powerful_constant_shifts",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.oddLocalDensity",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.oddLocalDensity",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.outer_powerful_mod8_split",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.outer_powerful_mod8_split",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.pell_wing1_t1_sq_bounds",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.sharp_4_3_wronskian_witness_exact",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.sharp_4_3_wronskian_witness_exact",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.sieve_density_997_finset",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.sieve_density_milestones",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.wronskian_coprime_powerful_3ap_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.wronskian_coprime_powerful_3ap_bound",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.wronskian_coprime_powerful_3ap_bound",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.wronskian_coprime_powerful_3ap_deg_delta",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.wronskian_coprime_powerful_3ap_deg_delta",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.wronskian_coprime_powerful_3ap_odd_deg_delta",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.wronskian_coprime_powerful_3ap_odd_deg_delta",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ErdosMollinWalsh.wronskian_coprime_powerful_kap_le_three",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "ErdosMollinWalsh.chebT_growth_lower_bound",
+      "statement": "∀ {x : ℤ}, 2 ≤ x → ∀ {k : ℕ}, 1 ≤ k → x * (2 * x - 1) ^ (k - 1) ≤ ErdosMollinWalsh.chebT k x",
+      "statement_sha256": "3bf62e85ba5ce332bc9c97e0a3b772b638b62f6bc5d5cd671cf927e8edf43fee"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "ErdosMollinWalsh.chebT_rank_amplification",
+      "statement": "∀ {k₀ m q : ℕ} (x : ℤ), Odd k₀ → Odd m → Nat.Prime q → ErdosMollinWalsh.chebT k₀ x % ↑q = 0 → ErdosMollinWalsh.chebT k₀ x % ↑q ^ 2 ≠ 0 → ErdosMollinWalsh.chebT (k₀ * m) x % ↑q ^ 2 = 0 → ↑q ∣ ↑m",
+      "statement_sha256": "c2ead46d40d5b8fbf00a71d44d298496bce4fe8f6630dbe963ccb3ff21712fd0",
+      "statement_typed": "∀ {k₀ m q : ℕ} (x : ℤ), Odd k₀ → Odd m → Nat.Prime q → ErdosMollinWalsh.chebT k₀ x % (↑q : ℤ) = 0 → ErdosMollinWalsh.chebT k₀ x % (↑q : ℤ) ^ 2 ≠ 0 → ErdosMollinWalsh.chebT (k₀ * m) x % (↑q : ℤ) ^ 2 = 0 → (↑q : ℤ) ∣ (↑m : ℤ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "ErdosMollinWalsh.chebyshev_jacobi_modulus",
+      "statement": "∀ {x : ℤ} {k p : ℕ}, 4 ≤ x → 4 ∣ x → Odd k → 1 < k → Nat.Prime p → p ∣ k → p % 8 = 3 ∨ p % 8 = 5 → ∃ (M : ℕ), Odd M ∧ 1 < M ∧ M % 8 = 7 ∧ ↑M ∣ ErdosMollinWalsh.chebT k x + ErdosMollinWalsh.chebT (k / p) x ∧ jacobiSym (ErdosMollinWalsh.chebT k x) M = -1 ∧ jacobiSym (2 * ErdosMollinWalsh.chebT k x) M = -1",
+      "statement_sha256": "5f0a2433cead3c36bfc9a6f6827ca95c4599b77662dbea7e77d6f127e138eee8",
+      "statement_typed": "∀ {x : ℤ} {k p : ℕ}, 4 ≤ x → 4 ∣ x → Odd k → 1 < k → Nat.Prime p → p ∣ k → p % 8 = 3 ∨ p % 8 = 5 → ∃ (M : ℕ), Odd M ∧ 1 < M ∧ M % 8 = 7 ∧ (↑M : ℤ) ∣ ErdosMollinWalsh.chebT k x + ErdosMollinWalsh.chebT (k / p) x ∧ jacobiSym (ErdosMollinWalsh.chebT k x) M = -1 ∧ jacobiSym (2 * ErdosMollinWalsh.chebT k x) M = -1"
+    },
+    {
+      "name": "ErdosMollinWalsh.chebyshev_jacobi_not_sq_or_two_sq",
+      "statement": "∀ {x : ℤ} {k p : ℕ}, 4 ≤ x → 4 ∣ x → Odd k → 1 < k → Nat.Prime p → p ∣ k → p % 8 = 3 ∨ p % 8 = 5 → (∀ (X : ℤ), ErdosMollinWalsh.chebT k x ≠ X ^ 2) ∧ ∀ (Z : ℤ), ErdosMollinWalsh.chebT k x ≠ 2 * Z ^ 2",
+      "statement_sha256": "ea501e52682f947640a43b936ac3985279c25f4099c2e2a9547ff89c1ea45cff"
+    },
+    {
+      "name": "ErdosMollinWalsh.cube_middle_div3_impossible",
+      "statement": "∀ {x d_1 : ℤ} {j : ℕ}, 2 ≤ x → 4 ≤ d_1 → 4 ∣ d_1 → Odd j → 3 ∣ ErdosMollinWalsh.chebT j d_1 → x ^ 3 ≠ ErdosMollinWalsh.chebT (3 * j) d_1",
+      "statement_sha256": "2543b9f890d94f1286d4e5c03d7c843c1a59100ecf2f80dba72c95d8e46bda61"
+    },
+    {
+      "name": "ErdosMollinWalsh.even_sq_sub_one_ne_cube",
+      "statement": "∀ {n d : ℕ}, 2 ≤ n → Even n → n ^ 2 - 1 ≠ d ^ 3",
+      "statement_sha256": "1b877f97f46336ee906df61121f123812d40b3a1b83625e882c59891848941ac"
+    },
+    {
+      "name": "ErdosMollinWalsh.hensel_local_count_odd_prime",
+      "statement": "∀ {p k : ℕ}, Nat.Prime p → 3 ≤ p → 2 ≤ k → (ErdosMollinWalsh.localAdmissible p k).card = (p ^ 2 - 3 * p + 3) * p ^ (k - 2) ∧ 3 ≤ p ^ 2 - 3 * p + 3 ∧ p ^ 2 * (ErdosMollinWalsh.localAdmissible p k).card = (p ^ 2 - 3 * p + 3) * p ^ k",
+      "statement_sha256": "ff0d92fb57e5c7a52a7815407b99b5455d7ed97b88e7723afc3a03f2a89dda87"
+    },
+    {
+      "name": "ErdosMollinWalsh.hensel_local_count_two",
+      "statement": "∀ {k : ℕ}, 2 ≤ k → (ErdosMollinWalsh.localAdmissible 2 k).card = 2 ^ (k - 2) ∧ 4 * (ErdosMollinWalsh.localAdmissible 2 k).card = 2 ^ k",
+      "statement_sha256": "d909f4399b4b91fcf894cd9268b6d990bba94c23206bea1f4fd6d4dac4813d91"
+    },
+    {
+      "name": "ErdosMollinWalsh.hensel_stabilization_all_k",
+      "statement": "∀ {p k : ℕ}, 2 ≤ p → 2 ≤ k → (ErdosMollinWalsh.localAdmissible p k).card = (ErdosMollinWalsh.localAdmissible p 2).card * p ^ (k - 2)",
+      "statement_sha256": "f89ddd0b14c7e7d0ba18ef8c3f0eac4f82bef87af90e9acec33b4f9ff83f6336"
+    },
+    {
+      "name": "ErdosMollinWalsh.isPowerfulPoly_iff_forall_irreducible_sq_dvd",
+      "statement": "∀ {K : Type u_1} [inst : Field K] [IsAlgClosed K] (F : Polynomial K), ErdosMollinWalsh.IsPowerfulPoly F ↔ F ≠ 0 ∧ ∀ (q : Polynomial K), Irreducible q → q ∣ F → q ^ 2 ∣ F",
+      "statement_sha256": "e1536ae429537493597ab9a9b41f656f743b5970d2fd614c9db51b4f70640580"
+    },
+    {
+      "name": "ErdosMollinWalsh.isPowerfulPoly_map_algebraMap_iff",
+      "statement": "∀ {K : Type u_1} {L : Type u_2} [inst : Field K] [CharZero K] [inst_2 : Field L] [inst_3 : Algebra K L] [IsAlgClosed L] (F : Polynomial K), ErdosMollinWalsh.IsPowerfulPoly (Polynomial.map (algebraMap K L) F) ↔ F ≠ 0 ∧ ∀ (q : Polynomial K), Irreducible q → q ∣ F → q ^ 2 ∣ F",
+      "statement_sha256": "d7f38101100a0569452925eb51de0d3a61fe7772997f5987f74cc9588799cec8"
+    },
+    {
+      "name": "ErdosMollinWalsh.isPowerfulPoly_map_intCast_iff_primitive_sq_dvd",
+      "statement": "∀ (F : Polynomial ℤ), ErdosMollinWalsh.IsPowerfulPoly (Polynomial.map (Int.castRingHom ℂ) F) ↔ F ≠ 0 ∧ ∀ (q : Polynomial ℤ), q.IsPrimitive → Irreducible q → q ∣ F → q ^ 2 ∣ F",
+      "statement_sha256": "4f84bc04dd553d661e2cc1bceeb383d5b6db41b7697973e069c431e64786a6de"
+    },
+    {
+      "name": "ErdosMollinWalsh.isPowerful_and_four_dvd_two_pow_mul_iff",
+      "statement": "∀ {r w : ℕ}, ErdosMollinWalsh.IsPowerful w → (ErdosMollinWalsh.IsPowerful (2 ^ r * w) ∧ 4 ∣ 2 ^ r * w ↔ 2 ≤ r ∨ 2 ∣ w)",
+      "statement_sha256": "57ed1f72c8a37d20d8fb5920b572a4a4c86b4c0f0d78d49d1c35e28c5048df77"
+    },
+    {
+      "name": "ErdosMollinWalsh.isPowerful_iff_exists_sq_mul_cube_squarefree",
+      "statement": "∀ (m : ℕ), ErdosMollinWalsh.IsPowerful m ↔ ∃ (a : ℕ) (b : ℕ), 1 ≤ a ∧ 1 ≤ b ∧ Squarefree b ∧ m = a ^ 2 * b ^ 3",
+      "statement_sha256": "b357f11da38300247f05eead52702b770c1b56415f013a9ceb5800aeb7d37685"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ZMod (p ^ k)"
+      ],
+      "name": "ErdosMollinWalsh.mem_localAdmissible_iff_exists_lift",
+      "statement": "∀ {p k : ℕ}, Nat.Prime p → 2 ≤ k → ∀ (r : ZMod (p ^ k)), r ∈ ErdosMollinWalsh.localAdmissible p k ↔ ∃ (N : ℕ), 1 ≤ N ∧ ↑N = r ∧ ¬(p ∣ N - 1 ∧ ¬p ^ 2 ∣ N - 1) ∧ ¬(p ∣ N ∧ ¬p ^ 2 ∣ N) ∧ ¬(p ∣ N + 1 ∧ ¬p ^ 2 ∣ N + 1)",
+      "statement_sha256": "bb36739e58c1f5db7d1afd58ac3812ab73dd62aec0a12035afa2423e8f8d3e5f",
+      "statement_typed": "∀ {p k : ℕ}, Nat.Prime p → 2 ≤ k → ∀ (r : ZMod (p ^ k)), r ∈ ErdosMollinWalsh.localAdmissible p k ↔ ∃ (N : ℕ), 1 ≤ N ∧ (↑N : ZMod (p ^ k)) = r ∧ ¬(p ∣ N - 1 ∧ ¬p ^ 2 ∣ N - 1) ∧ ¬(p ∣ N ∧ ¬p ^ 2 ∣ N) ∧ ¬(p ∣ N + 1 ∧ ¬p ^ 2 ∣ N + 1)"
+    },
+    {
+      "name": "ErdosMollinWalsh.no_adjacent_pure_powers_of_catalan_elim",
+      "statement": "ErdosMollinWalsh.CatalanHypothesis → ∀ {n : ℕ}, ErdosMollinWalsh.IsPurePower (n - 1) ∧ ErdosMollinWalsh.IsPurePower n ∨ ErdosMollinWalsh.IsPurePower n ∧ ErdosMollinWalsh.IsPurePower (n + 1) → ¬ErdosMollinWalsh.IsPowerfulTriple n",
+      "statement_sha256": "04f725874e9552210a8950dd8844733d1c35a0692aef4e2ed4100da187ee98b5"
+    },
+    {
+      "name": "ErdosMollinWalsh.no_adjacent_squares_powerfulTriple",
+      "statement": "∀ {n x y : ℕ}, n - 1 = x ^ 2 ∧ n = y ^ 2 ∨ n = x ^ 2 ∧ n + 1 = y ^ 2 → ¬ErdosMollinWalsh.IsPowerfulTriple n",
+      "statement_sha256": "2279cb240a474102b18dba1685eccfec68c840b5fc8a2531b0ba2d910f55aa17"
+    },
+    {
+      "name": "ErdosMollinWalsh.no_coprime_powerful_3ap_deg_1_2_3_5",
+      "statement": "∀ {K : Type u_1} [inst : Field K] [CharZero K] [IsAlgClosed K] {P Δ : Polynomial K}, IsCoprime P Δ → Δ ≠ 0 → Δ.natDegree < P.natDegree → P.natDegree = 1 ∨ P.natDegree = 2 ∨ P.natDegree = 3 ∨ P.natDegree = 5 → ¬(ErdosMollinWalsh.IsPowerfulPoly (P - Δ) ∧ ErdosMollinWalsh.IsPowerfulPoly P ∧ ErdosMollinWalsh.IsPowerfulPoly (P + Δ))",
+      "statement_sha256": "c0a9e49d64bbab2b7c7dd9bfe6e1d6f7036b0d3f75674dba68f0f49ec913d72e"
+    },
+    {
+      "name": "ErdosMollinWalsh.no_cube_middle_div_three",
+      "statement": "∀ {x t_j : ℤ}, 2 ≤ x → 4 ≤ t_j → 4 ∣ t_j → 3 ∣ t_j → x ^ 3 ≠ t_j * (4 * t_j ^ 2 - 3)",
+      "statement_sha256": "1d39cd3644285d3e0b3f33270654561905303bf36fb772f7a882491cb017db00"
+    },
+    {
+      "name": "ErdosMollinWalsh.no_even_power_pred_powerfulTriple",
+      "statement": "∀ {n y r : ℕ}, 1 ≤ r → n - 1 = y ^ (2 * r) → ¬ErdosMollinWalsh.IsPowerfulTriple n",
+      "statement_sha256": "6fe160eebaab9238b1b1def970c9dbf66fadcd361cacfbf15d1fe2315d79121c"
+    },
+    {
+      "name": "ErdosMollinWalsh.no_fifth_power_powerfulTriple_violating_reyssat",
+      "statement": "∀ {z m : ℕ}, 5 ≤ m → (z ^ (2 * m)) ^ 3 ≤ ErdosMollinWalsh.rad (z ^ m * (z ^ (2 * m) - 1)) ^ 5 → ¬ErdosMollinWalsh.IsPowerfulTriple (z ^ m)",
+      "statement_sha256": "f17d61eab47ddd3af4abbbdf010f60e364e4f6394ffe0154bfa9402b316f8759"
+    },
+    {
+      "name": "ErdosMollinWalsh.no_four_pow_mul_sq_powerfulTriple_of_not_smaller",
+      "statement": "∀ {r w : ℕ}, ErdosMollinWalsh.IsPowerful w → 2 ≤ r ∨ 2 ∣ w → ¬(2 ^ r * w < 4 ^ r * w ^ 2 ∧ ErdosMollinWalsh.IsPowerfulTriple (2 ^ r * w) ∧ ErdosMollinWalsh.IsPowerful (4 ^ r * w ^ 2 + 1)) → ¬ErdosMollinWalsh.IsPowerfulTriple (4 ^ r * w ^ 2)",
+      "statement_sha256": "8c5b6d3b0c6823971bc485b329d8a1b2697cfef6c04885d0197457a62015c531"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → K"
+      ],
+      "name": "ErdosMollinWalsh.no_four_term_coprime_powerful_poly_ap",
+      "statement": "∀ {K : Type u_1} [inst : Field K] [CharZero K] [IsAlgClosed K] {P Δ : Polynomial K}, IsCoprime P Δ → Δ ≠ 0 → Δ.natDegree < P.natDegree → ¬∀ j < 4, ErdosMollinWalsh.IsPowerfulPoly (P + Polynomial.C ↑j * Δ)",
+      "statement_sha256": "7e145cec8532fbf9d6df5ba1653153d133306d6e2d53d2d245cddacd6f1dd105",
+      "statement_typed": "∀ {K : Type u_1} [inst : Field K] [CharZero K] [IsAlgClosed K] {P Δ : Polynomial K}, IsCoprime P Δ → Δ ≠ 0 → Δ.natDegree < P.natDegree → ¬∀ j < 4, ErdosMollinWalsh.IsPowerfulPoly (P + (Polynomial.C : K → Polynomial K) (↑j : K) * Δ)"
+    },
+    {
+      "name": "ErdosMollinWalsh.no_fourth_power_powerfulTriple_le_trillion",
+      "statement": "∀ {z : ℕ}, z ^ 4 ≤ 10 ^ 12 → ¬ErdosMollinWalsh.IsPowerfulTriple (z ^ 4)",
+      "statement_sha256": "92942e97e42a27b20e623a2e00923103692bb15fb936d7456dc29c79c094f7e9"
+    },
+    {
+      "name": "ErdosMollinWalsh.no_minimal_powerfulTriple_even_power",
+      "statement": "∀ {n z k : ℕ}, (∀ n' < n, ¬ErdosMollinWalsh.IsPowerfulTriple n') → 2 ≤ k → n = z ^ (2 * k) → ¬ErdosMollinWalsh.IsPowerfulTriple n",
+      "statement_sha256": "b0c68014179f2a64d7effa4ac764d905c4dab32d904094a643aa358cc9be334d"
+    },
+    {
+      "name": "ErdosMollinWalsh.no_mth_power_powerfulTriple_violating_abc_cutoff",
+      "statement": "∀ {z m : ℕ}, 1 ≤ m → (z ^ (2 * m)) ^ (m + 1) ≤ 7 ^ m * ErdosMollinWalsh.rad (z ^ m * (z ^ (2 * m) - 1)) ^ (2 * m) → ¬ErdosMollinWalsh.IsPowerfulTriple (z ^ m)",
+      "statement_sha256": "15001c28b8fd7cd7effd3290fc7e373f28875d0c6e7cbcb1c67c7e14203ad0a9"
+    },
+    {
+      "name": "ErdosMollinWalsh.no_power_of_two_even_descent",
+      "statement": "∀ {s u : ℕ}, Odd u → ¬(3 ≤ u ∧ ErdosMollinWalsh.IsPowerfulTriple (2 ^ u)) → ¬ErdosMollinWalsh.IsPowerfulTriple (2 ^ (2 ^ s * u))",
+      "statement_sha256": "a6b44e5d1e9a369fd7a55545e84a5d33924eb0e9c6e1bf21bd15e2fbe0aa35ee"
+    },
+    {
+      "name": "ErdosMollinWalsh.no_power_of_two_powerfulTriple_le_10_pow_7e52",
+      "statement": "∀ {a : ℕ}, 2 ^ a ≤ 10 ^ (3 * (236292118378493202900985395194819406113736590850368283 / 10)) → ¬ErdosMollinWalsh.IsPowerfulTriple (2 ^ a)",
+      "statement_sha256": "91fd5f05b8dbc28014c8730441e1eb3052e9510fd71039da7c0dd0bdd031bb0d"
+    },
+    {
+      "name": "ErdosMollinWalsh.no_power_of_two_powerfulTriple_not_dvd_54_digit",
+      "statement": "∀ {a : ℕ}, ¬236292118378493202900985395194819406113736590850368283 ∣ a → ¬ErdosMollinWalsh.IsPowerfulTriple (2 ^ a)",
+      "statement_sha256": "f637fb84c7b35b306e8cd63714268ed85c88bb8321b483bad41b44931539e2d0"
+    },
+    {
+      "name": "ErdosMollinWalsh.no_power_of_two_two_pow_exp",
+      "statement": "∀ (s : ℕ), ¬ErdosMollinWalsh.IsPowerfulTriple (2 ^ 2 ^ s)",
+      "statement_sha256": "bfe0bb56609ab32ef9e0ab1e64aeb0d50c6804f47a236658b0358bd27594c38b"
+    },
+    {
+      "name": "ErdosMollinWalsh.no_powerfulTriple_le_million",
+      "statement": "∀ n ≤ 10 ^ 6, ¬ErdosMollinWalsh.IsPowerfulTriple n",
+      "statement_sha256": "4355917d66f6c62bfd1486f7ba286406aeb4833471d2e7f69e8281f5a9161186"
+    },
+    {
+      "name": "ErdosMollinWalsh.no_powerfulTriple_not_four_dvd",
+      "statement": "∀ {n : ℕ}, ¬4 ∣ n → ¬ErdosMollinWalsh.IsPowerfulTriple n",
+      "statement_sha256": "d712d569dcb2cf175f338cb7ddb1f4be79b2a841853233530451991ea2e51659"
+    },
+    {
+      "name": "ErdosMollinWalsh.no_powerfulTriple_violating_abc_global_slack",
+      "statement": "∀ {n : ℕ}, n ^ 6 ≤ 196 * ErdosMollinWalsh.rad (n * (n ^ 2 - 1)) ^ 4 → ¬ErdosMollinWalsh.IsPowerfulTriple n",
+      "statement_sha256": "db0c7c8ebac9631521df362522128476b4c2ccdf67525505d0fecaedab11e5c2"
+    },
+    {
+      "name": "ErdosMollinWalsh.no_powerfulTriple_violating_abc_restricted_reyssat",
+      "statement": "∀ {n d m : ℕ}, 1 ≤ d → Squarefree d → 1 ≤ m → n ^ 2 - 1 = d ^ 3 * m ^ 2 → ErdosMollinWalsh.radPrimeToD m d ^ 3 ≤ m ^ 2 → n ^ 14 ≤ ErdosMollinWalsh.rad (n * (n ^ 2 - 1)) ^ 12 → ¬ErdosMollinWalsh.IsPowerfulTriple n",
+      "statement_sha256": "3ecbc5e78acb613f9a82a0839cd4b41aa01bdd2ebbede83fe8c107edc9b0dc67"
+    },
+    {
+      "name": "ErdosMollinWalsh.no_powerful_consecutive_int_poly",
+      "statement": "∀ (P : Polynomial ℤ), 1 ≤ P.natDegree → ¬(ErdosMollinWalsh.IsPowerfulPoly (Polynomial.map (Int.castRingHom ℂ) (P - 1)) ∧ ErdosMollinWalsh.IsPowerfulPoly (Polynomial.map (Int.castRingHom ℂ) (P + 1)))",
+      "statement_sha256": "7a55f46c92d2d47dba7a7c52deabf3884b25e0e5bbb3f38dc36fd718a96650dd"
+    },
+    {
+      "name": "ErdosMollinWalsh.no_powerful_consecutive_poly",
+      "statement": "∀ {K : Type u_1} [inst : Field K] [CharZero K] [IsAlgClosed K] (P : Polynomial K), 1 ≤ P.natDegree → ¬(ErdosMollinWalsh.IsPowerfulPoly (P - 1) ∧ ErdosMollinWalsh.IsPowerfulPoly P ∧ ErdosMollinWalsh.IsPowerfulPoly (P + 1))",
+      "statement_sha256": "26db1d00e5d9a803898bd5d8670051650f56f915da451414d97562d72739db5b"
+    },
+    {
+      "name": "ErdosMollinWalsh.no_powerful_triple_int_poly",
+      "statement": "∀ (P : Polynomial ℤ), 1 ≤ P.natDegree → ¬(ErdosMollinWalsh.IsPowerfulPoly (Polynomial.map (Int.castRingHom ℂ) (P - 1)) ∧ ErdosMollinWalsh.IsPowerfulPoly (Polynomial.map (Int.castRingHom ℂ) P) ∧ ErdosMollinWalsh.IsPowerfulPoly (Polynomial.map (Int.castRingHom ℂ) (P + 1)))",
+      "statement_sha256": "bc27c4ac20512b54487faba9d17f9fbda79672d2e1182fe6ceeac0a94928f503"
+    },
+    {
+      "name": "ErdosMollinWalsh.no_squared_powerfulTriple_of_not_smaller",
+      "statement": "∀ {m : ℕ}, ErdosMollinWalsh.IsPowerful m → ¬(4 ∣ m ∧ 4 ≤ m ∧ m < m ^ 2 ∧ ErdosMollinWalsh.IsPowerfulTriple m ∧ ErdosMollinWalsh.IsPowerful (m ^ 2 + 1)) → ¬ErdosMollinWalsh.IsPowerfulTriple (m ^ 2)",
+      "statement_sha256": "e63d9eb3f58a921f2be087d0a4d665bfb5376eb10f79fb60d284105454912131"
+    },
+    {
+      "name": "ErdosMollinWalsh.no_two_powerful_constant_shifts",
+      "statement": "∀ {K : Type u_1} [inst : Field K] [CharZero K] [IsAlgClosed K] (P : Polynomial K), 1 ≤ P.natDegree → ∀ {c₁ c₂ : K}, c₁ ≠ c₂ → ¬(ErdosMollinWalsh.IsPowerfulPoly (P + Polynomial.C c₁) ∧ ErdosMollinWalsh.IsPowerfulPoly (P + Polynomial.C c₂))",
+      "statement_sha256": "b40b20a41a980dbe94c338223ff0582f5b5ef48a7fc17634539852230fa4107f",
+      "statement_typed": "∀ {K : Type u_1} [inst : Field K] [CharZero K] [IsAlgClosed K] (P : Polynomial K), 1 ≤ P.natDegree → ∀ {c₁ c₂ : K}, c₁ ≠ c₂ → ¬(ErdosMollinWalsh.IsPowerfulPoly (P + (Polynomial.C : K → Polynomial K) c₁) ∧ ErdosMollinWalsh.IsPowerfulPoly (P + (Polynomial.C : K → Polynomial K) c₂))"
+    },
+    {
+      "name": "ErdosMollinWalsh.outer_powerful_mod8_split",
+      "statement": "∀ {n a_m b_m a_p b_p : ℕ}, 4 ≤ n → 4 ∣ n → Squarefree b_m → Squarefree b_p → n - 1 = a_m ^ 2 * b_m ^ 3 → n + 1 = a_p ^ 2 * b_p ^ 3 → (n - 1).Coprime (n + 1) ∧ (n - 1).Coprime n ∧ n.Coprime (n + 1) ∧ b_m.Coprime b_p ∧ Squarefree (b_m * b_p) ∧ b_m * b_p % 8 = 7 ∧ 7 ≤ b_m * b_p ∧ (∀ (y r : ℕ), 1 ≤ r → n - 1 ≠ y ^ (2 * r)) ∧ (8 ∣ n ∧ b_m % 8 = 7 ∧ b_p % 8 = 1 ∧ 7 ≤ b_m ∨ n % 8 = 4 ∧ b_m % 8 = 3 ∧ b_p % 8 = 5 ∧ 3 ≤ b_m ∧ 5 ≤ b_p ∧ 15 ≤ b_m * b_p ∧ ¬Nat.Prime (b_m * b_p) ∧ ∀ (y r : ℕ), 1 ≤ r → n + 1 ≠ y ^ (2 * r))",
+      "statement_sha256": "ea110a5f147de9f49657d62f45602a64529b58d68a1164de80d8ff65eaf53709"
+    },
+    {
+      "name": "ErdosMollinWalsh.pell_chebyshev_invariance",
+      "statement": "∀ {d x y : ℤ} (k : ℕ), x ^ 2 - d * y ^ 2 = 1 → ErdosMollinWalsh.chebT k x ^ 2 - d * (y * ErdosMollinWalsh.chebU k x) ^ 2 = 1",
+      "statement_sha256": "5a1d16daac02736bea72899c4feb61e50356a0da215fb4bd520009bd8289bebf"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "ErdosMollinWalsh.pell_wing1_t1_sq_bounds",
+      "statement": "∀ {d u1 d' : ℕ} {t1 : ℤ}, 1 ≤ d → 1 ≤ u1 → d' = d / d.gcd u1 → t1 ^ 2 - ↑d * ↑u1 ^ 2 = 1 → d' ≤ d ∧ ↑d < t1 ^ 2 ∧ ↑d ^ 3 < ↑d' ^ 2 * t1 ^ 2",
+      "statement_sha256": "a5c9d5ad486099d7a3c277747ed17df0c909b62680cb4ffb3a05cdb00ca76202",
+      "statement_typed": "∀ {d u1 d' : ℕ} {t1 : ℤ}, 1 ≤ d → 1 ≤ u1 → d' = d / d.gcd u1 → t1 ^ 2 - (↑d : ℤ) * (↑u1 : ℤ) ^ 2 = 1 → d' ≤ d ∧ (↑d : ℤ) < t1 ^ 2 ∧ (↑d : ℤ) ^ 3 < (↑d' : ℤ) ^ 2 * t1 ^ 2"
+    },
+    {
+      "name": "ErdosMollinWalsh.r1_odd_w_counterexample",
+      "statement": "ErdosMollinWalsh.IsPowerful 9 ∧ ¬ErdosMollinWalsh.IsPowerful (2 ^ 1 * 9) ∧ ErdosMollinWalsh.IsPowerful 49 ∧ ¬ErdosMollinWalsh.IsPowerful (2 ^ 1 * 49)",
+      "statement_sha256": "f9f7689e95e6d64bfb05a6459202357518ba2d5abaa82f52cb6f9221e9cce4f3"
+    },
+    {
+      "name": "ErdosMollinWalsh.radPrimeToD_cubed_le_sq_of_isPowerful",
+      "statement": "∀ {m d : ℕ}, ErdosMollinWalsh.IsPowerful m → ErdosMollinWalsh.radPrimeToD m d ^ 3 ≤ ErdosMollinWalsh.rad m ^ 3 ∧ ErdosMollinWalsh.rad m ^ 3 ≤ m ^ 2",
+      "statement_sha256": "426d96a95f2d50cdce2f6e91b7add5145b7c1a0929a64d38291500d8fd6f2e24"
+    },
+    {
+      "name": "ErdosMollinWalsh.reyssat_abc_comparison",
+      "statement": "2 + 3 ^ 10 * 109 = 23 ^ 5 ∧ (23 ^ 5) ^ 7 < 15042 ^ 12 ∧ (23 ^ 5) ^ 3 < 15042 ^ 5",
+      "statement_sha256": "60a7531ef3aeb17c583e03a349ef4244aa234f1380187ebbdb17de78c6bed82e"
+    },
+    {
+      "name": "ErdosMollinWalsh.sharp_4_3_wronskian_witness_exact",
+      "statement": "have PC := Polynomial.map (Int.castRingHom ℂ) ErdosMollinWalsh.P_4_3;\nhave DC := Polynomial.map (Int.castRingHom ℂ) ErdosMollinWalsh.Delta_4_3;\nPC.natDegree = 4 ∧ DC.natDegree = 3 ∧ DC.natDegree = (PC.natDegree + 1) / 2 + 1 ∧ IsCoprime (PC - DC) PC ∧ IsCoprime PC (PC + DC) ∧ IsCoprime (PC - DC) (PC + DC) ∧ ErdosMollinWalsh.IsPowerfulPoly (PC - DC) ∧ ErdosMollinWalsh.IsPowerfulPoly PC ∧ ErdosMollinWalsh.IsPowerfulPoly (PC + DC)",
+      "statement_sha256": "a670d10ecd332a226bd7e2a4d8c74cb2a0f0b57a62b9e4187791244cdce7dc90"
+    },
+    {
+      "name": "ErdosMollinWalsh.sieve_density_997_finset",
+      "statement": "have δ := 1 / 4 * {p ∈ Finset.range 998 | 3 ≤ p ∧ Nat.Prime p}.prod ErdosMollinWalsh.oddLocalDensity;\n0 < δ ∧ 818 * δ ≤ 1 ∧ 1 < 819 * δ ∧ 800 * δ < 1",
+      "statement_sha256": "7c601f9ddd7812fc43934bffb73dbb9ccc22ec0617d9d271efd62b9abe5a7534"
+    },
+    {
+      "name": "ErdosMollinWalsh.sieve_density_milestones",
+      "statement": "1 / 4 * ErdosMollinWalsh.oddLocalDensity 3 = 1 / 12 ∧ 1 / 4 * ErdosMollinWalsh.oddLocalDensity 3 * ErdosMollinWalsh.oddLocalDensity 5 = 13 / 300 ∧ 1 / 4 * ErdosMollinWalsh.oddLocalDensity 3 * ErdosMollinWalsh.oddLocalDensity 5 * ErdosMollinWalsh.oddLocalDensity 7 = 403 / 14700",
+      "statement_sha256": "ee936ea9feada492104b080a9cdb319aa34798cc47c4a0f5aef8df332b5d5e3d"
+    },
+    {
+      "name": "ErdosMollinWalsh.sq_mul_cube_squarefree_unique",
+      "statement": "∀ {a₁ b₁ a₂ b₂ : ℕ}, 1 ≤ a₁ → 1 ≤ b₁ → Squarefree b₁ → 1 ≤ a₂ → 1 ≤ b₂ → Squarefree b₂ → a₁ ^ 2 * b₁ ^ 3 = a₂ ^ 2 * b₂ ^ 3 → a₁ = a₂ ∧ b₁ = b₂",
+      "statement_sha256": "399db76eb4a5f01dd505f6828f90f51cfea3f42c6555adcae52fe89f27086220"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "ErdosMollinWalsh.wing1_analytic_gt_250000",
+      "statement": "∀ {d d' : ℕ} {T_1 : ℤ}, 250000 < d → 3 ≤ d' → d' ≤ d → Odd d' → 1 ≤ T_1 → ↑d ^ 3 < ↑d' ^ 2 * T_1 ^ 2 → 10 ^ 23 < ErdosMollinWalsh.chebT d' T_1",
+      "statement_sha256": "def89dc2b21142fd16130322e1be573fb9e8a798fbbc69b33bd05c2159c5826d",
+      "statement_typed": "∀ {d d' : ℕ} {T_1 : ℤ}, 250000 < d → 3 ≤ d' → d' ≤ d → Odd d' → 1 ≤ T_1 → (↑d : ℤ) ^ 3 < (↑d' : ℤ) ^ 2 * T_1 ^ 2 → 10 ^ 23 < ErdosMollinWalsh.chebT d' T_1"
+    },
+    {
+      "name": "ErdosMollinWalsh.wing1_d15_k15_not_powerful",
+      "statement": "4 ^ 2 - 15 * 1 ^ 2 = 1 ∧ ErdosMollinWalsh.chebT 15 4 = 13837575261124 ∧ 19 ∣ 13837575261124 ∧ ¬19 ^ 2 ∣ 13837575261124 ∧ ¬ErdosMollinWalsh.IsPowerful 13837575261124 ∧ ¬ErdosMollinWalsh.IsPowerfulTriple 13837575261124",
+      "statement_sha256": "d97e893f4806024438595a902aaaf9ccd318ef36b992e1e372fa5521a06f9aa3"
+    },
+    {
+      "name": "ErdosMollinWalsh.wing1_d7_k21_not_powerful",
+      "statement": "ErdosMollinWalsh.chebT 21 8 = 8905398244301708746029224 ∧ 11 ∣ 8905398244301708746029224 ∧ ¬11 ^ 2 ∣ 8905398244301708746029224 ∧ ¬ErdosMollinWalsh.IsPowerful 8905398244301708746029224 ∧ ¬ErdosMollinWalsh.IsPowerfulTriple 8905398244301708746029224",
+      "statement_sha256": "5effd4a84f8a3abf1773c07126a57ca3bb323e02846438082e7cead3a1d0f1bd"
+    },
+    {
+      "name": "ErdosMollinWalsh.wing1_d7_k7_not_powerful",
+      "statement": "8 ^ 2 - 7 * 3 ^ 2 = 1 ∧ ErdosMollinWalsh.chebT 7 8 = 130576328 ∧ 29 ∣ 130576328 ∧ ¬29 ^ 2 ∣ 130576328 ∧ ¬ErdosMollinWalsh.IsPowerful 130576328 ∧ ¬ErdosMollinWalsh.IsPowerfulTriple 130576328",
+      "statement_sha256": "5d1419229a30c3c6a478b6a2cb8e0149b53577bf4f6957d95ac2056fee8d94d9"
+    },
+    {
+      "name": "ErdosMollinWalsh.wronskian_P_4_3_Delta_4_3",
+      "statement": "ErdosMollinWalsh.Delta_4_3 * Polynomial.derivative ErdosMollinWalsh.P_4_3 - Polynomial.derivative ErdosMollinWalsh.Delta_4_3 * ErdosMollinWalsh.P_4_3 = 4 * (Polynomial.X ^ 2 + 1) * (Polynomial.X ^ 2 - 2 * Polynomial.X - 1) * (Polynomial.X ^ 2 + 2 * Polynomial.X - 1)",
+      "statement_sha256": "076a5a33a22e1a778d1ac1cb95f05830a5db8699a6aaca3e21d8df1cfe13e7c1",
+      "statement_typed": "ErdosMollinWalsh.Delta_4_3 * (Polynomial.derivative : Polynomial ℤ → Polynomial ℤ) ErdosMollinWalsh.P_4_3 - (Polynomial.derivative : Polynomial ℤ → Polynomial ℤ) ErdosMollinWalsh.Delta_4_3 * ErdosMollinWalsh.P_4_3 = 4 * (Polynomial.X ^ 2 + 1) * (Polynomial.X ^ 2 - 2 * Polynomial.X - 1) * (Polynomial.X ^ 2 + 2 * Polynomial.X - 1)"
+    },
+    {
+      "name": "ErdosMollinWalsh.wronskian_coprime_powerful_3ap_bound",
+      "statement": "∀ {K : Type u_1} [inst : Field K] [CharZero K] [IsAlgClosed K] {P Δ : Polynomial K}, IsCoprime P Δ → Δ ≠ 0 → Δ.natDegree < P.natDegree → ErdosMollinWalsh.IsPowerfulPoly (P - Δ) → ErdosMollinWalsh.IsPowerfulPoly P → ErdosMollinWalsh.IsPowerfulPoly (P + Δ) → 3 * ((P.natDegree + 1) / 2) ≤ P.natDegree + Δ.natDegree - 1",
+      "statement_sha256": "e1cac36812d22b8658764ac2e1932e8198d960faa8b08aca79e43895f5f220c4"
+    },
+    {
+      "name": "ErdosMollinWalsh.wronskian_coprime_powerful_3ap_deg_delta",
+      "statement": "∀ {K : Type u_1} [inst : Field K] [CharZero K] [IsAlgClosed K] {P Δ : Polynomial K}, IsCoprime P Δ → Δ ≠ 0 → Δ.natDegree < P.natDegree → ErdosMollinWalsh.IsPowerfulPoly (P - Δ) → ErdosMollinWalsh.IsPowerfulPoly P → ErdosMollinWalsh.IsPowerfulPoly (P + Δ) → (P.natDegree + 1) / 2 + 1 ≤ Δ.natDegree",
+      "statement_sha256": "bb824d857145e67de5b8d5f8b703f70326dcffdd76e660d3b87f9016a7e8f0a8"
+    },
+    {
+      "name": "ErdosMollinWalsh.wronskian_coprime_powerful_3ap_odd_deg_delta",
+      "statement": "∀ {K : Type u_1} [inst : Field K] [CharZero K] [IsAlgClosed K] {P Δ : Polynomial K}, IsCoprime P Δ → Δ ≠ 0 → Δ.natDegree < P.natDegree → Odd P.natDegree → ErdosMollinWalsh.IsPowerfulPoly (P - Δ) → ErdosMollinWalsh.IsPowerfulPoly P → ErdosMollinWalsh.IsPowerfulPoly (P + Δ) → (P.natDegree + 1) / 2 + 2 ≤ Δ.natDegree",
+      "statement_sha256": "cfcb3d1ab326c2a22161f06182eac35b6ab5bb87df1656b86de70c0845d37be4"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → K"
+      ],
+      "name": "ErdosMollinWalsh.wronskian_coprime_powerful_kap_le_three",
+      "statement": "∀ {K : Type u_1} [inst : Field K] [CharZero K] [IsAlgClosed K] {P Δ : Polynomial K} {k : ℕ}, IsCoprime P Δ → Δ ≠ 0 → Δ.natDegree < P.natDegree → (∀ j < k, ErdosMollinWalsh.IsPowerfulPoly (P + Polynomial.C ↑j * Δ)) → k ≤ 3",
+      "statement_sha256": "bcce751eeabe993e652d678138d1a2c39191e37113144d7c2e8ab3c46c079979",
+      "statement_typed": "∀ {K : Type u_1} [inst : Field K] [CharZero K] [IsAlgClosed K] {P Δ : Polynomial K} {k : ℕ}, IsCoprime P Δ → Δ ≠ 0 → Δ.natDegree < P.natDegree → (∀ j < k, ErdosMollinWalsh.IsPowerfulPoly (P + (Polynomial.C : K → Polynomial K) (↑j : K) * Δ)) → k ≤ 3"
+    }
+  ]
+}

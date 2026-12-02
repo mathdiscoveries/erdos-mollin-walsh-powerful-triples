@@ -1,0 +1,197 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
+module
+
+public import ErdosMollinWalsh
+
+/-!
+# Complete Kernel Axiom Audit for `ErdosMollinWalsh`
+
+Runs `#print axioms` on 100% of public `theorem` and `lemma` declarations across all
+four modules in `ErdosMollinWalsh` (172 declarations, 0 `sorry`, 0 `native_decide`,
+standard axioms only).
+Generated and checked by AI systems. No human mathematician has yet refereed the proof.
+-/
+
+-- PolynomialWronskian.lean (40 declarations)
+#print axioms ErdosMollinWalsh.isPowerfulPoly_C
+#print axioms ErdosMollinWalsh.isPowerfulPoly_mul
+#print axioms ErdosMollinWalsh.isPowerfulPoly_pow
+#print axioms ErdosMollinWalsh.isPowerfulPoly_sq_mul_cube
+#print axioms ErdosMollinWalsh.isPowerfulPoly_iff_forall_irreducible_sq_dvd
+#print axioms ErdosMollinWalsh.two_le_natDegree_of_isPowerfulPoly
+#print axioms ErdosMollinWalsh.exists_irreducible_dvd_eval_map_eq_zero
+#print axioms ErdosMollinWalsh.isPowerfulPoly_map_algebraMap_iff
+#print axioms ErdosMollinWalsh.isPowerfulPoly_map_ratCast_complex_iff
+#print axioms ErdosMollinWalsh.isPowerfulPoly_map_intCast_iff_primitive_sq_dvd
+#print axioms ErdosMollinWalsh.isPowerfulPoly_map_intCast_of_sq_mul_cube
+#print axioms ErdosMollinWalsh.derivative_ne_zero_and_natDegree
+#print axioms ErdosMollinWalsh.sum_rootMultiplicity_le_natDegree
+#print axioms ErdosMollinWalsh.sum_rootMultiplicity_roots_eq_natDegree
+#print axioms ErdosMollinWalsh.powerfulPoly_sum_pred_rootMultiplicity_ge
+#print axioms ErdosMollinWalsh.disjoint_roots_toFinset_of_isCoprime
+#print axioms ErdosMollinWalsh.no_two_powerful_constant_shifts
+#print axioms ErdosMollinWalsh.no_powerful_consecutive_poly
+#print axioms ErdosMollinWalsh.no_powerful_consecutive_int_poly
+#print axioms ErdosMollinWalsh.no_powerful_triple_int_poly
+#print axioms ErdosMollinWalsh.polyWronskian_add_C_mul
+#print axioms ErdosMollinWalsh.polyWronskian_ne_zero_and_natDegree
+#print axioms ErdosMollinWalsh.rootMultiplicity_sub_one_le_polyWronskian
+#print axioms ErdosMollinWalsh.isCoprime_linear_shifts
+#print axioms ErdosMollinWalsh.wronskian_coprime_powerful_finset_bound
+#print axioms ErdosMollinWalsh.wronskian_coprime_powerful_3ap_bound
+#print axioms ErdosMollinWalsh.wronskian_coprime_powerful_3ap_deg_delta
+#print axioms ErdosMollinWalsh.wronskian_coprime_powerful_3ap_odd_deg_delta
+#print axioms ErdosMollinWalsh.no_coprime_powerful_3ap_deg_1_2_3_5
+#print axioms ErdosMollinWalsh.wronskian_coprime_powerful_kap_le_three
+#print axioms ErdosMollinWalsh.no_four_term_coprime_powerful_poly_ap
+#print axioms ErdosMollinWalsh.P_4_3_sub_Δ_4_3
+#print axioms ErdosMollinWalsh.P_4_3_add_Δ_4_3
+#print axioms ErdosMollinWalsh.wronskian_P_4_3_Δ_4_3
+#print axioms ErdosMollinWalsh.natDegree_P_4_3
+#print axioms ErdosMollinWalsh.natDegree_Δ_4_3
+#print axioms ErdosMollinWalsh.isCoprime_P_4_3_Δ_4_3_complex
+#print axioms ErdosMollinWalsh.sharp_4_3_wronskian_witness
+#print axioms ErdosMollinWalsh.wronskian_P_4_3_Delta_4_3
+#print axioms ErdosMollinWalsh.sharp_4_3_wronskian_witness_exact
+
+-- DescentAndMod8.lean (32 declarations)
+#print axioms ErdosMollinWalsh.isPowerful_one
+#print axioms ErdosMollinWalsh.isPowerful_mul
+#print axioms ErdosMollinWalsh.isPowerful_pow
+#print axioms ErdosMollinWalsh.isPowerful_sq_mul_cube
+#print axioms ErdosMollinWalsh.isPowerful_coprime_mul_iff
+#print axioms ErdosMollinWalsh.four_dvd_of_isPowerful_even
+#print axioms ErdosMollinWalsh.isPowerful_iff_exists_sq_mul_cube_squarefree
+#print axioms ErdosMollinWalsh.dvd_of_squarefree_of_forall_prime_dvd
+#print axioms ErdosMollinWalsh.sq_mul_cube_squarefree_unique
+#print axioms ErdosMollinWalsh.odd_sq_mod_eight
+#print axioms ErdosMollinWalsh.odd_sq_mul_cube_mod_eight
+#print axioms ErdosMollinWalsh.powerfulTriple_basic
+#print axioms ErdosMollinWalsh.not_even_power_pred
+#print axioms ErdosMollinWalsh.powerfulTriple_caseA_eight_dvd
+#print axioms ErdosMollinWalsh.powerfulTriple_caseB_mod8_eq_4
+#print axioms ErdosMollinWalsh.powerfulTriple_mod8_split
+#print axioms ErdosMollinWalsh.no_adjacent_squares_in_powerfulTriple
+#print axioms ErdosMollinWalsh.no_adjacent_pure_powers_of_catalan
+#print axioms ErdosMollinWalsh.squared_powerful_descent
+#print axioms ErdosMollinWalsh.minimal_powerfulTriple_ne_even_power
+#print axioms ErdosMollinWalsh.isPowerful_two_pow_mul_iff
+#print axioms ErdosMollinWalsh.isPowerful_and_four_dvd_two_pow_mul_iff
+#print axioms ErdosMollinWalsh.four_pow_mul_sq_descent
+#print axioms ErdosMollinWalsh.r1_odd_w_counterexample
+#print axioms ErdosMollinWalsh.no_powerfulTriple_not_four_dvd
+#print axioms ErdosMollinWalsh.outer_powerful_mod8_split
+#print axioms ErdosMollinWalsh.no_even_power_pred_powerfulTriple
+#print axioms ErdosMollinWalsh.no_adjacent_squares_powerfulTriple
+#print axioms ErdosMollinWalsh.no_adjacent_pure_powers_of_catalan_elim
+#print axioms ErdosMollinWalsh.no_squared_powerfulTriple_of_not_smaller
+#print axioms ErdosMollinWalsh.no_minimal_powerfulTriple_even_power
+#print axioms ErdosMollinWalsh.no_four_pow_mul_sq_powerfulTriple_of_not_smaller
+
+-- ChebyshevAndPowerOfTwo.lean (39 declarations)
+#print axioms ErdosMollinWalsh.chebT_two
+#print axioms ErdosMollinWalsh.chebT_three
+#print axioms ErdosMollinWalsh.chebT_eq_eval_T
+#print axioms ErdosMollinWalsh.chebU_eq_eval_U
+#print axioms ErdosMollinWalsh.chebT_mul
+#print axioms ErdosMollinWalsh.two_mul_chebT_mul_chebT
+#print axioms ErdosMollinWalsh.chebTU_step
+#print axioms ErdosMollinWalsh.chebT_sq_sub_chebU_sq
+#print axioms ErdosMollinWalsh.pell_chebyshev_invariance
+#print axioms ErdosMollinWalsh.dvd_chebT_of_odd
+#print axioms ErdosMollinWalsh.chebT_mono_step
+#print axioms ErdosMollinWalsh.chebT_growth_lower_bound
+#print axioms ErdosMollinWalsh.exists_two_pow_mul_odd_pos
+#print axioms ErdosMollinWalsh.chebyshev_jacobi_modulus
+#print axioms ErdosMollinWalsh.chebyshev_jacobi_not_sq_or_two_sq
+#print axioms ErdosMollinWalsh.coprime_mul_eq_pow
+#print axioms ErdosMollinWalsh.cube_middle_step1_w3
+#print axioms ErdosMollinWalsh.cube_middle_reduces_to_flt3
+#print axioms ErdosMollinWalsh.no_cube_middle_div_three
+#print axioms ErdosMollinWalsh.cube_middle_div3_impossible
+#print axioms ErdosMollinWalsh.power_of_two_half_descent
+#print axioms ErdosMollinWalsh.power_of_two_even_descent
+#print axioms ErdosMollinWalsh.int_pow_linear_mod_sq
+#print axioms ErdosMollinWalsh.lte_powerful_step
+#print axioms ErdosMollinWalsh.powModAux_eq
+#print axioms ErdosMollinWalsh.powModFuel_eq
+#print axioms ErdosMollinWalsh.oddNoDivAux_sound
+#print axioms ErdosMollinWalsh.oddNoDiv2D_sound
+#print axioms ErdosMollinWalsh.prime_of_checkOddPrime
+#print axioms ErdosMollinWalsh.checkCascadeStep_sound
+#print axioms ErdosMollinWalsh.checkCascadeList_sound
+#print axioms ErdosMollinWalsh.checkCascadeList_base2_true
+#print axioms ErdosMollinWalsh.base2ForcedDivisor_eq_prod
+#print axioms ErdosMollinWalsh.power_of_two_forced_54_digit_divisor
+#print axioms ErdosMollinWalsh.power_of_two_middle_gt_10_pow_7e52
+#print axioms ErdosMollinWalsh.no_power_of_two_two_pow_exp
+#print axioms ErdosMollinWalsh.no_power_of_two_even_descent
+#print axioms ErdosMollinWalsh.no_power_of_two_powerfulTriple_not_dvd_54_digit
+#print axioms ErdosMollinWalsh.no_power_of_two_powerfulTriple_le_10_pow_7e52
+
+-- PellAbcAndHensel.lean (61 declarations)
+#print axioms ErdosMollinWalsh.chebT_even_odd_mod_cube
+#print axioms ErdosMollinWalsh.chebT_rank_amplification
+#print axioms ErdosMollinWalsh.pell_wing1_t1_sq_bounds
+#print axioms ErdosMollinWalsh.wing1_analytic_gt_250000
+#print axioms ErdosMollinWalsh.wing1_d7_k7_not_powerful
+#print axioms ErdosMollinWalsh.wing1_d15_k15_not_powerful
+#print axioms ErdosMollinWalsh.wing1_d7_k21_not_powerful
+#print axioms ErdosMollinWalsh.sqrtBinAux_eq_of_sq
+#print axioms ErdosMollinWalsh.stripExtraAux_spec
+#print axioms ErdosMollinWalsh.stripExtraAux_dvd
+#print axioms ErdosMollinWalsh.stripPrimeBounded_dvd
+#print axioms ErdosMollinWalsh.stripPrimesBounded_dvd
+#print axioms ErdosMollinWalsh.stripPrimeBounded_spec
+#print axioms ErdosMollinWalsh.stripPrimesBounded_spec
+#print axioms ErdosMollinWalsh.oddPrimesLe97_complete
+#print axioms ErdosMollinWalsh.checkOddPowerfulLeMillion_complete
+#print axioms ErdosMollinWalsh.scanAChunk_sound
+#print axioms ErdosMollinWalsh.scanA2D_sound
+#print axioms ErdosMollinWalsh.scanBChunk_sound
+#print axioms ErdosMollinWalsh.checkNoPowerfulTripleLeMillion_true
+#print axioms ErdosMollinWalsh.no_powerfulTriple_le_million
+#print axioms ErdosMollinWalsh.fourth_power_middle_gt_trillion
+#print axioms ErdosMollinWalsh.rad_one
+#print axioms ErdosMollinWalsh.rad_dvd_and_le
+#print axioms ErdosMollinWalsh.rad_pow
+#print axioms ErdosMollinWalsh.rad_mul_of_coprime
+#print axioms ErdosMollinWalsh.rad_mul_le
+#print axioms ErdosMollinWalsh.rad_of_squarefree
+#print axioms ErdosMollinWalsh.sq_sub_one_pos_and_fac
+#print axioms ErdosMollinWalsh.rad_sq_mul_le_of_sq_mul_cube
+#print axioms ErdosMollinWalsh.abc_global_radical_slack
+#print axioms ErdosMollinWalsh.even_sq_sub_one_ne_cube
+#print axioms ErdosMollinWalsh.rad_d_cube_mul_m_sq
+#print axioms ErdosMollinWalsh.radPrimeToD_cubed_le_sq_of_isPowerful
+#print axioms ErdosMollinWalsh.abc_restricted_radical_beats_reyssat
+#print axioms ErdosMollinWalsh.abc_mth_power_middle_cutoff
+#print axioms ErdosMollinWalsh.abc_fifth_power_middle_beats_reyssat
+#print axioms ErdosMollinWalsh.isLocalNonVpOne_iff
+#print axioms ErdosMollinWalsh.isLocalNonVpOne_mod_sq
+#print axioms ErdosMollinWalsh.mem_localAdmissible_iff_exists_lift
+#print axioms ErdosMollinWalsh.isLocalNonVpOne_eq_false_iff
+#print axioms ErdosMollinWalsh.isRangeAdmissible_eq_false_iff
+#print axioms ErdosMollinWalsh.isRangeAdmissible_mod_sq
+#print axioms ErdosMollinWalsh.card_localAdmissible_eq_range_filter
+#print axioms ErdosMollinWalsh.hensel_stabilization_all_k
+#print axioms ErdosMollinWalsh.hensel_local_count_two
+#print axioms ErdosMollinWalsh.hensel_local_count_odd_prime_sq
+#print axioms ErdosMollinWalsh.hensel_local_count_odd_prime
+#print axioms ErdosMollinWalsh.sieve_density_milestones
+#print axioms ErdosMollinWalsh.sieve_density_997
+#print axioms ErdosMollinWalsh.no_fourth_power_powerfulTriple_le_trillion
+#print axioms ErdosMollinWalsh.no_powerfulTriple_violating_abc_global_slack
+#print axioms ErdosMollinWalsh.no_powerfulTriple_violating_abc_restricted_reyssat
+#print axioms ErdosMollinWalsh.no_mth_power_powerfulTriple_violating_abc_cutoff
+#print axioms ErdosMollinWalsh.no_fifth_power_powerfulTriple_violating_reyssat
+#print axioms ErdosMollinWalsh.reyssat_abc_comparison
+#print axioms ErdosMollinWalsh.oddBlock_zero
+#print axioms ErdosMollinWalsh.oddBlock_succ
+#print axioms ErdosMollinWalsh.crtTree_rat_eq
+#print axioms ErdosMollinWalsh.checkOddPrime_one_iff_prime_le_997
+#print axioms ErdosMollinWalsh.sieve_density_997_finset
