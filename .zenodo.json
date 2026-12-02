@@ -21,6 +21,11 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "https://doi.org/10.5281/zenodo.24764631",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
       "identifier": "https://mathdiscoveries.org/results/erdos-mollin-walsh-powerful-triples",
       "relation": "isSupplementTo",
       "resource_type": "other"

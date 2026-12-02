@@ -18,12 +18,12 @@ sources:
   - title: "Structural exclusions, polynomial Wronskian barriers, and power-of-two bounds for the Erdős–Mollin–Walsh conjecture"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/erdos-mollin-walsh-powerful-triples"
+    id: "https://doi.org/10.5281/zenodo.24764631"
     type: other
-    location: "https://mathdiscoveries.org/results/erdos-mollin-walsh-powerful-triples"
+    location: "https://doi.org/10.5281/zenodo.24764631"
     relationship: other
     author_endorsement: participated
-    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/erdos-mollin-walsh-powerful-triples."
   - title: "Problems and results on number theoretic properties of consecutive integers and related questions"
     authors:
       - "Paul Erdős"
