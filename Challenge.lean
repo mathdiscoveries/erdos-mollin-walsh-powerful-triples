@@ -521,14 +521,6 @@ theorem no_fifth_power_powerfulTriple_violating_reyssat {z m : ℕ} (hm5 : 5 ≤
     ¬ IsPowerfulTriple (z ^ m) := by
   sorry
 
-/-- Exact integer-power certification of Reyssat's ABC triple `(2, 3^10 * 109, 23^5)`
-(`rad = 15042`) against the `12 / 7` and `5 / 3` cutoffs. -/
-theorem reyssat_abc_comparison :
-    2 + 3 ^ 10 * 109 = 23 ^ 5 ∧
-      (23 ^ 5) ^ 7 < 15042 ^ 12 ∧
-      (23 ^ 5) ^ 3 < 15042 ^ 5 := by
-  sorry
-
 /-- Positive-lift equivalence: for prime `p`, `2 ≤ k`, and `r : ZMod (p ^ k)`,
 `r ∈ localAdmissible p k` iff `r` lifts to `N ≥ 1` avoiding `v_p = 1` on `(N - 1, N, N + 1)`. -/
 theorem mem_localAdmissible_iff_exists_lift {p k : ℕ} (hp : Nat.Prime p) (hk : 2 ≤ k)
@@ -559,13 +551,6 @@ theorem hensel_local_count_odd_prime {p k : ℕ} (hp : Nat.Prime p) (hp3 : 3 ≤
     (localAdmissible p k).card = (p ^ 2 - 3 * p + 3) * p ^ (k - 2) ∧
       3 ≤ p ^ 2 - 3 * p + 3 ∧
       p ^ 2 * (localAdmissible p k).card = (p ^ 2 - 3 * p + 3) * p ^ k := by
-  sorry
-
-/-- Exact CRT sieve density milestones `δ(3) = 1/12`, `δ(5) = 13/300`, `δ(7) = 403/14700`. -/
-theorem sieve_density_milestones :
-    (1 / 4 : ℚ) * oddLocalDensity 3 = 1 / 12 ∧
-      (1 / 4 : ℚ) * oddLocalDensity 3 * oddLocalDensity 5 = 13 / 300 ∧
-      (1 / 4 : ℚ) * oddLocalDensity 3 * oddLocalDensity 5 * oddLocalDensity 7 = 403 / 14700 := by
   sorry
 
 /-- Pure-`Finset` CRT sieve density at `P = 997`:

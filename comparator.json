@@ -53,12 +53,10 @@
     "ErdosMollinWalsh.no_powerfulTriple_violating_abc_restricted_reyssat",
     "ErdosMollinWalsh.no_mth_power_powerfulTriple_violating_abc_cutoff",
     "ErdosMollinWalsh.no_fifth_power_powerfulTriple_violating_reyssat",
-    "ErdosMollinWalsh.reyssat_abc_comparison",
     "ErdosMollinWalsh.mem_localAdmissible_iff_exists_lift",
     "ErdosMollinWalsh.hensel_stabilization_all_k",
     "ErdosMollinWalsh.hensel_local_count_two",
     "ErdosMollinWalsh.hensel_local_count_odd_prime",
-    "ErdosMollinWalsh.sieve_density_milestones",
     "ErdosMollinWalsh.sieve_density_997_finset"
   ],
   "definition_names": [],

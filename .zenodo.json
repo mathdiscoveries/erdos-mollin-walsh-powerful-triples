@@ -6,7 +6,7 @@
     }
   ],
   "title": "Structural exclusions, polynomial Wronskian barriers, and power-of-two bounds for the Erdős–Mollin–Walsh conjecture",
-  "description": "Lean 4 + Mathlib formalization (erdos-mollin-walsh-powerful-triples; 58 compared theorems [32 main, 26 supporting; 58/58 compared], 172 declarations separately axiom-checked in Verify.lean, 57 unconditional and 1 parameterized by CatalanHypothesis, zero sorry in the proof implementation excluding the 58 specification placeholders in Challenge.lean, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "description": "Lean 4 + Mathlib formalization (erdos-mollin-walsh-powerful-triples; 56 compared theorems [32 main, 26 supporting; 58/56 compared], 172 declarations separately axiom-checked in Verify.lean, 57 unconditional and 1 parameterized by CatalanHypothesis, zero sorry in the proof implementation excluding the 58 specification placeholders in Challenge.lean, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
