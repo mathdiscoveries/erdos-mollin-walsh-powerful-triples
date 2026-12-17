@@ -380,14 +380,6 @@
       "kind": "division_operator"
     },
     {
-      "declaration": "ErdosMollinWalsh.sieve_density_milestones",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Rat"
-      ],
-      "kind": "division_operator"
-    },
-    {
       "declaration": "ErdosMollinWalsh.wronskian_coprime_powerful_3ap_bound",
       "details": [
         "HDiv.hDiv",
@@ -447,7 +439,7 @@
       "kind": "junk_value_api"
     }
   ],
-  "kind": "ourotrix-fidelity-packet",
+  "kind": "fidelity-packet",
   "schema_version": 1,
   "spec_module": "Challenge",
   "theorems": [
@@ -693,11 +685,6 @@
       "statement_sha256": "426d96a95f2d50cdce2f6e91b7add5145b7c1a0929a64d38291500d8fd6f2e24"
     },
     {
-      "name": "ErdosMollinWalsh.reyssat_abc_comparison",
-      "statement": "2 + 3 ^ 10 * 109 = 23 ^ 5 ∧ (23 ^ 5) ^ 7 < 15042 ^ 12 ∧ (23 ^ 5) ^ 3 < 15042 ^ 5",
-      "statement_sha256": "60a7531ef3aeb17c583e03a349ef4244aa234f1380187ebbdb17de78c6bed82e"
-    },
-    {
       "name": "ErdosMollinWalsh.sharp_4_3_wronskian_witness_exact",
       "statement": "have PC := Polynomial.map (Int.castRingHom ℂ) ErdosMollinWalsh.P_4_3;\nhave DC := Polynomial.map (Int.castRingHom ℂ) ErdosMollinWalsh.Delta_4_3;\nPC.natDegree = 4 ∧ DC.natDegree = 3 ∧ DC.natDegree = (PC.natDegree + 1) / 2 + 1 ∧ IsCoprime (PC - DC) PC ∧ IsCoprime PC (PC + DC) ∧ IsCoprime (PC - DC) (PC + DC) ∧ ErdosMollinWalsh.IsPowerfulPoly (PC - DC) ∧ ErdosMollinWalsh.IsPowerfulPoly PC ∧ ErdosMollinWalsh.IsPowerfulPoly (PC + DC)",
       "statement_sha256": "a670d10ecd332a226bd7e2a4d8c74cb2a0f0b57a62b9e4187791244cdce7dc90"
@@ -706,11 +693,6 @@
       "name": "ErdosMollinWalsh.sieve_density_997_finset",
       "statement": "have δ := 1 / 4 * {p ∈ Finset.range 998 | 3 ≤ p ∧ Nat.Prime p}.prod ErdosMollinWalsh.oddLocalDensity;\n0 < δ ∧ 818 * δ ≤ 1 ∧ 1 < 819 * δ ∧ 800 * δ < 1",
       "statement_sha256": "7c601f9ddd7812fc43934bffb73dbb9ccc22ec0617d9d271efd62b9abe5a7534"
-    },
-    {
-      "name": "ErdosMollinWalsh.sieve_density_milestones",
-      "statement": "1 / 4 * ErdosMollinWalsh.oddLocalDensity 3 = 1 / 12 ∧ 1 / 4 * ErdosMollinWalsh.oddLocalDensity 3 * ErdosMollinWalsh.oddLocalDensity 5 = 13 / 300 ∧ 1 / 4 * ErdosMollinWalsh.oddLocalDensity 3 * ErdosMollinWalsh.oddLocalDensity 5 * ErdosMollinWalsh.oddLocalDensity 7 = 403 / 14700",
-      "statement_sha256": "ee936ea9feada492104b080a9cdb319aa34798cc47c4a0f5aef8df332b5d5e3d"
     },
     {
       "name": "ErdosMollinWalsh.sq_mul_cube_squarefree_unique",

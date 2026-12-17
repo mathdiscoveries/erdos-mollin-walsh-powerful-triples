@@ -6,7 +6,7 @@
     }
   ],
   "title": "Structural exclusions, polynomial Wronskian barriers, and power-of-two bounds for the Erdős–Mollin–Walsh conjecture",
-  "description": "Lean 4 + Mathlib formalization (erdos-mollin-walsh-powerful-triples; 56 compared theorems [32 main, 26 supporting; 58/56 compared], 172 declarations separately axiom-checked in Verify.lean, 57 unconditional and 1 parameterized by CatalanHypothesis, zero sorry in the proof implementation excluding the 58 specification placeholders in Challenge.lean, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "description": "Lean 4 + Mathlib formalization (erdos-mollin-walsh-powerful-triples; 56 compared theorems [32 main, 24 supporting; 56/56 compared], 172 declarations separately axiom-checked in Verify.lean, 55 unconditional and 1 parameterized by CatalanHypothesis, zero sorry in the proof implementation excluding the 56 specification placeholders in Challenge.lean, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -47,6 +47,71 @@
     },
     {
       "identifier": "10.5281/zenodo.23271948",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.1080/00029890.1981.11995246",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1093/qmath/32.3.349",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.4064/aa-78-4-401-403",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1080/00029890.1970.11992598",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1080/00150517.1976.12430562",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.4064/aa240214-3-4",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2402.09827",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.1142/S1793042124500027",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2503.21485",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2507.16828",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.1007/s10474-026-01607-w",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2608.23418",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2609.25011",
       "relation": "references",
       "resource_type": "publication-preprint"
     }

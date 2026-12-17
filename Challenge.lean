@@ -25,7 +25,7 @@ public import Mathlib.RingTheory.Polynomial.GaussLemma
 /-!
 # Palomar Challenge: Erdős–Mollin–Walsh Conjecture (#364)
 
-Self-contained problem specification for all 58 compared main theorems of `ErdosMollinWalsh`:
+Self-contained problem specification for all 56 compared theorems (32 main and 24 supporting) of `ErdosMollinWalsh`:
 - Sharp polynomial Wronskian barriers, `(4, 3)` saturation, `D ∈ {1, 2, 3, 5}` exclusions,
   and `k ≤ 3` AP bounds over `K[X]` and `ℤ[X]`;
 - Canonical `a ^ 2 * b ^ 3` representation, 2-adic / mod-8 outer-kernel split, adjacent square

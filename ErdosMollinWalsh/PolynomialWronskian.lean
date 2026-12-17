@@ -33,8 +33,8 @@ Generated and checked by AI systems. No human mathematician has yet refereed the
      and closure under `A ^ 2 * B ^ 3` (`isPowerfulPoly_map_intCast_of_sq_mul_cube`).
 2. **Constant-Shift Impossibility (`no_two_powerful_constant_shifts`,
    `no_powerful_consecutive_int_poly`, `no_powerful_triple_int_poly`)**:
-   - No non-constant `P : K[X]` (`1 ≤ P.natDegree`) in characteristic `0` has two powerful
-     constant shifts `P + C c₁` and `P + C c₂` (`c₁ ≠ c₂`).
+   - Over an algebraically closed field `K` of characteristic `0`, no non-constant `P : K[X]`
+     (`1 ≤ P.natDegree`) has two powerful constant shifts `P + C c₁` and `P + C c₂` (`c₁ ≠ c₂`).
    - Transferred to `ℚ[X]` and `ℤ[X]` via `Polynomial.map (Int.castRingHom ℂ)`: no non-constant
      integer polynomial `P : ℤ[X]` makes `(P - 1)` and `(P + 1)` (hence `(P - 1, P, P + 1)`)
      simultaneously powerful over `ℂ[X]`.
@@ -42,7 +42,7 @@ Generated and checked by AI systems. No human mathematician has yet refereed the
    `wronskian_coprime_powerful_kap_le_three`)**:
    - Exact polynomial Wronskian `polyWronskian P Δ = Δ * P.derivative - Δ.derivative * P` of
      degree `P.natDegree + Δ.natDegree - 1` whenever `Δ ≠ 0` and `Δ.natDegree < P.natDegree`.
-   - For coprime powerful 3-APs `(P - Δ, P, P + Δ)`:
+   - For coprime powerful 3-APs `(P - Δ, P, P + Δ)` over an algebraically closed field `K` of characteristic `0`:
      `3 * ((P.natDegree + 1) / 2) ≤ P.natDegree + Δ.natDegree - 1`, giving
      `(P.natDegree + 1) / 2 + 1 ≤ Δ.natDegree` generally and
      `(P.natDegree + 1) / 2 + 2 ≤ Δ.natDegree` whenever `Odd P.natDegree` (excluding

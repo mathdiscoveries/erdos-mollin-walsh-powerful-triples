@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Structural exclusions, polynomial Wronskian barriers, and power-of-two bounds for the Erdős–Mollin–Walsh conjecture"
-  description: "The Erdős–Mollin–Walsh Conjecture (#364) asserts no natural n >= 2 makes n - 1, n, n + 1 all powerful (positive integers m where p^2 | m for every prime p | m). This pure-kernel Lean 4 package formalizes 56 compared theorems (32 main, 26 supporting; 57 unconditional, 1 assuming CatalanHypothesis; standard axioms only): polynomial Wronskian barriers (general bound attained at (4, 3), odd-degree at (7, 6)), degree {1, 2, 3, 5} exclusions, k <= 3 AP bounds; canonical a^2 b^3 uniqueness, mod-8 outer-kernel split, adjacent-square and Catalan-conditional pure-power exclusions; a least triple center cannot be z^(2k) (k >= 2), and for powerful w (r >= 2 or 2 | w) a triple at 4^r w^2 descends to 2^r w; Chebyshev-Jacobi, cube-middle FLT(3), and 54-digit LTE divisor L forcing a >= L and 2^a > 10^(7.08 x 10^52) for any power-of-two triple center; Wing-1 T_{d'}(T_1) > 10^23 for admissible parameters (d > 250,000), n <= 10^6 and fourth-power z^4 <= 10^{12} exclusions, ABC exclusions, Hensel stabilization for k >= 2, and CRT density through P = 997. https://mathdiscoveries.org/results/erdos-mollin-walsh-powerful-triples"
+  description: "The Erdős–Mollin–Walsh Conjecture (#364) asserts no natural n >= 2 makes n - 1, n, n + 1 all powerful (positive integers m where p^2 | m for every prime p | m). This pure-kernel Lean 4 package formalizes 56 compared theorems (32 main, 24 supporting; 55 unconditional, 1 assuming CatalanHypothesis; standard axioms only): polynomial Wronskian barriers (general bound attained at (4, 3), odd-degree at (7, 6)), degree {1, 2, 3, 5} exclusions, k <= 3 AP bounds; canonical a^2 b^3 uniqueness, mod-8 outer-kernel split, adjacent-square and Catalan-conditional pure-power exclusions; a least triple center cannot be z^(2k) (k >= 2), and for powerful w (r >= 2 or 2 | w) a triple at 4^r w^2 descends to 2^r w; Chebyshev-Jacobi, cube-middle FLT(3), and 54-digit LTE divisor L forcing a >= L and 2^a > 10^(7.08 x 10^52) for any power-of-two triple center; Wing-1 T_{d'}(T_1) > 10^23 for admissible parameters (d > 250,000), n <= 10^6 and fourth-power z^4 <= 10^{12} exclusions, ABC exclusions, Hensel stabilization for k >= 2, and CRT density through P = 997. https://mathdiscoveries.org/results/erdos-mollin-walsh-powerful-triples"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -19,7 +19,7 @@ sources:
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.24764631"
-    type: other
+    type: paper
     location: "https://doi.org/10.5281/zenodo.24764631"
     relationship: other
     author_endorsement: participated
@@ -34,6 +34,7 @@ sources:
   - title: "Occurrences of consecutive odd powerful numbers"
     authors:
       - "W. A. Sentance"
+    id: "https://doi.org/10.1080/00029890.1981.11995246"
     type: paper
     location: "Amer. Math. Monthly 88 (1981), no. 4, 272-274"
     relationship: background
@@ -41,8 +42,9 @@ sources:
   - title: "Polynomial identities and Hauptmoduln"
     authors:
       - "W. W. Stothers"
+    id: "https://doi.org/10.1093/qmath/32.3.349"
     type: paper
-    location: "Quart. J. Math. Oxford Ser. (2) 32 (1981), 349-370"
+    location: "Quart. J. Math. Oxford Ser. (2) 32 (1981), no. 3, 349-370"
     relationship: independently-proves
     note: "Function-field ABC inequality; polynomial constant-shift impossibility (a consequence of Stothers-Mason) is independently proved in no_two_powerful_constant_shifts."
   - title: "Diophantine Equations over Function Fields"
@@ -70,6 +72,7 @@ sources:
   - title: "The Diophantine equation x^4 - D y^2 = 1 II"
     authors:
       - "J. H. E. Cohn"
+    id: "https://doi.org/10.4064/aa-78-4-401-403"
     type: paper
     location: "Acta Arith. 78 (1997), no. 4, 401-403"
     relationship: background
@@ -107,11 +110,113 @@ sources:
     location: "Zenodo 10.5281/zenodo.23271948 (Oct. 2026)"
     relationship: background
     note: "Preprint on triples of consecutive powerful numbers, Pell addresses, height inequalities, and witnesses; primary text verified and credited in the companion paper."
+  - title: "Powerful numbers"
+    authors:
+      - "S. W. Golomb"
+    id: "https://doi.org/10.1080/00029890.1970.11992598"
+    type: paper
+    location: "Amer. Math. Monthly 77 (1970), 848-852"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Crossref bibliographic metadata verified (full text unread). Background definition of powerful numbers and consecutive powerful pairs."
+  - title: "Consecutive integer pairs of powerful numbers and related Diophantine equations"
+    authors:
+      - "D. T. Walker"
+    id: "https://doi.org/10.1080/00150517.1976.12430562"
+    type: paper
+    location: "Fibonacci Quart. 14 (1976), 111-116"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Crossref bibliographic metadata verified (full text unread). Early Pell-based infinite families of consecutive powerful pairs."
+  - title: "A counterexample to the Pellian equation conjecture of Mordell"
+    authors:
+      - "A. Reinhart"
+    id: "https://doi.org/10.4064/aa240214-3-4"
+    type: paper
+    location: "Acta Arith. 215 (2024), 85-95 (arXiv:2402.09827)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Crossref and arXiv metadata/abstract verified. Search data for squarefree d dividing U_1(d), including d = 4,099,215."
+  - title: "Arithmetic progressions in squarefull numbers"
+    authors:
+      - "P. Bajpai"
+      - "M. A. Bennett"
+      - "T. H. Chan"
+    id: "https://doi.org/10.1142/S1793042124500027"
+    type: paper
+    location: "Int. J. Number Theory 20 (2024), 19-45"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Crossref bibliographic metadata verified (full text unread). Background on powerful-number arithmetic progressions and Erdős (1976) attribution."
+  - title: "A note on three consecutive powerful numbers"
+    authors:
+      - "T. H. Chan"
+    id: "https://arxiv.org/abs/2503.21485"
+    type: paper
+    location: "Integers 25 (2025), Paper A7 (arXiv:2503.21485)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "arXiv abstract and metadata verified directly. Background cube-middle exclusions with single-prime outer factors."
+  - title: "Nonexistence of Consecutive Powerful Triplets Around Cubes with Prime-Square Factors"
+    authors:
+      - "J. She"
+    id: "https://arxiv.org/abs/2507.16828"
+    type: paper
+    location: "arXiv:2507.16828 (2025)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "arXiv abstract and metadata verified directly. Background cube-middle exclusions with prime-square outer constraints."
+  - title: "A remark on three consecutive powerful numbers"
+    authors:
+      - "T. D. Son"
+    id: "https://doi.org/10.1007/s10474-026-01607-w"
+    type: paper
+    location: "Acta Math. Hungar. 178 (2026), 339-342"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Crossref bibliographic metadata verified (full text unread). Restricted cubic-part exclusions around x^m +/- 1."
+  - title: "An elementary note on three consecutive powerful numbers"
+    authors:
+      - "W. Ma"
+    id: "https://arxiv.org/abs/2608.23418"
+    type: paper
+    location: "arXiv:2608.23418 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "arXiv abstract and metadata verified directly. Recent m-th power middle restrictions under prime-factor conditions."
+  - title: "A Kernel-Certified Verification of the Erdős-Mollin-Walsh Conjecture below 10^{14}"
+    authors:
+      - "I. Mian"
+      - "S. Siddique"
+    id: "https://arxiv.org/abs/2609.25011"
+    type: paper
+    location: "arXiv:2609.25011 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "arXiv abstract and metadata verified directly. Prior computational verification below 10^{14} documented as background context."
+  - title: "OEIS A076445: Powerful numbers k such that k + 2 is also powerful"
+    authors:
+      - "OEIS Foundation Inc."
+    id: "https://oeis.org/A076445"
+    type: other
+    location: "https://oeis.org/A076445"
+    relationship: background
+    author_endorsement: n/a
+    note: "Verified via OEIS API. Background sequence for distance-2 odd powerful pairs."
+  - title: "OEIS A135735: Squarefree d dividing the fundamental unit coefficient U_1"
+    authors:
+      - "OEIS Foundation Inc."
+    id: "https://oeis.org/A135735"
+    type: other
+    location: "https://oeis.org/A135735"
+    relationship: background
+    author_endorsement: n/a
+    note: "Verified via OEIS API. Background Wing-2 Pell kernel sequence up to 39,028,039,587,479."
 
 related_formalizations: []
 
 status:
-  scope: "Lean 4 + Mathlib formalization of 56 compared theorems, comprising 32 main and 26 supporting (58/56 compared in Challenge.lean/comparator.json; erratum: frozen Challenge.lean header synopsis writes '56 compared main theorems'), with 172 declarations separately axiom-checked in Verify.lean (9 .lean files, 6,421 lines, zero sorry in the proof implementation excluding the 58 specification placeholders in Challenge.lean, zero native_decide, standard axioms only). 57 compared theorems are unconditional and 1 (no_adjacent_pure_powers_of_catalan_elim) takes CatalanHypothesis (Mihăilescu 2004) explicitly; general Erdős #364 remains open."
+  scope: "Lean 4 + Mathlib formalization of 56 compared theorems, comprising 32 main and 24 supporting (56/56 compared in Challenge.lean/comparator.json), with 172 public theorems and lemmas explicitly listed in Verify.lean (9 .lean files, 6,421 lines, zero sorry in the proof implementation excluding the 56 specification placeholders in Challenge.lean, zero native_decide, standard axioms only). 55 compared theorems are unconditional and 1 (no_adjacent_pure_powers_of_catalan_elim) takes CatalanHypothesis (Mihăilescu 2004) explicitly; general Erdős #364 remains open."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -120,24 +225,23 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI research systems"
-      tool_setup: "AI research systems."
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud and local compute"
-      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical checking was performed by the Lean 4 kernel and local Comparator checks (Palomar submission-pipeline checking is pending submission)."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
-
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 fidelity:
-  divergences: "Of the 56 compared theorems (32 main, 26 supporting), 57 are proved unconditionally in pure-kernel Lean 4 and 1 (no_adjacent_pure_powers_of_catalan_elim) takes CatalanHypothesis (Mihăilescu 2004) as an explicit Prop hypothesis. Positive-solution generation from the fundamental Pell solution (Sentance 1981; Mollin & Walsh 1986) is cited separately outside the compared package: the compared theorems take their Pell/Chebyshev parameters explicitly, and the package does not compare a proof of fundamental-solution generation or its identification with the chebT and chebU recurrences. Bundled external zero-float Python computations certified in m1_receipt.json (D_max = 250,000 CF Pell scan covering 25,334 squarefree kernels d = 7 mod 8, 10^{11} two-wing sieve checking 102,944 survivors, 18-kernel multi-witness ladders, and 17-prime 54-digit LTE cross-check) are documented separately in BARRIERS.md outside this Lean kernel package."
+  divergences: "Of the 56 compared theorems (32 main, 24 supporting), 55 are proved unconditionally in pure-kernel Lean 4 and 1 (no_adjacent_pure_powers_of_catalan_elim) takes CatalanHypothesis (Mihăilescu 2004) as an explicit Prop hypothesis. Positive-solution generation from the fundamental Pell solution (Sentance 1981; Mollin & Walsh 1986) is cited separately outside the compared package: the compared theorems take their Pell/Chebyshev parameters explicitly, and the package does not compare a proof of fundamental-solution generation or its identification with the chebT and chebU recurrences. Bundled external zero-float Python computations certified in the companion archive at https://mathdiscoveries.org/results/erdos-mollin-walsh-powerful-triples (D_max = 250,000 CF Pell scan covering 25,334 squarefree kernels d = 7 mod 8, 10^{11} two-wing sieve checking 102,944 survivors, 18-kernel multi-witness ladders, and 17-prime 54-digit LTE cross-check) sit outside this Lean kernel package and cannot be independently confirmed from this Lean snapshot alone."
 
 review:
   status: agent-reviewed
   reviewers:
-    - "AI review systems"
-  notes: "Checked via ErdosMollinWalsh/Verify.lean (172 declarations axiom-checked) and ErdosMollinWalsh/Sanity.lean (84 public theorems: 49 non-vacuity witnesses plus 35 definition tests covering 13 of 14 public definitions; zero sorry in the proof implementation excluding the 58 specification placeholders in Challenge.lean, zero native_decide, standard axioms only). Mechanical statement comparison matched all 58/58 theorems; no Palomar registry submission has been made yet. No human mathematician has yet refereed the proof."
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "Checked locally via ErdosMollinWalsh/Verify.lean (172 public theorems and lemmas explicitly listed in Verify.lean) and ErdosMollinWalsh/Sanity.lean (84 public theorems: 49 hypothesis-satisfiability checks plus 35 definition tests covering 13 of 14 public definitions; zero sorry in the proof implementation excluding the 56 specification placeholders in Challenge.lean, zero native_decide, standard axioms only). Local mechanical statement comparison matched all 56/56 theorems; no Palomar registry submission has been made yet (mechanical checking and editorial review in the Palomar submission pipeline are pending submission). An automated statement-fidelity assessment mapped the 56 formal Lean theorem statements against their informal mathematical statements; the pinned ErdosMollinWalsh/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability check references, domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "ErdosMollinWalsh"
@@ -237,15 +341,13 @@ alignment:
     - name: "even_sq_sub_one_ne_cube"
       informal: "Unconditional elimination of n^2 - 1 = d^3 for every even natural n >= 2."
     - name: "radPrimeToD_cubed_le_sq_of_isPowerful"
-      informal: "Non-vacuity of the restricted cofactor regime: IsPowerful m implies radPrimeToD(m, d)^3 <= rad(m)^3 <= m^2."
+      informal: "Hypothesis satisfiability for the restricted cofactor regime: IsPowerful m implies radPrimeToD(m, d)^3 <= rad(m)^3 <= m^2."
     - name: "no_powerfulTriple_violating_abc_restricted_reyssat"
       informal: "Restricted-radical cofactor ABC cutoff (q > 12/7): if d >= 1 is squarefree, m >= 1, n^2 - 1 = d^3 * m^2, radPrimeToD(m, d)^3 <= m^2, and n^14 <= rad(n*(n^2 - 1))^12, then n is not a powerful-triple center."
     - name: "no_mth_power_powerfulTriple_violating_abc_cutoff"
       informal: "Both-wing m-th power middle ABC cutoff (factor 7^m): for m >= 1, if (z^(2*m))^(m + 1) <= 7^m * rad(z^m*(z^(2*m) - 1))^(2*m), then z^m is not a powerful-triple center."
     - name: "no_fifth_power_powerfulTriple_violating_reyssat"
       informal: "Both-wing m >= 5 middle ABC cutoff (q > 5/3): for m >= 5, if (z^(2*m))^3 <= rad(z^m*(z^(2*m) - 1))^5, then z^m is not a powerful-triple center."
-    - name: "reyssat_abc_comparison"
-      informal: "Exact integer-power certification of Reyssat's ABC triple (2, 3^10 * 109, 23^5) against the 12/7 and 5/3 cutoffs."
     - name: "mem_localAdmissible_iff_exists_lift"
       informal: "Equivalence of membership in localAdmissible p k (prime p, k >= 2) with existence of a positive lift N >= 1 avoiding v_p = 1 on (N - 1, N, N + 1)."
     - name: "hensel_stabilization_all_k"
@@ -254,9 +356,5 @@ alignment:
       informal: "Complete p = 2 Hensel count |A(2^k)| = 2^(k - 2) and 4 * |A(2^k)| = 2^k for every k >= 2."
     - name: "hensel_local_count_odd_prime"
       informal: "Complete odd-prime Hensel count |A(p^k)| = (p^2 - 3*p + 3) * p^(k - 2) with 3 <= p^2 - 3*p + 3 and p^2 * |A(p^k)| = (p^2 - 3*p + 3) * p^k for every odd prime p >= 3 and every k >= 2."
-    - name: "sieve_density_milestones"
-      informal: "Exact CRT sieve density milestones delta(3) = 1/12, delta(5) = 13/300, delta(7) = 403/14700."
     - name: "sieve_density_997_finset"
       informal: "Pure-Finset CRT local density product through prime P = 997 proving 0 < delta(997), 818 * delta(997) <= 1 < 819 * delta(997), and 800 * delta(997) < 1."
-
-acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to Paul Erdős, W. A. Sentance, W. W. Stothers, and R. C. Mason and cited authors in sources."
