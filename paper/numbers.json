@@ -1,0 +1,1245 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "poly_4_3_squares",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "poly_4_3_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "poly_4_3_wronskian_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "poly_7_6_factors",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "poly_7_6_bezout_32768",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "poly_7_6_degrees",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "poly_excluded_degrees_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "wronskian_k4_impossible",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "odd_sq_mod8_eq_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mod8_case_a",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mod8_case_b",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "r1_boundary_9_49",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "valid_4r_w2_2_9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "valid_4r_w2_2_49",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "valid_4r_w2_1_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "valid_4r_w2_1_36",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "catalan_neighbors_not_triple",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "r1_odd_non2w_samples",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_7_base",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_invariance_k1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_invariance_k2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_invariance_k3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_invariance_k4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_invariance_k5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_invariance_k6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell_invariance_k7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_3_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_3_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_3_12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_3_16",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_3_20",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_3_24",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_3_28",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_3_32",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_3_36",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_3_40",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_5_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_5_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_5_12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_5_16",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_5_20",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_5_24",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_5_28",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_5_32",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_5_36",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_5_40",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_11_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_11_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_11_12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_11_16",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_11_20",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_11_24",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_11_28",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_11_32",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_11_36",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_11_40",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_13_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_13_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_13_12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_13_16",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_13_20",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_13_24",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_13_28",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_13_32",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_13_36",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_13_40",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_19_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_19_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_19_12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_19_16",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_19_20",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_19_24",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_19_28",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_19_32",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_19_36",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_19_40",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_21_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_21_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_21_12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_21_16",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_21_20",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_21_24",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_21_28",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_21_32",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_21_36",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cj_21_40",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "flt3_id_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "flt3_id_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "flt3_id_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "flt3_id_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "flt3_id_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "flt3_id_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "flt3_id_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "flt3_id_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "flt3_id_9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "flt3_id_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "flt3_id_11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "flt3_id_12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "flt3_id_13",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "flt3_id_14",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lte_17_primes_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lte_divisor_exact_54_digits",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lte_min_exp_check",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sayim_digits_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "wing1_t1_cap_sound",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cf_even_period_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "wing1_killed_7_130576328",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cf_even_period_15",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "wing1_killed_15_13837575261124",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cf_even_period_23",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cf_even_period_31",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cf_even_period_39",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cf_even_period_47",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cf_even_period_55",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cf_even_period_71",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cf_even_period_79",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cf_even_period_87",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cf_even_period_95",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cf_250k_counts",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "wing1_two_points_below_1e23",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "wing1_7_21_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "powerful_1e6_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "two_wing_1e11_clean",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ladder_18_kernels",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ladder_min_159127",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "reinhart_details",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "reinhart_cofactor_divisors",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "reyssat_exact_ineq",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "abc_slack_14_196",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hensel_p2_k2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hensel_p2_k3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hensel_p2_k4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hensel_p2_k5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hensel_p3_k2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hensel_p3_k3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hensel_p3_k4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hensel_p5_k2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hensel_p5_k3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hensel_p5_k4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hensel_p7_k2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hensel_p7_k3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hensel_p7_k4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hensel_p11_k2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hensel_p11_k3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hensel_p11_k4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "crt_milestones_exact",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "cf_d_max",
+      "note": "input_param: Upper bound on squarefree kernels d in CF Pell scan",
+      "raw": "250000"
+    },
+    {
+      "key": "reinhart_d",
+      "note": "input_param: Reinhart first even-T_1 Wing-2 kernel (4,099,215)",
+      "raw": "4099215"
+    },
+    {
+      "key": "sayim_max_a",
+      "note": "input_param: Sayim Oct 2026 Open Problem C exponent bound",
+      "raw": "100000"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "tab_crt_milestones": "2 & 1 & 4 & $1/4$ & $4$ \\\\\n3 & 3 & 9 & $1/12$ & $12$ \\\\\n5 & 13 & 25 & $13/300$ & $23$ \\\\\n7 & 31 & 49 & $403/14{,}700$ & $36$ \\\\\n97 & 9121 & 9409 & $< 1/249$ & $249$ \\\\\n997 & 991{,}021 & 994{,}009 & $< 1/800$ & $818$ \\\\",
+    "tab_wing1_ladders": "7 & 7 & 4 & 1 & 29, 197, \\dots (+3 R2) & $>10^{2.30\\times 10^{17}}$ \\\\\n15 & 15 & 2 & 1 & 19, 61, \\dots (+5 R2) & $>10^{1.15\\times 10^{25}}$ \\\\\n31 & 31 & 8 & 4 & 5, 19, \\dots (+8 R2) & $>10^{9.96\\times 10^{32}}$ \\\\\n119 & 119 & 4 & 3 & 3, 5, \\dots (+17 R2) & $>10^{2.31\\times 10^{65}}$ \\\\\n4{,}099{,}215 & 1 & 436 & 228 & 701 & $>10^{159{,}127}$ \\\\",
+    "tab_wronskian_degrees": "1 & Odd & 3 & 3 & Impossible ($\\ge D$) \\\\\n2 & Even & 2 & 3 & Impossible ($\\ge D$) \\\\\n3 & Odd & 4 & 6 & Impossible ($\\ge D$) \\\\\n4 & Even & 3 & 6 & Attained at $(4, 3)$ \\\\\n5 & Odd & 5 & 9 & Impossible ($\\ge D$) \\\\\n6 & Even & 4 & 9 & Admissible range \\\\\n7 & Odd & 6 & 12 & Attained at $(7, 6)$ \\\\\n8 & Even & 5 & 12 & Admissible range \\\\"
+  },
+  "values": {
+    "ap_max_k": {
+      "auxiliary": false,
+      "key": "ap_max_k",
+      "note": "Largest AP length k not excluded by Wronskian root-order bound k*ceil(D/2) <= 2D - 2",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "cf_d_max": {
+      "auxiliary": false,
+      "key": "cf_d_max",
+      "note": "input_param: Upper bound on squarefree kernels d in CF Pell scan",
+      "ratio": null,
+      "raw": "250000",
+      "tex": "250{,}000",
+      "word": "two hundred fifty thousand"
+    },
+    "cf_even_t1": {
+      "auxiliary": false,
+      "key": "cf_even_t1",
+      "note": "Kernels <= 250,000 with 4 | T_1(d)",
+      "ratio": null,
+      "raw": "17595",
+      "tex": "17{,}595",
+      "word": "seventeen thousand five hundred ninety-five"
+    },
+    "cf_kernels_7mod8": {
+      "auxiliary": false,
+      "key": "cf_kernels_7mod8",
+      "note": "Squarefree kernels d == 7 mod 8 up to 250,000",
+      "ratio": null,
+      "raw": "25334",
+      "tex": "25{,}334",
+      "word": "twenty-five thousand three hundred thirty-four"
+    },
+    "cf_odd_t1": {
+      "auxiliary": false,
+      "key": "cf_odd_t1",
+      "note": "Kernels <= 250,000 with odd T_1(d)",
+      "ratio": null,
+      "raw": "7739",
+      "tex": "7739",
+      "word": "seven thousand seven hundred thirty-nine"
+    },
+    "cf_unique_u1_div_d": {
+      "auxiliary": false,
+      "key": "cf_unique_u1_div_d",
+      "note": "Unique kernel <= 250,000 with d | U_1(d)",
+      "ratio": null,
+      "raw": "209991",
+      "tex": "209{,}991",
+      "word": "two hundred nine thousand nine hundred ninety-one"
+    },
+    "cf_wing2_even_t1": {
+      "auxiliary": false,
+      "key": "cf_wing2_even_t1",
+      "note": "Even-T_1 Wing-2 kernels <= 250,000",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "crt_delta_3": {
+      "auxiliary": false,
+      "key": "crt_delta_3",
+      "note": "Exact CRT density at P = 3",
+      "ratio": null,
+      "raw": "1/12",
+      "tex": "1/12",
+      "word": null
+    },
+    "crt_delta_5": {
+      "auxiliary": false,
+      "key": "crt_delta_5",
+      "note": "Exact CRT density at P = 5",
+      "ratio": null,
+      "raw": "13/300",
+      "tex": "13/300",
+      "word": null
+    },
+    "crt_delta_7": {
+      "auxiliary": false,
+      "key": "crt_delta_7",
+      "note": "Exact CRT density at P = 7",
+      "ratio": null,
+      "raw": "403/14700",
+      "tex": "403/14{,}700",
+      "word": null
+    },
+    "crt_inv_floor_997": {
+      "auxiliary": false,
+      "key": "crt_inv_floor_997",
+      "note": "Exact floor(1 / delta(997)) = 818",
+      "ratio": null,
+      "raw": "818",
+      "tex": "818",
+      "word": "eight hundred eighteen"
+    },
+    "crt_scaled_1e18": {
+      "auxiliary": false,
+      "key": "crt_scaled_1e18",
+      "note": "Exact floor(10^18 * delta(997))",
+      "ratio": null,
+      "raw": "1221252686745961",
+      "tex": "1{,}221{,}252{,}686{,}745{,}961",
+      "word": null
+    },
+    "exp1_guard_m1": {
+      "auxiliary": false,
+      "key": "exp1_guard_m1",
+      "note": "2*9 = 18 fails 4-divisibility",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "exp1_guard_m2": {
+      "auxiliary": false,
+      "key": "exp1_guard_m2",
+      "note": "2*49 = 98 fails 4-divisibility",
+      "ratio": null,
+      "raw": "98",
+      "tex": "98",
+      "word": "ninety-eight"
+    },
+    "exp1_guard_w1": {
+      "auxiliary": false,
+      "key": "exp1_guard_w1",
+      "note": "First odd powerful w showing r=1 guard",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "exp1_guard_w2": {
+      "auxiliary": false,
+      "key": "exp1_guard_w2",
+      "note": "Fourth odd powerful w = 49 showing r=1 guard",
+      "ratio": null,
+      "raw": "49",
+      "tex": "49",
+      "word": "forty-nine"
+    },
+    "jacobi_pairs_checked": {
+      "auxiliary": false,
+      "key": "jacobi_pairs_checked",
+      "note": "Exact Chebyshev-Jacobi (k, x) sign pairs verified",
+      "ratio": null,
+      "raw": "60",
+      "tex": "60",
+      "word": "sixty"
+    },
+    "lte_divisor_digits": {
+      "auxiliary": false,
+      "key": "lte_divisor_digits",
+      "note": "Decimal digit length of forced divisor L",
+      "ratio": null,
+      "raw": "54",
+      "tex": "54",
+      "word": "fifty-four"
+    },
+    "lte_divisor_full": {
+      "auxiliary": false,
+      "key": "lte_divisor_full",
+      "note": "Exact 54-digit forced LTE divisor L_div",
+      "ratio": null,
+      "raw": "236292118378493202900985395194819406113736590850368283",
+      "tex": "236292118378493202900985395194819406113736590850368283",
+      "word": null
+    },
+    "lte_max_forced_prime": {
+      "auxiliary": false,
+      "key": "lte_max_forced_prime",
+      "note": "Largest forced prime factor in L",
+      "ratio": null,
+      "raw": "2099863",
+      "tex": "2{,}099{,}863",
+      "word": null
+    },
+    "lte_orders_improvement": {
+      "auxiliary": false,
+      "key": "lte_orders_improvement",
+      "note": "Full orders of magnitude in min_exp_n / 100000 (> 47)",
+      "ratio": null,
+      "raw": "47",
+      "tex": "47",
+      "word": "forty-seven"
+    },
+    "min_ladder_digits": {
+      "auxiliary": false,
+      "key": "min_ladder_digits",
+      "note": "Minimum forced digits across 18 climbed kernels",
+      "ratio": null,
+      "raw": "159127",
+      "tex": "159{,}127",
+      "word": "one hundred fifty-nine thousand one hundred twenty-seven"
+    },
+    "mod8_min_d_case_a": {
+      "auxiliary": false,
+      "key": "mod8_min_d_case_a",
+      "note": "Minimum Case-A squarefree kernel b_m*b_p",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "mod8_min_d_case_b": {
+      "auxiliary": false,
+      "key": "mod8_min_d_case_b",
+      "note": "Minimum Case-B composite kernel 3*5",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "n_ladders_climbed": {
+      "auxiliary": false,
+      "key": "n_ladders_climbed",
+      "note": "Even-T_1 kernels climbed by 2-round ladders",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "n_lte_primes": {
+      "auxiliary": false,
+      "key": "n_lte_primes",
+      "note": "Number of forced primes in 54-digit LTE divisor L",
+      "ratio": null,
+      "raw": "17",
+      "tex": "17",
+      "word": "seventeen"
+    },
+    "n_odd_primes_997": {
+      "auxiliary": false,
+      "key": "n_odd_primes_997",
+      "note": "Number of odd primes 3 <= p <= 997",
+      "ratio": null,
+      "raw": "167",
+      "tex": "167",
+      "word": "one hundred sixty-seven"
+    },
+    "n_powerful_le_million": {
+      "auxiliary": false,
+      "key": "n_powerful_le_million",
+      "note": "Distinct a^2 b^3 <= 1,000,001",
+      "ratio": null,
+      "raw": "2027",
+      "tex": "2027",
+      "word": "two thousand twenty-seven"
+    },
+    "poly_43_deg_delta": {
+      "auxiliary": false,
+      "key": "poly_43_deg_delta",
+      "note": "Degree of extremal difference Delta_{4,3}",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "poly_43_deg_p": {
+      "auxiliary": false,
+      "key": "poly_43_deg_p",
+      "note": "Degree of extremal polynomial P_{4,3}",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "poly_43_deg_w": {
+      "auxiliary": false,
+      "key": "poly_43_deg_w",
+      "note": "Wronskian degree for (4, 3) witness",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "poly_76_deg_delta": {
+      "auxiliary": false,
+      "key": "poly_76_deg_delta",
+      "note": "Degree of odd-degree difference Delta_{7,6}",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "poly_76_deg_p": {
+      "auxiliary": false,
+      "key": "poly_76_deg_p",
+      "note": "Degree of odd-degree witness P_{7,6}",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "poly_76_deg_w": {
+      "auxiliary": false,
+      "key": "poly_76_deg_w",
+      "note": "Wronskian degree for (7, 6) witness",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "poly_bezout_const_76": {
+      "auxiliary": false,
+      "key": "poly_bezout_const_76",
+      "note": "Exact integer Bezout constant 32768 in u P + v Delta = 32768 for (7, 6)",
+      "ratio": null,
+      "raw": "32768",
+      "tex": "32{,}768",
+      "word": "thirty-two thousand seven hundred sixty-eight"
+    },
+    "reinhart_cofac_digits": {
+      "auxiliary": false,
+      "key": "reinhart_cofac_digits",
+      "note": "Decimal digits of U_1(d)/d at d = 4,099,215",
+      "ratio": null,
+      "raw": "218",
+      "tex": "218",
+      "word": "two hundred eighteen"
+    },
+    "reinhart_d": {
+      "auxiliary": false,
+      "key": "reinhart_d",
+      "note": "input_param: Reinhart first even-T_1 Wing-2 kernel (4,099,215)",
+      "ratio": null,
+      "raw": "4099215",
+      "tex": "4{,}099{,}215",
+      "word": null
+    },
+    "reinhart_period": {
+      "auxiliary": false,
+      "key": "reinhart_period",
+      "note": "CF period of d = 4,099,215",
+      "ratio": null,
+      "raw": "436",
+      "tex": "436",
+      "word": "four hundred thirty-six"
+    },
+    "reinhart_r1_prime": {
+      "auxiliary": false,
+      "key": "reinhart_r1_prime",
+      "note": "First-round witness prime q=701 at d = 4,099,215",
+      "ratio": null,
+      "raw": "701",
+      "tex": "701",
+      "word": "seven hundred one"
+    },
+    "reinhart_t1_digits": {
+      "auxiliary": false,
+      "key": "reinhart_t1_digits",
+      "note": "Decimal digits of T_1(4,099,215)",
+      "ratio": null,
+      "raw": "228",
+      "tex": "228",
+      "word": "two hundred twenty-eight"
+    },
+    "sayim_digits_2a": {
+      "auxiliary": false,
+      "key": "sayim_digits_2a",
+      "note": "Decimal digits of 2^100000 in Sayim Open Problem C",
+      "ratio": null,
+      "raw": "30103",
+      "tex": "30{,}103",
+      "word": "thirty thousand one hundred three"
+    },
+    "sayim_max_a": {
+      "auxiliary": false,
+      "key": "sayim_max_a",
+      "note": "input_param: Sayim Oct 2026 Open Problem C exponent bound",
+      "ratio": null,
+      "raw": "100000",
+      "tex": "100{,}000",
+      "word": "one hundred thousand"
+    },
+    "sieve_1e11_mod1_base": {
+      "auxiliary": false,
+      "key": "sieve_1e11_mod1_base",
+      "note": "Sieve modulus 3^2 * 5^2 * 7^2 = 11025",
+      "ratio": null,
+      "raw": "11025",
+      "tex": "11{,}025",
+      "word": "eleven thousand twenty-five"
+    },
+    "sieve_1e11_mod1_classes": {
+      "auxiliary": false,
+      "key": "sieve_1e11_mod1_classes",
+      "note": "Admissible residue classes mod 11025",
+      "ratio": null,
+      "raw": "1209",
+      "tex": "1209",
+      "word": "one thousand two hundred nine"
+    },
+    "sieve_1e11_mod2_base": {
+      "auxiliary": false,
+      "key": "sieve_1e11_mod2_base",
+      "note": "Sieve modulus 11^2 * 13^2 = 20449",
+      "ratio": null,
+      "raw": "20449",
+      "tex": "20{,}449",
+      "word": "twenty thousand four hundred forty-nine"
+    },
+    "sieve_1e11_mod2_classes": {
+      "auxiliary": false,
+      "key": "sieve_1e11_mod2_classes",
+      "note": "Admissible residue classes mod 20449",
+      "ratio": null,
+      "raw": "12103",
+      "tex": "12{,}103",
+      "word": "twelve thousand one hundred three"
+    },
+    "sieve_1e11_survivors": {
+      "auxiliary": false,
+      "key": "sieve_1e11_survivors",
+      "note": "Sieve survivors checked below 10^11",
+      "ratio": null,
+      "raw": "102944",
+      "tex": "102{,}944",
+      "word": "one hundred two thousand nine hundred forty-four"
+    },
+    "wing1_n_15_15": {
+      "auxiliary": false,
+      "key": "wing1_n_15_15",
+      "note": "T_15(4) at d=15 refutation",
+      "ratio": null,
+      "raw": "13837575261124",
+      "tex": "13{,}837{,}575{,}261{,}124",
+      "word": null
+    },
+    "wing1_n_7_21": {
+      "auxiliary": false,
+      "key": "wing1_n_7_21",
+      "note": "Exact T_21(8) at d=7 refutation",
+      "ratio": null,
+      "raw": "8905398244301708746029224",
+      "tex": "8{,}905{,}398{,}244{,}301{,}708{,}746{,}029{,}224",
+      "word": null
+    },
+    "wing1_n_7_7": {
+      "auxiliary": false,
+      "key": "wing1_n_7_7",
+      "note": "T_7(8) at d=7 refutation",
+      "ratio": null,
+      "raw": "130576328",
+      "tex": "130{,}576{,}328",
+      "word": null
+    },
+    "wing1_p_15_15": {
+      "auxiliary": false,
+      "key": "wing1_p_15_15",
+      "note": "Prime p with v_p = 1 killing (15, 15)",
+      "ratio": null,
+      "raw": "19",
+      "tex": "19",
+      "word": "nineteen"
+    },
+    "wing1_p_7_21": {
+      "auxiliary": false,
+      "key": "wing1_p_7_21",
+      "note": "Prime p with v_p = 1 killing (7, 21)",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "wing1_p_7_7": {
+      "auxiliary": false,
+      "key": "wing1_p_7_7",
+      "note": "Prime p with v_p = 1 killing (7, 7)",
+      "ratio": null,
+      "raw": "29",
+      "tex": "29",
+      "word": "twenty-nine"
+    },
+    "wing1_pts_le_1e23": {
+      "auxiliary": false,
+      "key": "wing1_pts_le_1e23",
+      "note": "Admissible Wing-1 points <= 10^23",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    }
+  }
+}
