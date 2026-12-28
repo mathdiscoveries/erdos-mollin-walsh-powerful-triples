@@ -884,7 +884,7 @@
     "exp1_guard_w1": {
       "auxiliary": false,
       "key": "exp1_guard_w1",
-      "note": "First odd powerful w showing r=1 guard",
+      "note": "First odd powerful w >= 3 (w = 9) showing r=1 guard",
       "ratio": null,
       "raw": "9",
       "tex": "9",
@@ -893,7 +893,7 @@
     "exp1_guard_w2": {
       "auxiliary": false,
       "key": "exp1_guard_w2",
-      "note": "Fourth odd powerful w = 49 showing r=1 guard",
+      "note": "Fourth odd powerful w >= 3 (w = 49) showing r=1 guard",
       "ratio": null,
       "raw": "49",
       "tex": "49",
@@ -947,7 +947,7 @@
     "min_ladder_digits": {
       "auxiliary": false,
       "key": "min_ladder_digits",
-      "note": "Minimum forced digits across 18 climbed kernels",
+      "note": "Minimum exponent E with T_k > 10^E across 18 climbed kernels (so at least E + 1 digits)",
       "ratio": null,
       "raw": "159127",
       "tex": "159{,}127",
@@ -1172,7 +1172,7 @@
     "sieve_1e11_survivors": {
       "auxiliary": false,
       "key": "sieve_1e11_survivors",
-      "note": "Sieve survivors checked below 10^11",
+      "note": "Sieve survivors checked through 10^11",
       "ratio": null,
       "raw": "102944",
       "tex": "102{,}944",

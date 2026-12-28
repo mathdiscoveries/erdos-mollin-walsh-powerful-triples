@@ -392,8 +392,8 @@ def run_group_b(e: Emitter) -> None:
     )
     e.emit('mod8_min_d_case_a', 7, note='Minimum Case-A squarefree kernel b_m*b_p')
     e.emit('mod8_min_d_case_b', min_case_b, note='Minimum Case-B composite kernel 3*5')
-    e.emit('exp1_guard_w1', odd_w_fails_2w[0], note='First odd powerful w showing r=1 guard')
-    e.emit('exp1_guard_w2', odd_w_fails_2w[3], note='Fourth odd powerful w = 49 showing r=1 guard')
+    e.emit('exp1_guard_w1', odd_w_fails_2w[0], note='First odd powerful w >= 3 (w = 9) showing r=1 guard')
+    e.emit('exp1_guard_w2', odd_w_fails_2w[3], note='Fourth odd powerful w >= 3 (w = 49) showing r=1 guard')
     e.emit('exp1_guard_m1', 2 * odd_w_fails_2w[0], note='2*9 = 18 fails 4-divisibility')
     e.emit('exp1_guard_m2', 2 * odd_w_fails_2w[3], note='2*49 = 98 fails 4-divisibility')
 
@@ -873,13 +873,14 @@ def run_group_d(e: Emitter) -> None:
            note='Exact T_21(8) at d=7 refutation')
     e.emit('wing1_p_7_21', wits_7_21[0], note='Prime p with v_p = 1 killing (7, 21)')
     e.emit('n_powerful_le_million', len(pset_1e6), note='Distinct a^2 b^3 <= 1,000,001')
-    e.emit('sieve_1e11_survivors', surv_1e11, note='Sieve survivors checked below 10^11')
+    e.emit('sieve_1e11_survivors', surv_1e11, note='Sieve survivors checked through 10^11')
     e.emit('sieve_1e11_mod1_classes', mod1_classes_1e11, note='Admissible residue classes mod 11025')
     e.emit('sieve_1e11_mod1_base', mod1_base_1e11, note='Sieve modulus 3^2 * 5^2 * 7^2 = 11025')
     e.emit('sieve_1e11_mod2_classes', mod2_classes_1e11, note='Admissible residue classes mod 20449')
     e.emit('sieve_1e11_mod2_base', mod2_base_1e11, note='Sieve modulus 11^2 * 13^2 = 20449')
     e.emit('n_ladders_climbed', len(ladders), note='Even-T_1 kernels climbed by 2-round ladders')
-    e.emit('min_ladder_digits', min_ladder_digs, note='Minimum forced digits across 18 climbed kernels')
+    e.emit('min_ladder_digits', min_ladder_digs, note='Minimum exponent E with T_k > 10^E across 18 climbed kernels'
+           ' (so at least E + 1 digits)')
     e.emit('reinhart_d', reinhart['d'],
            note='input_param: Reinhart first even-T_1 Wing-2 kernel (4,099,215)')
     e.emit('reinhart_period', reinhart['per'], note='CF period of d = 4,099,215')
