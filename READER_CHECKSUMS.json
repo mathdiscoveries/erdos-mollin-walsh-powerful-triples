@@ -1,36 +1,26 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`.",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, `dossier_code_sha256` equals the normalized Lean code SHA-256 of the shipped file under the rule above, and matches `receipt.json` `per_file_code_signatures[path].code_sha256` for audited proof-library files listed in that map (specification files such as `Challenge.lean` are not listed in `per_file_code_signatures` and are verified directly by normalizing the shipped file). In verification receipts and fidelity manifests, `sources_sha256` hashes the shipped `.lean` source files, whereas `source_doc_sha256` (when present) hashes the shipped `source_doc` file itself. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
-      "path": "ErdosMollinWalsh/PolynomialWronskian.lean",
-      "source_sha256": "5402e192c4cb3d7e15f37c3bd93fa507c8c4a0163a310569f805cdc6f6dae469",
-      "source_lines": 977,
-      "reader_sha256": "5402e192c4cb3d7e15f37c3bd93fa507c8c4a0163a310569f805cdc6f6dae469",
-      "reader_lines": 977,
+      "path": "Challenge.lean",
+      "source_sha256": "05b6f153134331902d0f17ee5ea3749d1ecc4bba2cb85ebe38bbde2dda20bb4d",
+      "source_lines": 568,
+      "reader_sha256": "05b6f153134331902d0f17ee5ea3749d1ecc4bba2cb85ebe38bbde2dda20bb4d",
+      "reader_lines": 568,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "8014e836896bdee35b00903dd90da726c9cbab5de579c3ad11d50838b8698ad8",
-      "dossier_code_sha256": "98086715bc87092392d95ffae8d2c06a5e0df68546cd67d9152378252bd0351c",
+      "dossier_sha256": "0b0e840b5195ad23532ee6f54a6f6bc2b7a572661fb196b302b94ff20845d1d1",
+      "dossier_code_sha256": "8ecbf628c67f2dabe1044ffc1596c94208c94d7c33b500af5da2f06f580c5c0f",
       "dossier_doc_slots": [
         [
-          9,
+          17,
           false,
           "mod_doc"
         ],
         [
-          13,
+          20,
           false,
           "mod_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
         ],
         [
           20,
@@ -38,62 +28,362 @@
           "decl_doc"
         ],
         [
-          29,
+          22,
           false,
           "decl_doc"
         ],
         [
-          39,
+          23,
           false,
           "decl_doc"
         ],
         [
-          43,
+          24,
           false,
           "decl_doc"
         ],
         [
-          76,
+          26,
           false,
           "decl_doc"
         ],
         [
-          89,
+          28,
           false,
           "decl_doc"
         ],
         [
-          130,
+          30,
           false,
           "decl_doc"
         ],
         [
-          185,
+          33,
           false,
           "decl_doc"
         ],
         [
-          189,
+          37,
           false,
           "decl_doc"
         ],
         [
-          275,
+          41,
           false,
           "decl_doc"
         ],
         [
-          284,
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
           false,
           "mod_doc"
         ],
         [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          126,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "mod_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ],
+        [
+          148,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          175,
+          false,
+          "decl_doc"
+        ],
+        [
+          179,
+          false,
+          "decl_doc"
+        ],
+        [
+          183,
+          false,
+          "decl_doc"
+        ],
+        [
+          186,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ],
+        [
+          196,
+          false,
+          "mod_doc"
+        ],
+        [
+          196,
+          false,
+          "decl_doc"
+        ],
+        [
+          199,
+          false,
+          "decl_doc"
+        ],
+        [
+          202,
+          false,
+          "decl_doc"
+        ],
+        [
+          210,
+          false,
+          "decl_doc"
+        ],
+        [
+          215,
+          false,
+          "decl_doc"
+        ],
+        [
+          219,
+          false,
+          "decl_doc"
+        ],
+        [
+          224,
+          false,
+          "decl_doc"
+        ],
+        [
+          227,
+          false,
+          "decl_doc"
+        ],
+        [
+          231,
+          false,
+          "decl_doc"
+        ],
+        [
+          235,
+          false,
+          "decl_doc"
+        ],
+        [
+          239,
+          false,
+          "mod_doc"
+        ],
+        [
+          239,
+          false,
+          "decl_doc"
+        ],
+        [
+          246,
+          false,
+          "decl_doc"
+        ],
+        [
+          251,
+          false,
+          "decl_doc"
+        ],
+        [
+          256,
+          false,
+          "decl_doc"
+        ],
+        [
+          262,
+          false,
+          "decl_doc"
+        ],
+        [
+          268,
+          false,
+          "decl_doc"
+        ],
+        [
+          274,
+          false,
+          "decl_doc"
+        ],
+        [
+          277,
+          false,
+          "decl_doc"
+        ],
+        [
+          280,
+          false,
+          "decl_doc"
+        ],
+        [
           284,
           false,
           "decl_doc"
         ],
         [
-          302,
+          287,
+          false,
+          "decl_doc"
+        ],
+        [
+          290,
+          false,
+          "decl_doc"
+        ],
+        [
+          297,
+          false,
+          "decl_doc"
+        ],
+        [
+          301,
+          false,
+          "decl_doc"
+        ],
+        [
+          305,
+          false,
+          "decl_doc"
+        ],
+        [
+          313,
+          false,
+          "decl_doc"
+        ],
+        [
+          316,
+          false,
+          "decl_doc"
+        ],
+        [
+          320,
           false,
           "decl_doc"
         ],
@@ -101,205 +391,40 @@
           325,
           false,
           "decl_doc"
-        ],
-        [
-          334,
-          false,
-          "decl_doc"
-        ],
-        [
-          359,
-          false,
-          "decl_doc"
-        ],
-        [
-          369,
-          false,
-          "mod_doc"
-        ],
-        [
-          369,
-          false,
-          "decl_doc"
-        ],
-        [
-          420,
-          false,
-          "decl_doc"
-        ],
-        [
-          429,
-          false,
-          "decl_doc"
-        ],
-        [
-          442,
-          false,
-          "decl_doc"
-        ],
-        [
-          448,
-          false,
-          "mod_doc"
-        ],
-        [
-          448,
-          false,
-          "decl_doc"
-        ],
-        [
-          450,
-          false,
-          "decl_doc"
-        ],
-        [
-          455,
-          false,
-          "decl_doc"
-        ],
-        [
-          512,
-          false,
-          "decl_doc"
-        ],
-        [
-          529,
-          false,
-          "decl_doc"
-        ],
-        [
-          555,
-          false,
-          "decl_doc"
-        ],
-        [
-          588,
-          false,
-          "decl_doc"
-        ],
-        [
-          608,
-          false,
-          "decl_doc"
-        ],
-        [
-          616,
-          false,
-          "decl_doc"
-        ],
-        [
-          625,
-          false,
-          "decl_doc"
-        ],
-        [
-          634,
-          false,
-          "decl_doc"
-        ],
-        [
-          653,
-          false,
-          "decl_doc"
-        ],
-        [
-          660,
-          false,
-          "mod_doc"
-        ],
-        [
-          660,
-          false,
-          "decl_doc"
-        ],
-        [
-          661,
-          false,
-          "decl_doc"
-        ],
-        [
-          662,
-          false,
-          "decl_doc"
-        ],
-        [
-          663,
-          false,
-          "decl_doc"
-        ],
-        [
-          665,
-          false,
-          "decl_doc"
-        ],
-        [
-          667,
-          false,
-          "decl_doc"
-        ],
-        [
-          674,
-          false,
-          "decl_doc"
-        ],
-        [
-          685,
-          false,
-          "decl_doc"
-        ],
-        [
-          696,
-          false,
-          "decl_doc"
-        ],
-        [
-          725,
-          false,
-          "decl_doc"
-        ],
-        [
-          777,
-          false,
-          "decl_doc"
-        ],
-        [
-          781,
-          false,
-          "decl_doc"
         ]
       ]
     },
     {
       "path": "ErdosMollinWalsh/fidelity.json",
-      "source_sha256": "abe84841d4187144a3d37d24212ae31a397296dd4433f9d89e910bc64d3b5882",
-      "source_lines": 1021,
-      "reader_sha256": "be08692f198f35069b705f011958cd2bcdc22005fcc98dc6b538190923b5de0f",
-      "reader_lines": 932,
-      "summary": "standalone reader metadata export; shipped source digests recomputed"
+      "source_sha256": "30b731597f72c59ed027d49376794695c8d6d4bc3075441714ab123d282b5424",
+      "source_lines": 1028,
+      "reader_sha256": "54b7718dd2607d3e5ae0c0b996d2e37d4a4552e755e10dc555c9db4dde17e8c5",
+      "reader_lines": 983,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "ErdosMollinWalsh/receipt.json",
-      "source_sha256": "02e52d28bfbd89517c1fddfe8efc00c697659a2e74715f9668f856723d67014c",
-      "source_lines": 4366,
-      "reader_sha256": "eb18df24bbcc14ac9fa1073d8a3a383e20e211eea294e81f0feed4d72c825fb8",
-      "reader_lines": 4347,
+      "source_sha256": "198db1fa40abb6c6b5cf219e59289fc4ad9663ba628bf94b364e5b7d8685ead6",
+      "source_lines": 5001,
+      "reader_sha256": "c3fb6e977eb12b93d9689e530ca3ead883340fa13716595ad08150246c6bd843",
+      "reader_lines": 4443,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "README.md",
-      "source_sha256": "1639c9892bb202417fbdb84d1c2839bfb8cc6e1442f60d2983b42897980c2571",
+      "source_sha256": "554b186fcfb6dc59f10a90958d56486a88a263642f4967892cbe33755b755661",
       "source_lines": 49,
-      "reader_sha256": "5ea393aaa6e123b9bfc66dad66db2cf362575aea25d0e1605f30fcca078a2086",
+      "reader_sha256": "aecccea48fe26ceedc7892b9c7bddaef5ce2c786615e75167c612dd40dd5d6b9",
       "reader_lines": 51,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "e7be6559aa7448bd49a374fc9a73db8cb912508b3b14f24274a8f56a9fe649e9",
+      "source_sha256": "12f12f158a659502a0eea44aea6e318b2be6ff67da92981af8f984efd7c25d7c",
       "source_lines": 362,
-      "reader_sha256": "a248ebb70baa5ed6e6356d2fc268a3359408de038dbc95f24e4765ec72cfb28c",
+      "reader_sha256": "d6d280ce7c156910d3a1e6866055a632db77505b8c9073123e55ef902430937c",
       "reader_lines": 360,
-      "summary": "standalone reader metadata export"
+      "summary": "standalone reader metadata export; claim counts taken from the audit receipt"
     },
     {
       "path": "lake-manifest.json",

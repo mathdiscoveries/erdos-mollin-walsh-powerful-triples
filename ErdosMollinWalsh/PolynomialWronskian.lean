@@ -13,7 +13,7 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.FieldTheory.Separable
 public import Mathlib.RingTheory.Polynomial.GaussLemma
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.ComputeDegree
 
 /-!
 # Sharp Function-Field / Polynomial EMW & 3-AP Wronskian Barrier
@@ -25,29 +25,28 @@ Generated and checked by AI systems. No human mathematician has yet refereed the
 1. **Powerful Polynomials (`IsPowerfulPoly`) & Base-Change Equivalences**:
    - `IsPowerfulPoly (F : K[X]) := F ≠ 0 ∧ ∀ r : K, F.eval r = 0 → 2 ≤ F.rootMultiplicity r`.
    - Over algebraically closed `K`: equivalence (`isPowerfulPoly_iff_forall_irreducible_sq_dvd`)
-     with every irreducible factor of `F` in `K[X]` having multiplicity `≥ 2` (`q ^ 2 ∣ F`), and
+     with `F ≠ 0` and every irreducible factor of `F` in `K[X]` having multiplicity `≥ 2` (`q ^ 2 ∣ F`), and
      degree lower bound `2 ≤ F.natDegree` for non-constant powerful polynomials.
    - Characteristic-0 base change (`isPowerfulPoly_map_algebraMap_iff`) from any field `K` of
      characteristic `0` (such as `ℚ`) to an algebraically closed extension `L` (such as `ℂ`),
      plus Gauss-lemma characterization over `ℤ[X]` (`isPowerfulPoly_map_intCast_iff_primitive_sq_dvd`)
-     and closure under `A ^ 2 * B ^ 3` (`isPowerfulPoly_map_intCast_of_sq_mul_cube`).
+     and powerfulness after complexification of `A ^ 2 * B ^ 3` for nonzero `A` and `B` (`isPowerfulPoly_map_intCast_of_sq_mul_cube`).
 2. **Constant-Shift Impossibility (`no_two_powerful_constant_shifts`,
    `no_powerful_consecutive_int_poly`, `no_powerful_triple_int_poly`)**:
    - Over an algebraically closed field `K` of characteristic `0`, no non-constant `P : K[X]`
      (`1 ≤ P.natDegree`) has two powerful constant shifts `P + C c₁` and `P + C c₂` (`c₁ ≠ c₂`).
-   - Transferred to `ℚ[X]` and `ℤ[X]` via `Polynomial.map (Int.castRingHom ℂ)`: no non-constant
-     integer polynomial `P : ℤ[X]` makes `(P - 1)` and `(P + 1)` (hence `(P - 1, P, P + 1)`)
-     simultaneously powerful over `ℂ[X]`.
+   - For nonconstant `P : ℤ[X]`, after `Polynomial.map (Int.castRingHom ℂ)` the pair `P - 1, P + 1`
+     cannot both be powerful, ruling out the triple `P - 1, P, P + 1` as well.
 3. **3-AP & `k`-Term AP Wronskian Bounds (`wronskian_coprime_powerful_3ap_bound`,
    `wronskian_coprime_powerful_kap_le_three`)**:
    - Exact polynomial Wronskian `polyWronskian P Δ = Δ * P.derivative - Δ.derivative * P` of
-     degree `P.natDegree + Δ.natDegree - 1` whenever `Δ ≠ 0` and `Δ.natDegree < P.natDegree`.
-   - For coprime powerful 3-APs `(P - Δ, P, P + Δ)` over an algebraically closed field `K` of characteristic `0`:
+     degree `P.natDegree + Δ.natDegree - 1` over a characteristic-zero field whenever `Δ ≠ 0` and `Δ.natDegree < P.natDegree`.
+   - For `Δ ≠ 0`, `deg Δ < deg P` and coprime powerful 3-APs `(P - Δ, P, P + Δ)` over an algebraically closed field `K` of characteristic `0`:
      `3 * ((P.natDegree + 1) / 2) ≤ P.natDegree + Δ.natDegree - 1`, giving
      `(P.natDegree + 1) / 2 + 1 ≤ Δ.natDegree` generally and
      `(P.natDegree + 1) / 2 + 2 ≤ Δ.natDegree` whenever `Odd P.natDegree` (excluding
      `P.natDegree ∈ {1, 2, 3, 5}`).
-   - For `k`-term coprime powerful APs `P + j * Δ` (`0 ≤ j < k`, `Δ.natDegree < P.natDegree`):
+   - Over the same field with `Δ ≠ 0`, for `k`-term coprime powerful APs `P + j * Δ` (`0 ≤ j < k`, `Δ.natDegree < P.natDegree`):
      `k ≤ 3` (`no_four_term_coprime_powerful_poly_ap`).
 4. **Sharp `(4, 3)` Saturation Witness (`P_4_3`, `Δ_4_3`, `sharp_4_3_wronskian_witness`)**:
    - `P_4_3 = (X ^ 2 + 1) ^ 2` and `Δ_4_3 = 4 * X * (X ^ 2 - 1)` in `ℤ[X]` satisfy
@@ -66,7 +65,7 @@ open scoped BigOperators
 /-! ## 1. `IsPowerfulPoly` and Algebraic / Base-Change Characterizations -/
 
 /-- A polynomial `F : K[X]` is powerful if `F ≠ 0` and every root of `F` in `K` has
-multiplicity at least `2`. Over an algebraically closed field `K`, this is equivalent to every
+multiplicity at least `2`. Over an algebraically closed field `K`, this is equivalent to `F ≠ 0` and every
 irreducible factor of `F` in `K[X]` dividing `F` to multiplicity `≥ 2`. -/
 def IsPowerfulPoly {K : Type*} [CommRing K] (F : K[X]) : Prop :=
   F ≠ 0 ∧ ∀ r : K, F.eval r = 0 → 2 ≤ F.rootMultiplicity r
@@ -89,7 +88,7 @@ theorem isPowerfulPoly_mul {K : Type*} [Field K] {F G : K[X]}
   · have := hF.2 r hrF; omega
   · have := hG.2 r hrG; omega
 
-/-- Any power `F ^ m` (`m ≥ 2`) of a non-zero polynomial `F` is powerful. -/
+/-- Any power `F ^ m` (`m ≥ 2`) of a non-zero polynomial `F` over a field is powerful. -/
 theorem isPowerfulPoly_pow {K : Type*} [Field K] {F : K[X]} {m : ℕ}
     (hF : F ≠ 0) (hm : 2 ≤ m) :
     IsPowerfulPoly (F ^ m) := by
@@ -158,7 +157,7 @@ theorem two_le_natDegree_of_isPowerfulPoly {K : Type*} [Field K] [IsAlgClosed K]
     rw [natDegree_pow, natDegree_X_sub_C, mul_one]
   omega
 
-/-- Every polynomial `F : K[X]` whose base-change vanishes at `r : L` has an irreducible factor
+/-- Every nonzero polynomial `F : K[X]` whose base-change vanishes at `r : L` has an irreducible factor
 `q ∣ F` in `K[X]` whose base-change also vanishes at `r`. -/
 theorem exists_irreducible_dvd_eval_map_eq_zero {K L : Type*} [Field K] [Field L]
     (f : K →+* L) {F : K[X]} {r : L} (hF0 : F ≠ 0) (hr : (F.map f).eval r = 0) :
@@ -468,9 +467,9 @@ theorem disjoint_roots_toFinset_of_isCoprime {K : Type*} [Field K] [DecidableEq 
   have hev := congr_arg (Polynomial.eval a) huv
   simp [hrF, hrG] at hev
 
-/-! ## 3. Theorem 1.1(1): Impossibility of Two Powerful Constant Shifts -/
+/-! ## 3. Theorem 7: Impossibility of Two Powerful Constant Shifts -/
 
-/-- **Theorem 1.1(1) (Constant-Shift Impossibility; cf. Stothers 1981, Mason 1984)**:
+/-- **Theorem 7 (Constant-Shift Impossibility; cf. Stothers 1981, Mason 1984)**:
 Over an algebraically closed field `K` of characteristic `0`, no non-constant polynomial
 `P : K[X]` (`1 ≤ P.natDegree`) has two distinct constants `c₁ ≠ c₂` making both `P + C c₁` and
 `P + C c₂` powerful. -/
@@ -538,7 +537,7 @@ theorem no_powerful_consecutive_poly {K : Type*} [Field K] [CharZero K] [IsAlgCl
     simpa using hp1
   exact no_two_powerful_constant_shifts P hP (by norm_num : (-1 : K) ≠ 1) ⟨hm1', hp1'⟩
 
-/-- **Integer Polynomial EMW Barrier (`Theorem 1.1(1)` over `ℤ[X]`)**:
+/-- **Integer Polynomial EMW Barrier (`Lemma 9` over `ℤ[X]`)**:
 No non-constant integer polynomial `P : ℤ[X]` (`1 ≤ P.natDegree`) makes `(P - 1)` and `(P + 1)`
 simultaneously powerful over `ℂ[X]`. -/
 theorem no_powerful_consecutive_int_poly (P : ℤ[X]) (hP : 1 ≤ P.natDegree) :
@@ -563,7 +562,7 @@ theorem no_powerful_triple_int_poly (P : ℤ[X]) (hP : 1 ≤ P.natDegree) :
   rintro ⟨hm1, _, hp1⟩
   exact no_powerful_consecutive_int_poly P hP ⟨hm1, hp1⟩
 
-/-! ## 4. Polynomial Wronskian & Theorem 1.1(2) (`k`-Term AP Bound) -/
+/-! ## 4. Polynomial Wronskian & Theorems 11 and 15 (`k`-Term AP Bound) -/
 
 /-- The polynomial Wronskian `W(P, Δ) := Δ * P' - Δ' * P`. -/
 noncomputable def polyWronskian {R : Type*} [CommRing R] (P Δ : R[X]) : R[X] :=
@@ -636,8 +635,8 @@ theorem polyWronskian_ne_zero_and_natDegree {K : Type*} [Field K] [CharZero K]
       le_natDegree_of_ne_zero hW_top_ne
     exact ⟨hW_ne0, le_antisymm hW_deg_le hW_deg_ge⟩
 
-/-- Every root of `F := P + C c * Δ` of multiplicity `m` is a root of `polyWronskian P Δ`
-(when non-zero) of multiplicity at least `m - 1`. -/
+/-- When `polyWronskian P Δ ≠ 0`, its multiplicity at a root of multiplicity `m` of `P + C c * Δ`
+is at least `m - 1`. A simple root need not be a Wronskian root. -/
 theorem rootMultiplicity_sub_one_le_polyWronskian {K : Type*} [Field K]
     {P Δ : K[X]} (c a : K) (hW0 : polyWronskian P Δ ≠ 0) :
     (P + C c * Δ).rootMultiplicity a - 1 ≤ (polyWronskian P Δ).rootMultiplicity a := by
@@ -720,9 +719,9 @@ theorem wronskian_coprime_powerful_finset_bound {K : Type*} [Field K] [CharZero 
     _ ≤ (polyWronskian P Δ).natDegree := sum_rootMultiplicity_le_natDegree _
     _ = P.natDegree + Δ.natDegree - 1 := hWdeg
 
-/-- **Theorem 1.1(2) (Wronskian Degree Inequality for Coprime Powerful 3-APs)**:
-If `P - Δ, P, P + Δ` are powerful in `K[X]` with `IsCoprime P Δ`, `Δ ≠ 0`, and
-`Δ.natDegree < P.natDegree`, then
+/-- **Theorem 11 (Wronskian Degree Inequality for Coprime Powerful 3-APs)**:
+Over an algebraically closed field `K` of characteristic zero, if `P - Δ, P, P + Δ` are powerful
+in `K[X]` with `IsCoprime P Δ`, `Δ ≠ 0` and `Δ.natDegree < P.natDegree`, then
 `3 * ((P.natDegree + 1) / 2) ≤ P.natDegree + Δ.natDegree - 1`. -/
 theorem wronskian_coprime_powerful_3ap_bound {K : Type*} [Field K] [CharZero K]
     [IsAlgClosed K] {P Δ : K[X]}
@@ -745,7 +744,8 @@ theorem wronskian_coprime_powerful_3ap_bound {K : Type*} [Field K] [CharZero K]
   · simpa using h0
   · simpa using hp1
 
-/-- General lower bound `⌈D / 2⌉ + 1 ≤ Δ.natDegree` for coprime powerful 3-APs (`D ≥ 2`). -/
+/-- Over an algebraically closed field of characteristic zero, take coprime `P, Δ` with `Δ ≠ 0`
+and `deg Δ < deg P`. If `P - Δ, P, P + Δ` are powerful, then `⌈D / 2⌉ + 1 ≤ deg Δ` for `D = deg P`. -/
 theorem wronskian_coprime_powerful_3ap_deg_delta {K : Type*} [Field K] [CharZero K]
     [IsAlgClosed K] {P Δ : K[X]}
     (hcop : IsCoprime P Δ) (hΔ0 : Δ ≠ 0) (hdlt : Δ.natDegree < P.natDegree)
@@ -755,7 +755,8 @@ theorem wronskian_coprime_powerful_3ap_deg_delta {K : Type*} [Field K] [CharZero
   have hb := wronskian_coprime_powerful_3ap_bound hcop hΔ0 hdlt hm1 h0 hp1
   omega
 
-/-- Sharpened odd-degree bound `⌈D / 2⌉ + 2 ≤ Δ.natDegree` whenever `Odd P.natDegree`. -/
+/-- Over an algebraically closed field of characteristic zero, take coprime `P, Δ` with `Δ ≠ 0`
+and `deg Δ < deg P`. If `P - Δ, P, P + Δ` are powerful, then `⌈D / 2⌉ + 2 ≤ deg Δ` for odd `D = deg P`. -/
 theorem wronskian_coprime_powerful_3ap_odd_deg_delta {K : Type*} [Field K] [CharZero K]
     [IsAlgClosed K] {P Δ : K[X]}
     (hcop : IsCoprime P Δ) (hΔ0 : Δ ≠ 0) (hdlt : Δ.natDegree < P.natDegree)
@@ -766,8 +767,8 @@ theorem wronskian_coprime_powerful_3ap_odd_deg_delta {K : Type*} [Field K] [Char
   have hb := wronskian_coprime_powerful_3ap_bound hcop hΔ0 hdlt hm1 h0 hp1
   omega
 
-/-- No coprime powerful polynomial 3-AP with `Δ ≠ 0` and `Δ.natDegree < P.natDegree` exists at
-`P.natDegree ∈ {1, 2, 3, 5}`. -/
+/-- Over an algebraically closed field of characteristic zero, no coprime powerful 3-AP
+`P - Δ, P, P + Δ` with `Δ ≠ 0` and `deg Δ < deg P` exists for `deg P ∈ {1, 2, 3, 5}`. -/
 theorem no_coprime_powerful_3ap_deg_1_2_3_5 {K : Type*} [Field K] [CharZero K]
     [IsAlgClosed K] {P Δ : K[X]}
     (hcop : IsCoprime P Δ) (hΔ0 : Δ ≠ 0) (hdlt : Δ.natDegree < P.natDegree)
@@ -779,8 +780,8 @@ theorem no_coprime_powerful_3ap_deg_1_2_3_5 {K : Type*} [Field K] [CharZero K]
   rcases hdeg with h1 | h2 | h3 | h5 <;> omega
 
 /-- **`k`-Term Coprime Powerful Polynomial AP Bound (`k ≤ 3`)**:
-For any `k`-term arithmetic progression `P + j * Δ` (`0 ≤ j < k`) of powerful polynomials in
-`K[X]` with `IsCoprime P Δ`, `Δ ≠ 0`, and `Δ.natDegree < P.natDegree`, necessarily `k ≤ 3`. -/
+Over an algebraically closed field of characteristic zero, let `P, Δ` be coprime with `Δ ≠ 0`
+and `deg Δ < deg P`. If `P + j * Δ` is powerful for every `0 ≤ j < k`, then `k ≤ 3`. -/
 theorem wronskian_coprime_powerful_kap_le_three {K : Type*} [Field K] [CharZero K]
     [IsAlgClosed K] {P Δ : K[X]} {k : ℕ}
     (hcop : IsCoprime P Δ) (hΔ0 : Δ ≠ 0) (hdlt : Δ.natDegree < P.natDegree)
@@ -801,8 +802,8 @@ theorem wronskian_coprime_powerful_kap_le_three {K : Type*} [Field K] [CharZero 
     Nat.mul_le_mul_right _ hk4
   omega
 
-/-- Direct 4-term corollary: no 4-term coprime powerful polynomial AP `(P, P + Δ, P + 2Δ, P + 3Δ)`
-exists with `Δ ≠ 0` and `Δ.natDegree < P.natDegree`. -/
+/-- Over an algebraically closed field of characteristic zero, no coprime powerful four-term AP
+`P, P + Δ, P + 2Δ, P + 3Δ` exists with `Δ ≠ 0` and `deg Δ < deg P`. -/
 theorem no_four_term_coprime_powerful_poly_ap {K : Type*} [Field K] [CharZero K]
     [IsAlgClosed K] {P Δ : K[X]}
     (hcop : IsCoprime P Δ) (hΔ0 : Δ ≠ 0) (hdlt : Δ.natDegree < P.natDegree) :

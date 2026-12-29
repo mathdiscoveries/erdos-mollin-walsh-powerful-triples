@@ -27,7 +27,7 @@ public import Mathlib.RingTheory.Polynomial.GaussLemma
 
 Self-contained problem specification for all 56 compared theorems (32 main and 24 supporting) of `ErdosMollinWalsh`:
 - Sharp polynomial Wronskian barriers, `(4, 3)` saturation, `D ∈ {1, 2, 3, 5}` exclusions,
-  and `k ≤ 3` AP bounds over `K[X]` and `ℤ[X]`;
+  and `k ≤ 3` AP bounds over algebraically closed fields of characteristic zero, with integer polynomials tested after complexification.
 - Canonical `a ^ 2 * b ^ 3` representation, 2-adic / mod-8 outer-kernel split, adjacent square
   and Catalan-conditional adjacent pure-power exclusions, and squared-powerful / `4 ^ r * w ^ 2`
   iterated descents with `r = 1` boundary guard;
@@ -72,7 +72,7 @@ def IsPowerfulTriple (n : ℕ) : Prop :=
 def IsPurePower (m : ℕ) : Prop :=
   ∃ x p : ℕ, 2 ≤ x ∧ 2 ≤ p ∧ m = x ^ p
 
-/-- Catalan / Mihăilescu's theorem statement (`x ^ p + 1 = y ^ q` has only `2 ^ 3 + 1 = 3 ^ 2`). -/
+/-- Catalan–Mihăilescu. For `x, y, p, q ≥ 2`, `x ^ p + 1 = y ^ q` has only `2 ^ 3 + 1 = 3 ^ 2`. -/
 def CatalanHypothesis : Prop :=
   ∀ x y p q : ℕ, 2 ≤ x → 2 ≤ y → 2 ≤ p → 2 ≤ q → x ^ p + 1 = y ^ q →
     x = 2 ∧ p = 3 ∧ y = 3 ∧ q = 2
@@ -89,10 +89,10 @@ def chebU : ℕ → ℤ → ℤ
   | 1, _ => 1
   | k + 2, x => 2 * x * chebU (k + 1) x - chebU k x
 
-/-- The radical (squarefree kernel) `rad m = ∏_{p ∣ m} p`. -/
+/-- For positive `m`, `rad m = ∏_{p ∣ m} p` over primes. The empty product gives `rad 0 = 1`. -/
 def rad (m : ℕ) : ℕ := m.primeFactors.prod id
 
-/-- Prime-to-`d` restricted radical `rad'(m) = ∏_{p ∣ m, p ∤ d} p`. -/
+/-- For positive `m`, `rad'(m) = ∏_{p ∣ m, p ∤ d} p` over primes, with `radPrimeToD 0 d = 1`. -/
 def radPrimeToD (m d : ℕ) : ℕ :=
   (m.primeFactors.filter fun p => ¬ p ∣ d).prod id
 
@@ -100,8 +100,8 @@ def radPrimeToD (m d : ℕ) : ℕ :=
 def isLocalNonVpOne (p x : ℕ) : Bool :=
   (x % p != 0) || (x % (p ^ 2) == 0)
 
-/-- The mod-`p^k` locally admissible residue finset `A(p^k) ⊆ ZMod (p^k)` (`k ≥ 2`): residues `r`
-for which none of `r - 1, r, r + 1` has `v_p = 1`. -/
+/-- For `k ≥ 2` and `p ≥ 2`, keep residues `r` mod `p ^ k` if no least nonnegative representative
+of `r - 1, r, r + 1` is divisible by `p` but not `p²`. For `k ≥ 2` and `p = 0` the finset is empty. -/
 def localAdmissible (p k : ℕ) : Finset (ZMod (p ^ k)) :=
   if h : p ^ k = 0 then ∅
   else
@@ -170,8 +170,8 @@ theorem no_powerful_triple_int_poly (P : ℤ[X]) (hP : 1 ≤ P.natDegree) :
        IsPowerfulPoly ((P + 1).map (Int.castRingHom ℂ))) := by
   sorry
 
-/-- Wronskian degree inequality for coprime powerful 3-APs:
-`3 * ((P.natDegree + 1) / 2) ≤ P.natDegree + Δ.natDegree - 1`. -/
+/-- Over an algebraically closed field of characteristic zero, take coprime `P, Δ` with `Δ ≠ 0`
+and `deg Δ < deg P`. Powerful `P - Δ, P, P + Δ` imply `3⌈deg P / 2⌉ ≤ deg P + deg Δ - 1`. -/
 theorem wronskian_coprime_powerful_3ap_bound {K : Type*} [Field K] [CharZero K]
     [IsAlgClosed K] {P Δ : K[X]}
     (hcop : IsCoprime P Δ) (hΔ0 : Δ ≠ 0) (hdlt : Δ.natDegree < P.natDegree)
@@ -179,7 +179,8 @@ theorem wronskian_coprime_powerful_3ap_bound {K : Type*} [Field K] [CharZero K]
     3 * ((P.natDegree + 1) / 2) ≤ P.natDegree + Δ.natDegree - 1 := by
   sorry
 
-/-- General lower bound `⌈D / 2⌉ + 1 ≤ Δ.natDegree` for coprime powerful 3-APs. -/
+/-- Over an algebraically closed field of characteristic zero, take coprime `P, Δ` with `Δ ≠ 0`
+and `deg Δ < deg P`. If `P - Δ, P, P + Δ` are powerful, then `⌈D / 2⌉ + 1 ≤ deg Δ` for `D = deg P`. -/
 theorem wronskian_coprime_powerful_3ap_deg_delta {K : Type*} [Field K] [CharZero K]
     [IsAlgClosed K] {P Δ : K[X]}
     (hcop : IsCoprime P Δ) (hΔ0 : Δ ≠ 0) (hdlt : Δ.natDegree < P.natDegree)
@@ -187,7 +188,8 @@ theorem wronskian_coprime_powerful_3ap_deg_delta {K : Type*} [Field K] [CharZero
     (P.natDegree + 1) / 2 + 1 ≤ Δ.natDegree := by
   sorry
 
-/-- Sharpened odd-degree lower bound `⌈D / 2⌉ + 2 ≤ Δ.natDegree` whenever `Odd P.natDegree`. -/
+/-- Over an algebraically closed field of characteristic zero, take coprime `P, Δ` with `Δ ≠ 0`
+and `deg Δ < deg P`. If `P - Δ, P, P + Δ` are powerful, then `⌈D / 2⌉ + 2 ≤ deg Δ` for odd `D = deg P`. -/
 theorem wronskian_coprime_powerful_3ap_odd_deg_delta {K : Type*} [Field K] [CharZero K]
     [IsAlgClosed K] {P Δ : K[X]}
     (hcop : IsCoprime P Δ) (hΔ0 : Δ ≠ 0) (hdlt : Δ.natDegree < P.natDegree)
@@ -196,8 +198,8 @@ theorem wronskian_coprime_powerful_3ap_odd_deg_delta {K : Type*} [Field K] [Char
     (P.natDegree + 1) / 2 + 2 ≤ Δ.natDegree := by
   sorry
 
-/-- No coprime powerful polynomial 3-AP with `Δ ≠ 0` and `Δ.natDegree < P.natDegree` exists at
-`P.natDegree ∈ {1, 2, 3, 5}`. -/
+/-- Over an algebraically closed field of characteristic zero, no coprime powerful 3-AP
+`P - Δ, P, P + Δ` with `Δ ≠ 0` and `deg Δ < deg P` exists for `deg P ∈ {1, 2, 3, 5}`. -/
 theorem no_coprime_powerful_3ap_deg_1_2_3_5 {K : Type*} [Field K] [CharZero K]
     [IsAlgClosed K] {P Δ : K[X]}
     (hcop : IsCoprime P Δ) (hΔ0 : Δ ≠ 0) (hdlt : Δ.natDegree < P.natDegree)
@@ -205,8 +207,8 @@ theorem no_coprime_powerful_3ap_deg_1_2_3_5 {K : Type*} [Field K] [CharZero K]
     ¬ (IsPowerfulPoly (P - Δ) ∧ IsPowerfulPoly P ∧ IsPowerfulPoly (P + Δ)) := by
   sorry
 
-/-- Every `k`-term coprime powerful polynomial AP `P + j * Δ` (`Δ ≠ 0`, `Δ.natDegree < P.natDegree`)
-satisfies `k ≤ 3`. -/
+/-- Over an algebraically closed field of characteristic zero, let `P, Δ` be coprime with `Δ ≠ 0`
+and `deg Δ < deg P`. If `P + j * Δ` is powerful for every `0 ≤ j < k`, then `k ≤ 3`. -/
 theorem wronskian_coprime_powerful_kap_le_three {K : Type*} [Field K] [CharZero K]
     [IsAlgClosed K] {P Δ : K[X]} {k : ℕ}
     (hcop : IsCoprime P Δ) (hΔ0 : Δ ≠ 0) (hdlt : Δ.natDegree < P.natDegree)
@@ -214,7 +216,8 @@ theorem wronskian_coprime_powerful_kap_le_three {K : Type*} [Field K] [CharZero 
     k ≤ 3 := by
   sorry
 
-/-- No 4-term coprime powerful polynomial AP exists with `Δ ≠ 0` and `Δ.natDegree < P.natDegree`. -/
+/-- Over an algebraically closed field of characteristic zero, no coprime powerful four-term AP
+`P, P + Δ, P + 2Δ, P + 3Δ` exists with `Δ ≠ 0` and `deg Δ < deg P`. -/
 theorem no_four_term_coprime_powerful_poly_ap {K : Type*} [Field K] [CharZero K]
     [IsAlgClosed K] {P Δ : K[X]}
     (hcop : IsCoprime P Δ) (hΔ0 : Δ ≠ 0) (hdlt : Δ.natDegree < P.natDegree) :
@@ -258,7 +261,7 @@ theorem sq_mul_cube_squarefree_unique {a₁ b₁ a₂ b₂ : ℕ}
     a₁ = a₂ ∧ b₁ = b₂ := by
   sorry
 
-/-- No integer `n` not divisible by `4` is the middle of a powerful triple. -/
+/-- No natural number `n` not divisible by `4` is the middle of a powerful triple. -/
 theorem no_powerfulTriple_not_four_dvd {n : ℕ} (h : ¬ 4 ∣ n) :
     ¬ IsPowerfulTriple n := by
   sorry
@@ -279,21 +282,21 @@ theorem outer_powerful_mod8_split {n a_m b_m a_p b_p : ℕ}
         ∀ y r : ℕ, 1 ≤ r → n + 1 ≠ y ^ (2 * r))) := by
   sorry
 
-/-- No integer `n` whose predecessor `n - 1` is an even power `y ^ (2 * r)` (`r ≥ 1`) is the middle
-of a powerful triple. -/
+/-- No natural number `n` whose predecessor `n - 1` is an even power `y ^ (2 * r)` of a natural
+number `y` (`r ≥ 1`) is the middle of a powerful triple. -/
 theorem no_even_power_pred_powerfulTriple {n y r : ℕ} (hr : 1 ≤ r) (heq : n - 1 = y ^ (2 * r)) :
     ¬ IsPowerfulTriple n := by
   sorry
 
-/-- No integer `n` where either `(n - 1, n)` or `(n, n + 1)` are both squares is the middle of a
-powerful triple. -/
+/-- No natural number `n` where either `(n - 1, n)` or `(n, n + 1)` are both squares is the middle
+of a powerful triple. -/
 theorem no_adjacent_squares_powerfulTriple {n x y : ℕ}
     (hadj : (n - 1 = x ^ 2 ∧ n = y ^ 2) ∨ (n = x ^ 2 ∧ n + 1 = y ^ 2)) :
     ¬ IsPowerfulTriple n := by
   sorry
 
-/-- Assuming `CatalanHypothesis` (Mihăilescu 2004), no integer `n` where either `(n - 1, n)` or
-`(n, n + 1)` are both pure powers is the middle of a powerful triple. -/
+/-- Assuming `CatalanHypothesis` (Mihăilescu 2004), no natural number `n` where either
+`(n - 1, n)` or `(n, n + 1)` are both pure powers is the middle of a powerful triple. -/
 theorem no_adjacent_pure_powers_of_catalan_elim (hcat : CatalanHypothesis) {n : ℕ}
     (hadj : (IsPurePower (n - 1) ∧ IsPurePower n) ∨ (IsPurePower n ∧ IsPurePower (n + 1))) :
     ¬ IsPowerfulTriple n := by
@@ -307,8 +310,8 @@ theorem no_squared_powerfulTriple_of_not_smaller {m : ℕ} (hm : IsPowerful m)
     ¬ IsPowerfulTriple (m ^ 2) := by
   sorry
 
-/-- Unconditional minimal-middle even-power exclusion: no even power `n = z ^ (2 * k)` (`k ≥ 2`)
-can be the minimal middle of a powerful triple (closing Sayim 2026 unconditionally). -/
+/-- Descent excludes `z ^ (2 * k)` (`k ≥ 2`) as a least powerful triple center. This complements
+Sayim (2026), Theorem I.5.4, on the Pell index of square-type middles at any center. -/
 theorem no_minimal_powerfulTriple_even_power {n z k : ℕ}
     (hmin : ∀ n' < n, ¬ IsPowerfulTriple n') (hk : 2 ≤ k) (heq : n = z ^ (2 * k)) :
     ¬ IsPowerfulTriple n := by
@@ -364,8 +367,8 @@ theorem chebyshev_jacobi_modulus {x : ℤ} {k p : ℕ}
       jacobiSym (2 * chebT k x) M = -1 := by
   sorry
 
-/-- Chebyshev–Jacobi obstruction: under `p ≡ 3, 5 (mod 8)`, `chebT k x` is never `X ^ 2` and never
-`2 * Z ^ 2`. -/
+/-- For `x ≥ 4` divisible by 4 and odd `k > 1` having a prime divisor `p ≡ 3, 5 (mod 8)`,
+the Chebyshev–Jacobi obstruction rules out both `chebT k x = X ^ 2` and `chebT k x = 2 * Z ^ 2`. -/
 theorem chebyshev_jacobi_not_sq_or_two_sq {x : ℤ} {k p : ℕ}
     (hx4 : 4 ≤ x) (h4x : (4 : ℤ) ∣ x) (hk_odd : Odd k) (hk1 : 1 < k)
     (hp : Nat.Prime p) (hp_dvd : p ∣ k) (hp8 : p % 8 = 3 ∨ p % 8 = 5) :

@@ -5,11 +5,11 @@ Authors: Tyler B. Hughes
 -/
 module
 
+public import Mathlib.Algebra.Order.Ring.Abs
 public import Mathlib.Data.Nat.Prime.Basic
 public import Mathlib.Data.Nat.Squarefree
 public import Mathlib.NumberTheory.Padics.PadicVal.Basic
-
-import Mathlib.Tactic
+public import Mathlib.Tactic.Linarith
 
 /-!
 # 2-Adic / Mod-8 Split & Squared-Powerful Iterated Fermat Descent
@@ -58,11 +58,11 @@ def IsPowerful (m : ℕ) : Prop :=
 def IsPowerfulTriple (n : ℕ) : Prop :=
   2 ≤ n ∧ IsPowerful (n - 1) ∧ IsPowerful n ∧ IsPowerful (n + 1)
 
-/-- `m` is a pure power `x ^ p` with `x ≥ 2` and `p ≥ 2` (for Theorem 1.4(1)). -/
+/-- `m` is a pure power `x ^ p` with `x ≥ 2` and `p ≥ 2` (for Proposition 25). -/
 def IsPurePower (m : ℕ) : Prop :=
   ∃ x p : ℕ, 2 ≤ x ∧ 2 ≤ p ∧ m = x ^ p
 
-/-- Catalan / Mihăilescu's theorem statement (`x ^ p + 1 = y ^ q` has only `2 ^ 3 + 1 = 3 ^ 2`). -/
+/-- Catalan–Mihăilescu. For `x, y, p, q ≥ 2`, `x ^ p + 1 = y ^ q` has only `2 ^ 3 + 1 = 3 ^ 2`. -/
 def CatalanHypothesis : Prop :=
   ∀ x y p q : ℕ, 2 ≤ x → 2 ≤ y → 2 ≤ p → 2 ≤ q → x ^ p + 1 = y ^ q →
     x = 2 ∧ p = 3 ∧ y = 3 ∧ q = 2
@@ -273,7 +273,7 @@ theorem sq_mul_cube_squarefree_unique {a₁ b₁ a₂ b₂ : ℕ}
   have ha_eq : a₁ = a₂ := by nlinarith
   exact ⟨ha_eq, rfl⟩
 
-/-- Every odd integer square is congruent to `1` modulo `8`. -/
+/-- The square of every odd natural number is congruent to `1` modulo `8`. -/
 theorem odd_sq_mod_eight {x : ℕ} (hx : Odd x) : x ^ 2 % 8 = 1 := by
   rcases hx with ⟨k, rfl⟩
   have h : (2 * k + 1) ^ 2 = 4 * (k * (k + 1)) + 1 := by ring
@@ -282,7 +282,7 @@ theorem odd_sq_mod_eight {x : ℕ} (hx : Odd x) : x ^ 2 % 8 = 1 := by
   rw [h, ht]
   omega
 
-/-- For any odd integer `m = a ^ 2 * b ^ 3`, both `a` and `b` are odd and `m % 8 = b % 8`. -/
+/-- For natural numbers `a, b` with `m = a ^ 2 * b ^ 3` odd, `a` and `b` are odd and `m % 8 = b % 8`. -/
 theorem odd_sq_mul_cube_mod_eight {m a b : ℕ} (hm_odd : Odd m) (hm_eq : m = a ^ 2 * b ^ 3) :
     Odd a ∧ Odd b ∧ m % 8 = b % 8 := by
   rw [hm_eq] at hm_odd
@@ -295,7 +295,7 @@ theorem odd_sq_mul_cube_mod_eight {m a b : ℕ} (hm_odd : Odd m) (hm_eq : m = a 
     rw [hm_eq, hrew, Nat.mul_mod, odd_sq_mod_eight hab_odd, one_mul, Nat.mod_mod]
   exact ⟨ha_odd, hb_odd, hmod⟩
 
-/-! ## 2. Theorem 1.2(1) & Theorem 1.4(1): 2-Adic / Mod-8 Split & Pure-Power Exclusions -/
+/-! ## 2. Theorem 22 & Propositions 24 and 25: 2-Adic / Mod-8 Split & Pure-Power Exclusions -/
 
 /-- Fundamental divisibility and pairwise coprimality of every `IsPowerfulTriple n`:
 `4 ∣ n`, `4 ≤ n`, and `n - 1, n, n + 1` are pairwise coprime. -/
@@ -336,7 +336,7 @@ theorem powerfulTriple_basic {n : ℕ} (ht : IsPowerfulTriple n) :
     omega
   exact ⟨h4n, hn4, hcop_m1_p1, hcop_m1_n, hcop_n_p1⟩
 
-/-- **Global Lower-Neighbor Even-Power Exclusion (`Theorem 1.2(1)`)**:
+/-- **Global Lower-Neighbor Even-Power Exclusion (`Corollary 23`)**:
 For every `IsPowerfulTriple n`, `n - 1` is NEVER an even power `y ^ (2 * r)` (`1 ≤ r`), in
 particular never a square. -/
 theorem not_even_power_pred {n : ℕ} (ht : IsPowerfulTriple n) :
@@ -351,7 +351,7 @@ theorem not_even_power_pred {n : ℕ} (ht : IsPowerfulTriple n) :
   have hsq_mod : x ^ 2 % 4 = (x % 4) * (x % 4) % 4 := by rw [sq, Nat.mul_mod]
   rcases hx4 with h | h | h | h <;> rw [hsq_mod, h] at hmod4 <;> omega
 
-/-- **Theorem 1.2(1) — Case A (`8 ∣ n`)**:
+/-- **Theorem 22 — Case A (`8 ∣ n`)**:
 Writing `n - 1 = a_m ^ 2 * b_m ^ 3` and `n + 1 = a_p ^ 2 * b_p ^ 3` with `Squarefree b_m, b_p`,
 if `8 ∣ n`, then `b_m % 8 = 7`, `b_p % 8 = 1`, `7 ≤ b_m`, `(b_m * b_p) % 8 = 7`, and
 `∀ y r, 1 ≤ r → n - 1 ≠ y ^ (2 * r)`. -/
@@ -375,7 +375,7 @@ theorem powerfulTriple_caseA_eight_dvd {n a_m b_m a_p b_p : ℕ}
     rw [Nat.mul_mod, hbm8, hbp8]
   exact ⟨hbm8, hbp8, by omega, hprod8, not_even_power_pred ht⟩
 
-/-- **Theorem 1.2(1) — Case B (`n % 8 = 4`, i.e., `v_2(n) = 2`)**:
+/-- **Theorem 22 — Case B (`n % 8 = 4`, i.e., `v_2(n) = 2`)**:
 Writing `n - 1 = a_m ^ 2 * b_m ^ 3` and `n + 1 = a_p ^ 2 * b_p ^ 3` with `Squarefree b_m, b_p`,
 if `n % 8 = 4`, then `b_m % 8 = 3`, `b_p % 8 = 5`, `3 ≤ b_m`, `5 ≤ b_p`, `(b_m * b_p) % 8 = 7`,
 `15 ≤ b_m * b_p`, `¬ Nat.Prime (b_m * b_p)`, and neither `n - 1` nor `n + 1` equals `y ^ (2 * r)`
@@ -415,7 +415,7 @@ theorem powerfulTriple_caseB_mod8_eq_4 {n a_m b_m a_p b_p : ℕ}
   exact ⟨hbm8, hbp8, hbm3, hbp5, hprod8, hprod15, hnot_prime,
     not_even_power_pred ht, hnot_even_p1⟩
 
-/-- **Complete Theorem 1.2(1) (`powerfulTriple_mod8_split`)**:
+/-- **Complete Theorem 22 (`powerfulTriple_mod8_split`)**:
 Unified 2-adic / mod-8 split for any `IsPowerfulTriple n` and its canonical outer decompositions
 `n - 1 = a_m ^ 2 * b_m ^ 3`, `n + 1 = a_p ^ 2 * b_p ^ 3` (`Squarefree b_m`, `Squarefree b_p`):
 `b_m, b_p` are coprime odd squarefree integers with `Squarefree (b_m * b_p)`,
@@ -448,7 +448,7 @@ theorem powerfulTriple_mod8_split {n a_m b_m a_p b_p : ℕ}
     exact ⟨h4n, hn4, hcop_b, hsq_prod, hprod8, by omega,
       Or.inr ⟨h4m8, hbm8, hbp8, hprod15, hnpr⟩⟩
 
-/-- **Theorem 1.4(1a) (Unconditional Adjacent-Square Exclusion)**:
+/-- **Proposition 24 (Unconditional Adjacent-Square Exclusion)**:
 No `IsPowerfulTriple n` has two adjacent squares `(n - 1, n)` or `(n, n + 1)`. -/
 theorem no_adjacent_squares_in_powerfulTriple {n : ℕ} (ht : IsPowerfulTriple n) :
     (∀ x y : ℕ, ¬ (n - 1 = x ^ 2 ∧ n = y ^ 2)) ∧
@@ -463,7 +463,7 @@ theorem no_adjacent_squares_in_powerfulTriple {n : ℕ} (ht : IsPowerfulTriple n
   have hgap : (x + 1) ^ 2 ≤ y ^ 2 := Nat.pow_le_pow_left hy_gt 2
   nlinarith
 
-/-- **Theorem 1.4(1b) (Adjacent Pure Powers under Catalan / Mihăilescu)**:
+/-- **Proposition 25 (Adjacent Pure Powers under Catalan / Mihăilescu)**:
 Assuming `CatalanHypothesis`, no `IsPowerfulTriple n` contains two adjacent pure powers
 `(n - 1, n)` or `(n, n + 1)`. -/
 theorem no_adjacent_pure_powers_of_catalan (hcat : CatalanHypothesis)
@@ -486,9 +486,9 @@ theorem no_adjacent_pure_powers_of_catalan (hcat : CatalanHypothesis)
     have h49 : 7 ^ 2 ∣ 7 := h7.2 7 (by decide) (dvd_refl 7)
     omega
 
-/-! ## 3. Theorem 1.2(2): Squared-Powerful Iterated Fermat Descent & Sharp `r = 1` Guard -/
+/-! ## 3. Theorem 26: Squared-Powerful Iterated Fermat Descent & Sharp `r = 1` Guard -/
 
-/-- **Theorem 1.2(2) (`squared_powerful_descent`)**:
+/-- **Theorem 26 (`squared_powerful_descent`)**:
 If `m` is powerful and `(m ^ 2 - 1, m ^ 2, m ^ 2 + 1)` is a powerful triple, then `4 ∣ m`,
 `4 ≤ m`, `m < m ^ 2`, `(m - 1, m, m + 1)` is already a strictly smaller powerful triple, and
 `m ^ 2 + 1` is simultaneously powerful. -/
@@ -526,8 +526,8 @@ theorem squared_powerful_descent {m : ℕ} (hm : IsPowerful m)
 
 /-- **Unconditional Minimal-Middle Even-Power Exclusion (`minimal_powerfulTriple_ne_even_power`)**:
 If `n` is the minimal middle of any powerful triple (`∀ n' < n, ¬ IsPowerfulTriple n'`), then
-`n ≠ z ^ (2 * k)` for EVERY `z : ℕ` and EVERY `k ≥ 2` (closing Sayim's Oct 2026 `thm:quadratmitte`
-conditional gap in 6 lines). -/
+`n ≠ z ^ (2 * k)` for all `z : ℕ` and `k ≥ 2`. Descent to `z ^ k` is independent of Catalan
+and complements the Pell-index restriction in Sayim (October 2026), Theorem I.5.4. -/
 theorem minimal_powerfulTriple_ne_even_power {n : ℕ}
     (ht : IsPowerfulTriple n) (hmin : ∀ n' < n, ¬ IsPowerfulTriple n') :
     ∀ z k : ℕ, 2 ≤ k → n ≠ z ^ (2 * k) := by
@@ -601,7 +601,7 @@ theorem isPowerful_and_four_dvd_two_pow_mul_iff {r w : ℕ} (hw : IsPowerful w) 
     · refine ⟨Or.inr h2w, ?_⟩
       exact (four_dvd_of_isPowerful_even hw h2w).trans (dvd_mul_left _ _)
 
-/-- **Theorem 1.2(2) (`four_pow_mul_sq_descent`)**:
+/-- **Theorem 29 (`four_pow_mul_sq_descent`)**:
 Whenever `w` is powerful, `2 ≤ r ∨ 2 ∣ w`, and `4 ^ r * w ^ 2` is the middle of a powerful triple,
 `2 ^ r * w < 4 ^ r * w ^ 2` is already a strictly smaller powerful triple with `4 ^ r * w ^ 2 + 1`
 simultaneously powerful. -/
@@ -649,7 +649,7 @@ theorem r1_odd_w_counterexample :
 
 /-! ## 4. Non-Existence & Unconditional Outer-Kernel Formulations -/
 
-/-- No integer `n` not divisible by `4` is the middle of a powerful triple. -/
+/-- No natural number `n` not divisible by `4` is the middle of a powerful triple. -/
 theorem no_powerfulTriple_not_four_dvd {n : ℕ} (h : ¬ 4 ∣ n) :
     ¬ IsPowerfulTriple n :=
   fun ht => h (powerfulTriple_basic ht).1
@@ -747,14 +747,14 @@ theorem outer_powerful_mod8_split {n a_m b_m a_p b_p : ℕ}
     exact ⟨hcop_m1_p1, hcop_m1_n, hcop_n_p1, hcop_b, hsq_prod, hprod8, by omega,
       hnot_even_m1, Or.inr ⟨h4m8, hbm8, hbp8, hbm3, hbp5, hprod15, hnot_prime, hnot_even_p1⟩⟩
 
-/-- No integer `n` whose predecessor `n - 1` is an even power `y ^ (2 * r)` (`r ≥ 1`) is the middle
-of a powerful triple. -/
+/-- No natural number `n` whose predecessor `n - 1` is an even power `y ^ (2 * r)` of a natural
+number `y` (`r ≥ 1`) is the middle of a powerful triple. -/
 theorem no_even_power_pred_powerfulTriple {n y r : ℕ} (hr : 1 ≤ r) (heq : n - 1 = y ^ (2 * r)) :
     ¬ IsPowerfulTriple n :=
   fun ht => not_even_power_pred ht y r hr heq
 
-/-- No integer `n` where either `(n - 1, n)` or `(n, n + 1)` are both squares is the middle of a
-powerful triple (unconditional adjacent-square exclusion). -/
+/-- No natural number `n` where either `(n - 1, n)` or `(n, n + 1)` are both squares is the middle
+of a powerful triple (unconditional adjacent-square exclusion). -/
 theorem no_adjacent_squares_powerfulTriple {n x y : ℕ}
     (hadj : (n - 1 = x ^ 2 ∧ n = y ^ 2) ∨ (n = x ^ 2 ∧ n + 1 = y ^ 2)) :
     ¬ IsPowerfulTriple n := by
@@ -763,8 +763,8 @@ theorem no_adjacent_squares_powerfulTriple {n x y : ℕ}
   · exact (no_adjacent_squares_in_powerfulTriple ht).1 x y h
   · exact (no_adjacent_squares_in_powerfulTriple ht).2 x y h
 
-/-- Assuming `CatalanHypothesis` (Mihăilescu 2004), no integer `n` where either `(n - 1, n)` or
-`(n, n + 1)` are both pure powers is the middle of a powerful triple. -/
+/-- Assuming `CatalanHypothesis` (Mihăilescu 2004), no natural number `n` where either
+`(n - 1, n)` or `(n, n + 1)` are both pure powers is the middle of a powerful triple. -/
 theorem no_adjacent_pure_powers_of_catalan_elim (hcat : CatalanHypothesis) {n : ℕ}
     (hadj : (IsPurePower (n - 1) ∧ IsPurePower n) ∨ (IsPurePower n ∧ IsPurePower (n + 1))) :
     ¬ IsPowerfulTriple n := by
@@ -781,8 +781,8 @@ theorem no_squared_powerfulTriple_of_not_smaller {m : ℕ} (hm : IsPowerful m)
     ¬ IsPowerfulTriple (m ^ 2) :=
   fun ht => hno (squared_powerful_descent hm ht)
 
-/-- Unconditional minimal-middle even-power exclusion: no even power `n = z ^ (2 * k)` (`k ≥ 2`)
-can be the minimal middle of a powerful triple (closing Sayim 2026 unconditionally). -/
+/-- Descent excludes `z ^ (2 * k)` (`k ≥ 2`) as a least powerful triple center. This complements
+Sayim (2026), Theorem I.5.4, on the Pell index of square-type middles at any center. -/
 theorem no_minimal_powerfulTriple_even_power {n z k : ℕ}
     (hmin : ∀ n' < n, ¬ IsPowerfulTriple n') (hk : 2 ≤ k) (heq : n = z ^ (2 * k)) :
     ¬ IsPowerfulTriple n :=

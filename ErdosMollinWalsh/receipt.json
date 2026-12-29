@@ -1,7 +1,8 @@
 {
   "status": "PASS",
   "verify_file": "ErdosMollinWalsh/Verify.lean",
-  "print_axioms_statements": 172,
+  "declarations_verified": 172,
+  "axioms_stdout_sha256": "748c1a162004146f3754d277afe860ef2bdf38a46722d52155541e1fb066c4c4",
   "kernel_bound": true,
   "spec_footguns": [
     {
@@ -31,7 +32,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 351,
+      "line": 354,
       "kind": "nat_truncating_sub",
       "declaration": "ErdosMollinWalsh.chebT_growth_lower_bound",
       "snippet": "x * (2 * x - 1) ^ (k - 1) ≤ chebT k x",
@@ -70,7 +71,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 362,
+      "line": 365,
       "kind": "division_operator",
       "declaration": "ErdosMollinWalsh.chebyshev_jacobi_modulus",
       "snippet": "((M : ℤ) ∣ chebT k x + chebT (k / p) x) ∧",
@@ -113,7 +114,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 489,
+      "line": 492,
       "kind": "nat_truncating_sub",
       "declaration": "ErdosMollinWalsh.even_sq_sub_one_ne_cube",
       "snippet": "n ^ 2 - 1 ≠ d ^ 3",
@@ -127,7 +128,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 551,
+      "line": 554,
       "kind": "nat_truncating_sub",
       "declaration": "ErdosMollinWalsh.hensel_local_count_odd_prime",
       "snippet": "(localAdmissible p k).card = (p ^ 2 - 3 * p + 3) * p ^ (k - 2) ∧",
@@ -141,7 +142,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 544,
+      "line": 547,
       "kind": "nat_truncating_sub",
       "declaration": "ErdosMollinWalsh.hensel_local_count_two",
       "snippet": "(localAdmissible 2 k).card = 2 ^ (k - 2) ∧",
@@ -155,7 +156,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 538,
+      "line": 541,
       "kind": "nat_truncating_sub",
       "declaration": "ErdosMollinWalsh.hensel_stabilization_all_k",
       "snippet": "(localAdmissible p k).card = (localAdmissible p 2).card * p ^ (k - 2)",
@@ -194,7 +195,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 530,
+      "line": 533,
       "kind": "nat_truncating_sub",
       "declaration": "ErdosMollinWalsh.mem_localAdmissible_iff_exists_lift",
       "snippet": "¬ (p ∣ N - 1 ∧ ¬ p ^ 2 ∣ N - 1) ∧",
@@ -208,7 +209,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 298,
+      "line": 301,
       "kind": "nat_truncating_sub",
       "declaration": "ErdosMollinWalsh.no_adjacent_pure_powers_of_catalan_elim",
       "snippet": "(hadj : (IsPurePower (n - 1) ∧ IsPurePower n) ∨ (IsPurePower n ∧ IsPurePower (n + 1))) :",
@@ -222,7 +223,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 291,
+      "line": 294,
       "kind": "nat_truncating_sub",
       "declaration": "ErdosMollinWalsh.no_adjacent_squares_powerfulTriple",
       "snippet": "(hadj : (n - 1 = x ^ 2 ∧ n = y ^ 2) ∨ (n = x ^ 2 ∧ n + 1 = y ^ 2)) :",
@@ -236,7 +237,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 203,
+      "line": 205,
       "kind": "junk_value_api",
       "declaration": "ErdosMollinWalsh.no_coprime_powerful_3ap_deg_1_2_3_5",
       "api": ".natDegree",
@@ -252,7 +253,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 284,
+      "line": 287,
       "kind": "nat_truncating_sub",
       "declaration": "ErdosMollinWalsh.no_even_power_pred_powerfulTriple",
       "snippet": "theorem no_even_power_pred_powerfulTriple {n y r : ℕ} (hr : 1 ≤ r) (heq : n - 1 = y ^ (2 * r)) :",
@@ -266,7 +267,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 520,
+      "line": 523,
       "kind": "nat_truncating_sub",
       "declaration": "ErdosMollinWalsh.no_fifth_power_powerfulTriple_violating_reyssat",
       "snippet": "(hle : (z ^ (2 * m)) ^ 3 ≤ rad (z ^ m * (z ^ (2 * m) - 1)) ^ 5) :",
@@ -280,7 +281,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 220,
+      "line": 223,
       "kind": "junk_value_api",
       "declaration": "ErdosMollinWalsh.no_four_term_coprime_powerful_poly_ap",
       "api": ".natDegree",
@@ -296,7 +297,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 513,
+      "line": 516,
       "kind": "nat_truncating_sub",
       "declaration": "ErdosMollinWalsh.no_mth_power_powerfulTriple_violating_abc_cutoff",
       "snippet": "(hle : (z ^ (2 * m)) ^ (m + 1) ≤ 7 ^ m * rad (z ^ m * (z ^ (2 * m) - 1)) ^ (2 * m)) :",
@@ -310,7 +311,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 414,
+      "line": 417,
       "kind": "division_operator",
       "declaration": "ErdosMollinWalsh.no_power_of_two_powerfulTriple_le_10_pow_7e52",
       "snippet": "(hle : 2 ^ a ≤ 10 ^ (3 * (236292118378493202900985395194819406113736590850368283 / 10))) :",
@@ -325,7 +326,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 483,
+      "line": 486,
       "kind": "nat_truncating_sub",
       "declaration": "ErdosMollinWalsh.no_powerfulTriple_violating_abc_global_slack",
       "snippet": "(hle : n ^ 6 ≤ 196 * rad (n * (n ^ 2 - 1)) ^ 4) :",
@@ -339,7 +340,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 503,
+      "line": 506,
       "kind": "nat_truncating_sub",
       "declaration": "ErdosMollinWalsh.no_powerfulTriple_violating_abc_restricted_reyssat",
       "snippet": "(hn2_eq : n ^ 2 - 1 = d ^ 3 * m ^ 2)",
@@ -460,7 +461,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 271,
+      "line": 274,
       "kind": "nat_truncating_sub",
       "declaration": "ErdosMollinWalsh.outer_powerful_mod8_split",
       "snippet": "(hm_eq : n - 1 = a_m ^ 2 * b_m ^ 3) (hp_eq : n + 1 = a_p ^ 2 * b_p ^ 3) :",
@@ -474,7 +475,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 344,
+      "line": 347,
       "kind": "nat_truncating_sub",
       "declaration": "ErdosMollinWalsh.pell_chebyshev_invariance",
       "snippet": "theorem pell_chebyshev_invariance {d x y : ℤ} (k : ℕ) (hpell : x ^ 2 - d * y ^ 2 = 1) :",
@@ -485,7 +486,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 432,
+      "line": 435,
       "kind": "division_operator",
       "declaration": "ErdosMollinWalsh.pell_wing1_t1_sq_bounds",
       "snippet": "(hd : 1 ≤ d) (hu1 : 1 ≤ u1) (hd' : d' = d / Nat.gcd d u1)",
@@ -500,7 +501,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 433,
+      "line": 436,
       "kind": "nat_truncating_sub",
       "declaration": "ErdosMollinWalsh.pell_wing1_t1_sq_bounds",
       "snippet": "(hpell : t1 ^ 2 - (d : ℤ) * (u1 : ℤ) ^ 2 = 1) :",
@@ -511,7 +512,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 236,
+      "line": 239,
       "kind": "division_operator",
       "declaration": "ErdosMollinWalsh.sharp_4_3_wronskian_witness_exact",
       "snippet": "DC.natDegree = (PC.natDegree + 1) / 2 + 1 ∧",
@@ -526,7 +527,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 234,
+      "line": 237,
       "kind": "junk_value_api",
       "declaration": "ErdosMollinWalsh.sharp_4_3_wronskian_witness_exact",
       "api": ".natDegree",
@@ -542,7 +543,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 560,
+      "line": 563,
       "kind": "division_operator",
       "declaration": "ErdosMollinWalsh.sieve_density_997_finset",
       "snippet": "let δ : ℚ := (1 / 4 : ℚ) *",
@@ -601,7 +602,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 187,
+      "line": 188,
       "kind": "division_operator",
       "declaration": "ErdosMollinWalsh.wronskian_coprime_powerful_3ap_deg_delta",
       "snippet": "(P.natDegree + 1) / 2 + 1 ≤ Δ.natDegree",
@@ -616,7 +617,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 185,
+      "line": 186,
       "kind": "junk_value_api",
       "declaration": "ErdosMollinWalsh.wronskian_coprime_powerful_3ap_deg_delta",
       "api": ".natDegree",
@@ -632,7 +633,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 196,
+      "line": 198,
       "kind": "division_operator",
       "declaration": "ErdosMollinWalsh.wronskian_coprime_powerful_3ap_odd_deg_delta",
       "snippet": "(P.natDegree + 1) / 2 + 2 ≤ Δ.natDegree",
@@ -647,7 +648,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 193,
+      "line": 195,
       "kind": "junk_value_api",
       "declaration": "ErdosMollinWalsh.wronskian_coprime_powerful_3ap_odd_deg_delta",
       "api": ".natDegree",
@@ -663,7 +664,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 212,
+      "line": 214,
       "kind": "junk_value_api",
       "declaration": "ErdosMollinWalsh.wronskian_coprime_powerful_kap_le_three",
       "api": ".natDegree",
@@ -695,1470 +696,6 @@
     },
     "errors": []
   },
-  "target": "ErdosMollinWalsh",
-  "spec_file": "Challenge.lean",
-  "sanity_file": "ErdosMollinWalsh/Sanity.lean",
-  "source_files": 7,
-  "sources_sha256": "babc6d0bfe5f16d1b077fbac39eca50c88d5174bbb2300827a6103d19705b1ba",
-  "per_file_sha256": {
-    "ErdosMollinWalsh.lean": "a528660811ac12c3732b833602796f094e14399017ab9f28cb94a85fb95f63f9",
-    "ErdosMollinWalsh/ChebyshevAndPowerOfTwo.lean": "03c3ec0d4fe37d76be95b6c9a4ccdad4897f2fe7b959110ae40cf2ccf531d519",
-    "ErdosMollinWalsh/DescentAndMod8.lean": "4c77bb2d87c32ad801f0d7a6565489d0789933edff2c14abe2631302b7c440b3",
-    "ErdosMollinWalsh/PellAbcAndHensel.lean": "7d198a6c0a91f22aceb74636c97d2792175e7b1957ab2dbd8f951a684ec80670",
-    "ErdosMollinWalsh/PolynomialWronskian.lean": "5402e192c4cb3d7e15f37c3bd93fa507c8c4a0163a310569f805cdc6f6dae469",
-    "ErdosMollinWalsh/Sanity.lean": "1e3270c997f4a20ef9c17bae34525987f16c01411f19b4bb199c35861f402398",
-    "ErdosMollinWalsh/Verify.lean": "2b8031b1227791a80d4e0e3358a6032fe0b2f5316f6d182cf78e10efbaa6caec"
-  },
-  "inputs_sha256": {
-    "ErdosMollinWalsh/Verify.lean": "2b8031b1227791a80d4e0e3358a6032fe0b2f5316f6d182cf78e10efbaa6caec",
-    "ErdosMollinWalsh.lean": "a528660811ac12c3732b833602796f094e14399017ab9f28cb94a85fb95f63f9",
-    "ErdosMollinWalsh/ChebyshevAndPowerOfTwo.lean": "03c3ec0d4fe37d76be95b6c9a4ccdad4897f2fe7b959110ae40cf2ccf531d519",
-    "ErdosMollinWalsh/DescentAndMod8.lean": "4c77bb2d87c32ad801f0d7a6565489d0789933edff2c14abe2631302b7c440b3",
-    "ErdosMollinWalsh/PellAbcAndHensel.lean": "7d198a6c0a91f22aceb74636c97d2792175e7b1957ab2dbd8f951a684ec80670",
-    "ErdosMollinWalsh/PolynomialWronskian.lean": "5402e192c4cb3d7e15f37c3bd93fa507c8c4a0163a310569f805cdc6f6dae469",
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "9d231db2b1d6358edf7d881a40dce03232be7bca28cbeefe506eca90a199ff63"
-  },
-  "per_file_code_signatures": {
-    "ErdosMollinWalsh.lean": {
-      "code_sha256": "9fa9bf7dd1454a5cd0b1a47abb3cd557a41b41980b13c1a33eb1efa80b1c69ba",
-      "code_lines": 5,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ErdosMollinWalsh/ChebyshevAndPowerOfTwo.lean": {
-      "code_sha256": "3081e636bd729388848fbe321d9c6d914e2e6f1151ae4e8c4198ecbf7b07aa7c",
-      "code_lines": 1025,
-      "doc_slots": [
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
-          17,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          23,
-          false,
-          "decl_doc"
-        ],
-        [
-          40,
-          false,
-          "decl_doc"
-        ],
-        [
-          60,
-          false,
-          "decl_doc"
-        ],
-        [
-          64,
-          false,
-          "decl_doc"
-        ],
-        [
-          72,
-          false,
-          "decl_doc"
-        ],
-        [
-          92,
-          false,
-          "decl_doc"
-        ],
-        [
-          100,
-          false,
-          "decl_doc"
-        ],
-        [
-          106,
-          false,
-          "decl_doc"
-        ],
-        [
-          116,
-          false,
-          "decl_doc"
-        ],
-        [
-          127,
-          false,
-          "decl_doc"
-        ],
-        [
-          152,
-          false,
-          "mod_doc"
-        ],
-        [
-          152,
-          false,
-          "decl_doc"
-        ],
-        [
-          173,
-          false,
-          "decl_doc"
-        ],
-        [
-          286,
-          false,
-          "decl_doc"
-        ],
-        [
-          300,
-          false,
-          "mod_doc"
-        ],
-        [
-          300,
-          false,
-          "decl_doc"
-        ],
-        [
-          372,
-          false,
-          "decl_doc"
-        ],
-        [
-          441,
-          false,
-          "decl_doc"
-        ],
-        [
-          534,
-          false,
-          "decl_doc"
-        ],
-        [
-          553,
-          false,
-          "decl_doc"
-        ],
-        [
-          565,
-          false,
-          "mod_doc"
-        ],
-        [
-          565,
-          false,
-          "decl_doc"
-        ],
-        [
-          580,
-          false,
-          "decl_doc"
-        ],
-        [
-          617,
-          false,
-          "decl_doc"
-        ],
-        [
-          629,
-          false,
-          "decl_doc"
-        ],
-        [
-          732,
-          false,
-          "mod_doc"
-        ],
-        [
-          732,
-          false,
-          "decl_doc"
-        ],
-        [
-          739,
-          false,
-          "decl_doc"
-        ],
-        [
-          741,
-          false,
-          "decl_doc"
-        ],
-        [
-          777,
-          false,
-          "decl_doc"
-        ],
-        [
-          781,
-          false,
-          "decl_doc"
-        ],
-        [
-          784,
-          false,
-          "decl_doc"
-        ],
-        [
-          806,
-          false,
-          "decl_doc"
-        ],
-        [
-          809,
-          false,
-          "decl_doc"
-        ],
-        [
-          822,
-          false,
-          "decl_doc"
-        ],
-        [
-          825,
-          false,
-          "decl_doc"
-        ],
-        [
-          854,
-          false,
-          "decl_doc"
-        ],
-        [
-          862,
-          false,
-          "decl_doc"
-        ],
-        [
-          866,
-          false,
-          "decl_doc"
-        ],
-        [
-          869,
-          false,
-          "decl_doc"
-        ],
-        [
-          931,
-          false,
-          "decl_doc"
-        ],
-        [
-          940,
-          false,
-          "decl_doc"
-        ],
-        [
-          958,
-          false,
-          "decl_doc"
-        ],
-        [
-          960,
-          false,
-          "decl_doc"
-        ],
-        [
-          962,
-          false,
-          "decl_doc"
-        ],
-        [
-          965,
-          false,
-          "decl_doc"
-        ],
-        [
-          969,
-          false,
-          "decl_doc"
-        ],
-        [
-          976,
-          false,
-          "decl_doc"
-        ],
-        [
-          999,
-          false,
-          "mod_doc"
-        ],
-        [
-          999,
-          false,
-          "decl_doc"
-        ],
-        [
-          1002,
-          false,
-          "decl_doc"
-        ],
-        [
-          1016,
-          false,
-          "decl_doc"
-        ],
-        [
-          1020,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ErdosMollinWalsh/DescentAndMod8.lean": {
-      "code_sha256": "b0d233c7d3a4ec75af5a8055f48e1bd1cd73453b357669937d3a7655f6e2505b",
-      "code_lines": 632,
-      "doc_slots": [
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
-          16,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          26,
-          false,
-          "decl_doc"
-        ],
-        [
-          31,
-          false,
-          "decl_doc"
-        ],
-        [
-          34,
-          false,
-          "decl_doc"
-        ],
-        [
-          53,
-          false,
-          "decl_doc"
-        ],
-        [
-          56,
-          false,
-          "decl_doc"
-        ],
-        [
-          127,
-          false,
-          "decl_doc"
-        ],
-        [
-          162,
-          false,
-          "decl_doc"
-        ],
-        [
-          203,
-          false,
-          "decl_doc"
-        ],
-        [
-          210,
-          false,
-          "decl_doc"
-        ],
-        [
-          221,
-          false,
-          "mod_doc"
-        ],
-        [
-          221,
-          false,
-          "decl_doc"
-        ],
-        [
-          257,
-          false,
-          "decl_doc"
-        ],
-        [
-          268,
-          false,
-          "decl_doc"
-        ],
-        [
-          287,
-          false,
-          "decl_doc"
-        ],
-        [
-          321,
-          false,
-          "decl_doc"
-        ],
-        [
-          347,
-          false,
-          "decl_doc"
-        ],
-        [
-          359,
-          false,
-          "decl_doc"
-        ],
-        [
-          378,
-          false,
-          "mod_doc"
-        ],
-        [
-          378,
-          false,
-          "decl_doc"
-        ],
-        [
-          409,
-          false,
-          "decl_doc"
-        ],
-        [
-          429,
-          false,
-          "decl_doc"
-        ],
-        [
-          453,
-          false,
-          "decl_doc"
-        ],
-        [
-          475,
-          false,
-          "decl_doc"
-        ],
-        [
-          492,
-          false,
-          "decl_doc"
-        ],
-        [
-          512,
-          false,
-          "mod_doc"
-        ],
-        [
-          512,
-          false,
-          "decl_doc"
-        ],
-        [
-          515,
-          false,
-          "decl_doc"
-        ],
-        [
-          600,
-          false,
-          "decl_doc"
-        ],
-        [
-          603,
-          false,
-          "decl_doc"
-        ],
-        [
-          610,
-          false,
-          "decl_doc"
-        ],
-        [
-          617,
-          false,
-          "decl_doc"
-        ],
-        [
-          621,
-          false,
-          "decl_doc"
-        ],
-        [
-          625,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ErdosMollinWalsh/PellAbcAndHensel.lean": {
-      "code_sha256": "f8c1a2f4bb9483b7f929d09fedf35ce9bacb9140528124ef5f51e711f34355d3",
-      "code_lines": 1675,
-      "doc_slots": [
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          36,
-          false,
-          "decl_doc"
-        ],
-        [
-          74,
-          false,
-          "decl_doc"
-        ],
-        [
-          115,
-          false,
-          "decl_doc"
-        ],
-        [
-          183,
-          false,
-          "decl_doc"
-        ],
-        [
-          193,
-          false,
-          "decl_doc"
-        ],
-        [
-          203,
-          false,
-          "decl_doc"
-        ],
-        [
-          213,
-          false,
-          "mod_doc"
-        ],
-        [
-          213,
-          false,
-          "decl_doc"
-        ],
-        [
-          215,
-          false,
-          "decl_doc"
-        ],
-        [
-          219,
-          false,
-          "decl_doc"
-        ],
-        [
-          225,
-          false,
-          "decl_doc"
-        ],
-        [
-          229,
-          false,
-          "decl_doc"
-        ],
-        [
-          235,
-          false,
-          "decl_doc"
-        ],
-        [
-          251,
-          false,
-          "decl_doc"
-        ],
-        [
-          256,
-          false,
-          "decl_doc"
-        ],
-        [
-          283,
-          false,
-          "decl_doc"
-        ],
-        [
-          291,
-          false,
-          "decl_doc"
-        ],
-        [
-          303,
-          false,
-          "decl_doc"
-        ],
-        [
-          314,
-          false,
-          "decl_doc"
-        ],
-        [
-          367,
-          false,
-          "decl_doc"
-        ],
-        [
-          390,
-          false,
-          "decl_doc"
-        ],
-        [
-          394,
-          false,
-          "decl_doc"
-        ],
-        [
-          464,
-          false,
-          "decl_doc"
-        ],
-        [
-          475,
-          false,
-          "decl_doc"
-        ],
-        [
-          480,
-          false,
-          "decl_doc"
-        ],
-        [
-          484,
-          false,
-          "decl_doc"
-        ],
-        [
-          486,
-          false,
-          "decl_doc"
-        ],
-        [
-          505,
-          false,
-          "decl_doc"
-        ],
-        [
-          521,
-          false,
-          "decl_doc"
-        ],
-        [
-          544,
-          false,
-          "decl_doc"
-        ],
-        [
-          547,
-          false,
-          "decl_doc"
-        ],
-        [
-          585,
-          false,
-          "decl_doc"
-        ],
-        [
-          612,
-          false,
-          "mod_doc"
-        ],
-        [
-          612,
-          false,
-          "decl_doc"
-        ],
-        [
-          613,
-          false,
-          "decl_doc"
-        ],
-        [
-          615,
-          false,
-          "decl_doc"
-        ],
-        [
-          616,
-          false,
-          "decl_doc"
-        ],
-        [
-          626,
-          false,
-          "decl_doc"
-        ],
-        [
-          630,
-          false,
-          "decl_doc"
-        ],
-        [
-          635,
-          false,
-          "decl_doc"
-        ],
-        [
-          646,
-          false,
-          "decl_doc"
-        ],
-        [
-          649,
-          false,
-          "decl_doc"
-        ],
-        [
-          655,
-          false,
-          "decl_doc"
-        ],
-        [
-          670,
-          false,
-          "decl_doc"
-        ],
-        [
-          770,
-          false,
-          "decl_doc"
-        ],
-        [
-          802,
-          false,
-          "decl_doc"
-        ],
-        [
-          828,
-          false,
-          "decl_doc"
-        ],
-        [
-          850,
-          false,
-          "decl_doc"
-        ],
-        [
-          891,
-          false,
-          "decl_doc"
-        ],
-        [
-          952,
-          false,
-          "decl_doc"
-        ],
-        [
-          987,
-          false,
-          "mod_doc"
-        ],
-        [
-          987,
-          false,
-          "decl_doc"
-        ],
-        [
-          989,
-          false,
-          "decl_doc"
-        ],
-        [
-          997,
-          false,
-          "decl_doc"
-        ],
-        [
-          1012,
-          false,
-          "decl_doc"
-        ],
-        [
-          1016,
-          false,
-          "decl_doc"
-        ],
-        [
-          1062,
-          false,
-          "decl_doc"
-        ],
-        [
-          1066,
-          false,
-          "decl_doc"
-        ],
-        [
-          1071,
-          false,
-          "decl_doc"
-        ],
-        [
-          1080,
-          false,
-          "decl_doc"
-        ],
-        [
-          1095,
-          false,
-          "decl_doc"
-        ],
-        [
-          1155,
-          false,
-          "decl_doc"
-        ],
-        [
-          1197,
-          false,
-          "decl_doc"
-        ],
-        [
-          1210,
-          false,
-          "decl_doc"
-        ],
-        [
-          1380,
-          false,
-          "decl_doc"
-        ],
-        [
-          1396,
-          false,
-          "decl_doc"
-        ],
-        [
-          1398,
-          false,
-          "decl_doc"
-        ],
-        [
-          1404,
-          false,
-          "decl_doc"
-        ],
-        [
-          1408,
-          false,
-          "decl_doc"
-        ],
-        [
-          1414,
-          false,
-          "decl_doc"
-        ],
-        [
-          1417,
-          false,
-          "decl_doc"
-        ],
-        [
-          1421,
-          false,
-          "mod_doc"
-        ],
-        [
-          1421,
-          false,
-          "decl_doc"
-        ],
-        [
-          1424,
-          false,
-          "decl_doc"
-        ],
-        [
-          1428,
-          false,
-          "decl_doc"
-        ],
-        [
-          1436,
-          false,
-          "decl_doc"
-        ],
-        [
-          1440,
-          false,
-          "decl_doc"
-        ],
-        [
-          1444,
-          false,
-          "decl_doc"
-        ],
-        [
-          1449,
-          false,
-          "decl_doc"
-        ],
-        [
-          1451,
-          false,
-          "decl_doc"
-        ],
-        [
-          1457,
-          false,
-          "decl_doc"
-        ],
-        [
-          1478,
-          false,
-          "decl_doc"
-        ],
-        [
-          1516,
-          false,
-          "decl_doc"
-        ],
-        [
-          1552,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ErdosMollinWalsh/PolynomialWronskian.lean": {
-      "code_sha256": "98086715bc87092392d95ffae8d2c06a5e0df68546cd67d9152378252bd0351c",
-      "code_lines": 795,
-      "doc_slots": [
-        [
-          9,
-          false,
-          "mod_doc"
-        ],
-        [
-          13,
-          false,
-          "mod_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          29,
-          false,
-          "decl_doc"
-        ],
-        [
-          39,
-          false,
-          "decl_doc"
-        ],
-        [
-          43,
-          false,
-          "decl_doc"
-        ],
-        [
-          76,
-          false,
-          "decl_doc"
-        ],
-        [
-          89,
-          false,
-          "decl_doc"
-        ],
-        [
-          130,
-          false,
-          "decl_doc"
-        ],
-        [
-          185,
-          false,
-          "decl_doc"
-        ],
-        [
-          189,
-          false,
-          "decl_doc"
-        ],
-        [
-          275,
-          false,
-          "decl_doc"
-        ],
-        [
-          284,
-          false,
-          "mod_doc"
-        ],
-        [
-          284,
-          false,
-          "decl_doc"
-        ],
-        [
-          302,
-          false,
-          "decl_doc"
-        ],
-        [
-          325,
-          false,
-          "decl_doc"
-        ],
-        [
-          334,
-          false,
-          "decl_doc"
-        ],
-        [
-          359,
-          false,
-          "decl_doc"
-        ],
-        [
-          369,
-          false,
-          "mod_doc"
-        ],
-        [
-          369,
-          false,
-          "decl_doc"
-        ],
-        [
-          420,
-          false,
-          "decl_doc"
-        ],
-        [
-          429,
-          false,
-          "decl_doc"
-        ],
-        [
-          442,
-          false,
-          "decl_doc"
-        ],
-        [
-          448,
-          false,
-          "mod_doc"
-        ],
-        [
-          448,
-          false,
-          "decl_doc"
-        ],
-        [
-          450,
-          false,
-          "decl_doc"
-        ],
-        [
-          455,
-          false,
-          "decl_doc"
-        ],
-        [
-          512,
-          false,
-          "decl_doc"
-        ],
-        [
-          529,
-          false,
-          "decl_doc"
-        ],
-        [
-          555,
-          false,
-          "decl_doc"
-        ],
-        [
-          588,
-          false,
-          "decl_doc"
-        ],
-        [
-          608,
-          false,
-          "decl_doc"
-        ],
-        [
-          616,
-          false,
-          "decl_doc"
-        ],
-        [
-          625,
-          false,
-          "decl_doc"
-        ],
-        [
-          634,
-          false,
-          "decl_doc"
-        ],
-        [
-          653,
-          false,
-          "decl_doc"
-        ],
-        [
-          660,
-          false,
-          "mod_doc"
-        ],
-        [
-          660,
-          false,
-          "decl_doc"
-        ],
-        [
-          661,
-          false,
-          "decl_doc"
-        ],
-        [
-          662,
-          false,
-          "decl_doc"
-        ],
-        [
-          663,
-          false,
-          "decl_doc"
-        ],
-        [
-          665,
-          false,
-          "decl_doc"
-        ],
-        [
-          667,
-          false,
-          "decl_doc"
-        ],
-        [
-          674,
-          false,
-          "decl_doc"
-        ],
-        [
-          685,
-          false,
-          "decl_doc"
-        ],
-        [
-          696,
-          false,
-          "decl_doc"
-        ],
-        [
-          725,
-          false,
-          "decl_doc"
-        ],
-        [
-          777,
-          false,
-          "decl_doc"
-        ],
-        [
-          781,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ErdosMollinWalsh/Sanity.lean": {
-      "code_sha256": "4d50407a0be96816c590ccced5e962671dae27900c153f3fa4bbf84abafcf4e3",
-      "code_lines": 490,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          15,
-          false,
-          "mod_doc"
-        ],
-        [
-          35,
-          false,
-          "mod_doc"
-        ],
-        [
-          51,
-          false,
-          "mod_doc"
-        ],
-        [
-          60,
-          false,
-          "mod_doc"
-        ],
-        [
-          88,
-          false,
-          "mod_doc"
-        ],
-        [
-          92,
-          false,
-          "mod_doc"
-        ],
-        [
-          120,
-          false,
-          "mod_doc"
-        ],
-        [
-          130,
-          false,
-          "mod_doc"
-        ],
-        [
-          130,
-          false,
-          "mod_doc"
-        ],
-        [
-          316,
-          false,
-          "mod_doc"
-        ],
-        [
-          366,
-          false,
-          "mod_doc"
-        ],
-        [
-          406,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ErdosMollinWalsh/Verify.lean": {
-      "code_sha256": "72962d40943ea6b6d25341effc6d97e60f83d14e35aec36fd67df8e62d7c4102",
-      "code_lines": 174,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    }
-  },
-  "config_sha256": {
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "9d231db2b1d6358edf7d881a40dce03232be7bca28cbeefe506eca90a199ff63",
-    "lakefile.toml": "2f698d1450589924b739f0bbb62e360db1a74b2aabcb33843e31803620d20a9c"
-  },
-  "allow_native_decide": false,
-  "audit": {
-    "ok": true
-  },
-  "sanity": {
-    "ok": true,
-    "file": "Sanity.lean",
-    "spec_file": "Challenge.lean",
-    "theorems": [
-      "ErdosMollinWalsh.Sanity.isPowerfulPoly_X_sq",
-      "ErdosMollinWalsh.Sanity.not_isPowerfulPoly_zero",
-      "ErdosMollinWalsh.Sanity.not_isPowerfulPoly_X",
-      "ErdosMollinWalsh.Sanity.P_4_3_eval_zero",
-      "ErdosMollinWalsh.Sanity.P_4_3_ne_zero",
-      "ErdosMollinWalsh.Sanity.Delta_4_3_eval_two",
-      "ErdosMollinWalsh.Sanity.Delta_4_3_ne_zero",
-      "ErdosMollinWalsh.Sanity.isPowerful_eight",
-      "ErdosMollinWalsh.Sanity.isPowerful_nine",
-      "ErdosMollinWalsh.Sanity.not_isPowerful_zero",
-      "ErdosMollinWalsh.Sanity.not_isPowerful_seven",
-      "ErdosMollinWalsh.Sanity.isPowerfulTriple_eight_iff",
-      "ErdosMollinWalsh.Sanity.not_isPowerfulTriple_zero",
-      "ErdosMollinWalsh.Sanity.not_isPowerfulTriple_eight",
-      "ErdosMollinWalsh.Sanity.isPurePower_eight",
-      "ErdosMollinWalsh.Sanity.isPurePower_nine",
-      "ErdosMollinWalsh.Sanity.not_isPurePower_one",
-      "ErdosMollinWalsh.Sanity.not_isPurePower_six",
-      "ErdosMollinWalsh.Sanity.chebT_two_four",
-      "ErdosMollinWalsh.Sanity.chebT_two_four_ne_zero",
-      "ErdosMollinWalsh.Sanity.chebU_two_four",
-      "ErdosMollinWalsh.Sanity.chebU_two_four_ne_zero",
-      "ErdosMollinWalsh.Sanity.rad_six",
-      "ErdosMollinWalsh.Sanity.rad_twelve",
-      "ErdosMollinWalsh.Sanity.rad_twelve_ne_twelve",
-      "ErdosMollinWalsh.Sanity.radPrimeToD_one_two",
-      "ErdosMollinWalsh.Sanity.radPrimeToD_one_two_ne_zero",
-      "ErdosMollinWalsh.Sanity.radPrimeToD_three_two",
-      "ErdosMollinWalsh.Sanity.radPrimeToD_three_two_ne_one",
-      "ErdosMollinWalsh.Sanity.isLocalNonVpOne_two_four",
-      "ErdosMollinWalsh.Sanity.isLocalNonVpOne_two_six_ne_true",
-      "ErdosMollinWalsh.Sanity.localAdmissible_two_two_card",
-      "ErdosMollinWalsh.Sanity.localAdmissible_two_two_card_ne_two",
-      "ErdosMollinWalsh.Sanity.oddLocalDensity_three",
-      "ErdosMollinWalsh.Sanity.oddLocalDensity_three_ne_one",
-      "ErdosMollinWalsh.Sanity.isPowerfulPoly_iff_forall_irreducible_sq_dvd_nonvacuous",
-      "ErdosMollinWalsh.Sanity.isPowerfulPoly_map_algebraMap_iff_nonvacuous",
-      "ErdosMollinWalsh.Sanity.isPowerfulPoly_map_intCast_iff_primitive_sq_dvd_nonvacuous",
-      "ErdosMollinWalsh.Sanity.no_two_powerful_constant_shifts_nonvacuous",
-      "ErdosMollinWalsh.Sanity.no_powerful_consecutive_poly_nonvacuous",
-      "ErdosMollinWalsh.Sanity.no_powerful_consecutive_int_poly_nonvacuous",
-      "ErdosMollinWalsh.Sanity.no_powerful_triple_int_poly_nonvacuous",
-      "ErdosMollinWalsh.Sanity.wronskian_coprime_powerful_3ap_bound_nonvacuous",
-      "ErdosMollinWalsh.Sanity.wronskian_coprime_powerful_3ap_deg_delta_nonvacuous",
-      "ErdosMollinWalsh.Sanity.wronskian_coprime_powerful_3ap_odd_deg_delta_nonvacuous",
-      "ErdosMollinWalsh.Sanity.no_coprime_powerful_3ap_deg_1_2_3_5_nonvacuous",
-      "ErdosMollinWalsh.Sanity.wronskian_coprime_powerful_kap_le_three_nonvacuous",
-      "ErdosMollinWalsh.Sanity.no_four_term_coprime_powerful_poly_ap_nonvacuous",
-      "ErdosMollinWalsh.Sanity.isPowerful_iff_exists_sq_mul_cube_squarefree_nonvacuous",
-      "ErdosMollinWalsh.Sanity.sq_mul_cube_squarefree_unique_nonvacuous",
-      "ErdosMollinWalsh.Sanity.no_powerfulTriple_not_four_dvd_nonvacuous",
-      "ErdosMollinWalsh.Sanity.outer_powerful_mod8_split_nonvacuous",
-      "ErdosMollinWalsh.Sanity.no_even_power_pred_powerfulTriple_nonvacuous",
-      "ErdosMollinWalsh.Sanity.no_adjacent_squares_powerfulTriple_nonvacuous",
-      "ErdosMollinWalsh.Sanity.no_adjacent_pure_powers_of_catalan_elim_nonvacuous",
-      "ErdosMollinWalsh.Sanity.no_squared_powerfulTriple_of_not_smaller_nonvacuous",
-      "ErdosMollinWalsh.Sanity.no_minimal_powerfulTriple_even_power_nonvacuous",
-      "ErdosMollinWalsh.Sanity.isPowerful_and_four_dvd_two_pow_mul_iff_nonvacuous",
-      "ErdosMollinWalsh.Sanity.no_four_pow_mul_sq_powerfulTriple_of_not_smaller_nonvacuous",
-      "ErdosMollinWalsh.Sanity.pell_chebyshev_invariance_nonvacuous",
-      "ErdosMollinWalsh.Sanity.chebT_growth_lower_bound_nonvacuous",
-      "ErdosMollinWalsh.Sanity.chebyshev_jacobi_modulus_nonvacuous",
-      "ErdosMollinWalsh.Sanity.chebyshev_jacobi_not_sq_or_two_sq_nonvacuous",
-      "ErdosMollinWalsh.Sanity.no_cube_middle_div_three_nonvacuous",
-      "ErdosMollinWalsh.Sanity.cube_middle_div3_impossible_nonvacuous",
-      "ErdosMollinWalsh.Sanity.no_power_of_two_two_pow_exp_nonvacuous",
-      "ErdosMollinWalsh.Sanity.no_power_of_two_even_descent_nonvacuous",
-      "ErdosMollinWalsh.Sanity.no_power_of_two_powerfulTriple_not_dvd_54_digit_nonvacuous",
-      "ErdosMollinWalsh.Sanity.no_power_of_two_powerfulTriple_le_10_pow_7e52_nonvacuous",
-      "ErdosMollinWalsh.Sanity.chebT_rank_amplification_nonvacuous",
-      "ErdosMollinWalsh.Sanity.pell_wing1_t1_sq_bounds_nonvacuous",
-      "ErdosMollinWalsh.Sanity.wing1_analytic_gt_250000_nonvacuous",
-      "ErdosMollinWalsh.Sanity.no_powerfulTriple_le_million_nonvacuous",
-      "ErdosMollinWalsh.Sanity.no_fourth_power_powerfulTriple_le_trillion_nonvacuous",
-      "ErdosMollinWalsh.Sanity.no_powerfulTriple_violating_abc_global_slack_nonvacuous",
-      "ErdosMollinWalsh.Sanity.even_sq_sub_one_ne_cube_nonvacuous",
-      "ErdosMollinWalsh.Sanity.radPrimeToD_cubed_le_sq_of_isPowerful_nonvacuous",
-      "ErdosMollinWalsh.Sanity.no_powerfulTriple_violating_abc_restricted_reyssat_nonvacuous",
-      "ErdosMollinWalsh.Sanity.no_mth_power_powerfulTriple_violating_abc_cutoff_nonvacuous",
-      "ErdosMollinWalsh.Sanity.no_fifth_power_powerfulTriple_violating_reyssat_nonvacuous",
-      "ErdosMollinWalsh.Sanity.mem_localAdmissible_iff_exists_lift_nonvacuous",
-      "ErdosMollinWalsh.Sanity.hensel_stabilization_all_k_nonvacuous",
-      "ErdosMollinWalsh.Sanity.hensel_local_count_two_nonvacuous",
-      "ErdosMollinWalsh.Sanity.hensel_local_count_odd_prime_nonvacuous"
-    ],
-    "nonvacuous_witnesses": 49,
-    "positive_tests": 17,
-    "negative_tests": 18,
-    "errors": []
-  },
-  "declarations_verified": 172,
-  "axioms_stdout_sha256": "748c1a162004146f3754d277afe860ef2bdf38a46722d52155541e1fb066c4c4",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -2335,6 +872,7 @@
       "ErdosMollinWalsh.checkOddPrime_one_iff_prime_le_997": "∀ {p : Nat},   instLENat.le p 997 → Iff (Eq (ErdosMollinWalsh.checkOddPrime p 1) Bool.true) (And (instLENat.le 3 p) (Nat.Prime p))",
       "ErdosMollinWalsh.sieve_density_997_finset": "have δ :=   instHMul.hMul (1 / 4)     ((Finset.filter (fun p => And (instLENat.le 3 p) (Nat.Prime p)) (Finset.range 998)).prod       ErdosMollinWalsh.oddLocalDensity); And (Rat.instLT.lt 0 δ)   (And (Rat.instLE.le (instHMul.hMul 818 δ) 1)     (And (Rat.instLT.lt 1 (instHMul.hMul 819 δ)) (Rat.instLT.lt (instHMul.hMul 800 δ) 1)))"
     },
+    "verify_axiom_queries_count": 172,
     "trusted_definition_surface": [
       "ErdosMollinWalsh.CatalanHypothesis (ErdosMollinWalsh.DescentAndMod8)",
       "ErdosMollinWalsh.Delta_4_3 (ErdosMollinWalsh.PolynomialWronskian)",
@@ -2406,6 +944,9 @@
     ],
     "custom_definition_count": 67,
     "spec_comparator_checked": 75,
+    "spec_comparator_theorems_checked": 56,
+    "spec_comparator_definitions_checked": 19,
+    "spec_helpers_compared": [],
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -2586,6 +1127,64 @@
       "ErdosMollinWalsh.hensel_local_count_odd_prime": 5,
       "ErdosMollinWalsh.sieve_density_997_finset": 0
     },
+    "witness_coverage": {
+      "ErdosMollinWalsh.isPowerfulPoly_iff_forall_irreducible_sq_dvd": "required",
+      "ErdosMollinWalsh.isPowerfulPoly_map_algebraMap_iff": "required",
+      "ErdosMollinWalsh.isPowerfulPoly_map_intCast_iff_primitive_sq_dvd": "inapplicable",
+      "ErdosMollinWalsh.no_two_powerful_constant_shifts": "required",
+      "ErdosMollinWalsh.no_powerful_consecutive_poly": "required",
+      "ErdosMollinWalsh.no_powerful_consecutive_int_poly": "required",
+      "ErdosMollinWalsh.no_powerful_triple_int_poly": "required",
+      "ErdosMollinWalsh.wronskian_coprime_powerful_3ap_bound": "required",
+      "ErdosMollinWalsh.wronskian_coprime_powerful_3ap_deg_delta": "required",
+      "ErdosMollinWalsh.wronskian_coprime_powerful_3ap_odd_deg_delta": "required",
+      "ErdosMollinWalsh.no_coprime_powerful_3ap_deg_1_2_3_5": "required",
+      "ErdosMollinWalsh.wronskian_coprime_powerful_kap_le_three": "required",
+      "ErdosMollinWalsh.no_four_term_coprime_powerful_poly_ap": "required",
+      "ErdosMollinWalsh.wronskian_P_4_3_Delta_4_3": "inapplicable",
+      "ErdosMollinWalsh.sharp_4_3_wronskian_witness_exact": "inapplicable",
+      "ErdosMollinWalsh.isPowerful_iff_exists_sq_mul_cube_squarefree": "inapplicable",
+      "ErdosMollinWalsh.sq_mul_cube_squarefree_unique": "required",
+      "ErdosMollinWalsh.no_powerfulTriple_not_four_dvd": "required",
+      "ErdosMollinWalsh.outer_powerful_mod8_split": "required",
+      "ErdosMollinWalsh.no_even_power_pred_powerfulTriple": "required",
+      "ErdosMollinWalsh.no_adjacent_squares_powerfulTriple": "required",
+      "ErdosMollinWalsh.no_adjacent_pure_powers_of_catalan_elim": "required",
+      "ErdosMollinWalsh.no_squared_powerfulTriple_of_not_smaller": "required",
+      "ErdosMollinWalsh.no_minimal_powerfulTriple_even_power": "required",
+      "ErdosMollinWalsh.isPowerful_and_four_dvd_two_pow_mul_iff": "required",
+      "ErdosMollinWalsh.no_four_pow_mul_sq_powerfulTriple_of_not_smaller": "required",
+      "ErdosMollinWalsh.r1_odd_w_counterexample": "inapplicable",
+      "ErdosMollinWalsh.pell_chebyshev_invariance": "required",
+      "ErdosMollinWalsh.chebT_growth_lower_bound": "required",
+      "ErdosMollinWalsh.chebyshev_jacobi_modulus": "required",
+      "ErdosMollinWalsh.chebyshev_jacobi_not_sq_or_two_sq": "required",
+      "ErdosMollinWalsh.no_cube_middle_div_three": "required",
+      "ErdosMollinWalsh.cube_middle_div3_impossible": "required",
+      "ErdosMollinWalsh.no_power_of_two_two_pow_exp": "inapplicable",
+      "ErdosMollinWalsh.no_power_of_two_even_descent": "required",
+      "ErdosMollinWalsh.no_power_of_two_powerfulTriple_not_dvd_54_digit": "required",
+      "ErdosMollinWalsh.no_power_of_two_powerfulTriple_le_10_pow_7e52": "required",
+      "ErdosMollinWalsh.chebT_rank_amplification": "required",
+      "ErdosMollinWalsh.pell_wing1_t1_sq_bounds": "required",
+      "ErdosMollinWalsh.wing1_analytic_gt_250000": "required",
+      "ErdosMollinWalsh.wing1_d7_k7_not_powerful": "inapplicable",
+      "ErdosMollinWalsh.wing1_d15_k15_not_powerful": "inapplicable",
+      "ErdosMollinWalsh.wing1_d7_k21_not_powerful": "inapplicable",
+      "ErdosMollinWalsh.no_powerfulTriple_le_million": "required",
+      "ErdosMollinWalsh.no_fourth_power_powerfulTriple_le_trillion": "required",
+      "ErdosMollinWalsh.no_powerfulTriple_violating_abc_global_slack": "required",
+      "ErdosMollinWalsh.even_sq_sub_one_ne_cube": "required",
+      "ErdosMollinWalsh.radPrimeToD_cubed_le_sq_of_isPowerful": "required",
+      "ErdosMollinWalsh.no_powerfulTriple_violating_abc_restricted_reyssat": "required",
+      "ErdosMollinWalsh.no_mth_power_powerfulTriple_violating_abc_cutoff": "required",
+      "ErdosMollinWalsh.no_fifth_power_powerfulTriple_violating_reyssat": "required",
+      "ErdosMollinWalsh.mem_localAdmissible_iff_exists_lift": "required",
+      "ErdosMollinWalsh.hensel_stabilization_all_k": "required",
+      "ErdosMollinWalsh.hensel_local_count_two": "required",
+      "ErdosMollinWalsh.hensel_local_count_odd_prime": "required",
+      "ErdosMollinWalsh.sieve_density_997_finset": "inapplicable"
+    },
     "nonvacuity": {
       "ErdosMollinWalsh.isPowerfulPoly_iff_forall_irreducible_sq_dvd": "∃ (K : Type u_1) (inst : Field K) (_ : IsAlgClosed K) (F : Polynomial K), True",
       "ErdosMollinWalsh.isPowerfulPoly_map_algebraMap_iff": "∃ (K : Type u_1) (L : Type u_2) (inst : Field K) (_ : CharZero K) (inst_2 : Field L) (inst_3 : Algebra K L) (_ : IsAlgClosed L) (F : Polynomial K), True",
@@ -2680,16 +1279,11 @@
       "ErdosMollinWalsh.isPowerfulPoly_map_algebraMap_iff": [
         "ErdosMollinWalsh.Sanity.isPowerfulPoly_map_algebraMap_iff_nonvacuous"
       ],
-      "ErdosMollinWalsh.isPowerfulPoly_map_intCast_iff_primitive_sq_dvd": [
-        "ErdosMollinWalsh.Sanity.isPowerfulPoly_map_intCast_iff_primitive_sq_dvd_nonvacuous"
-      ],
+      "ErdosMollinWalsh.isPowerfulPoly_map_intCast_iff_primitive_sq_dvd": [],
       "ErdosMollinWalsh.isPowerful_and_four_dvd_two_pow_mul_iff": [
         "ErdosMollinWalsh.Sanity.isPowerful_and_four_dvd_two_pow_mul_iff_nonvacuous"
       ],
-      "ErdosMollinWalsh.isPowerful_iff_exists_sq_mul_cube_squarefree": [
-        "ErdosMollinWalsh.Sanity.isPowerful_iff_exists_sq_mul_cube_squarefree_nonvacuous",
-        "ErdosMollinWalsh.Sanity.no_power_of_two_two_pow_exp_nonvacuous"
-      ],
+      "ErdosMollinWalsh.isPowerful_iff_exists_sq_mul_cube_squarefree": [],
       "ErdosMollinWalsh.mem_localAdmissible_iff_exists_lift": [
         "ErdosMollinWalsh.Sanity.mem_localAdmissible_iff_exists_lift_nonvacuous"
       ],
@@ -2735,10 +1329,7 @@
       "ErdosMollinWalsh.no_power_of_two_powerfulTriple_not_dvd_54_digit": [
         "ErdosMollinWalsh.Sanity.no_power_of_two_powerfulTriple_not_dvd_54_digit_nonvacuous"
       ],
-      "ErdosMollinWalsh.no_power_of_two_two_pow_exp": [
-        "ErdosMollinWalsh.Sanity.isPowerful_iff_exists_sq_mul_cube_squarefree_nonvacuous",
-        "ErdosMollinWalsh.Sanity.no_power_of_two_two_pow_exp_nonvacuous"
-      ],
+      "ErdosMollinWalsh.no_power_of_two_two_pow_exp": [],
       "ErdosMollinWalsh.no_powerfulTriple_le_million": [
         "ErdosMollinWalsh.Sanity.no_powerfulTriple_le_million_nonvacuous"
       ],
@@ -2809,6 +1400,22 @@
       ]
     },
     "surface": [
+      "ErdosMollinWalsh.IsPowerfulPoly",
+      "ErdosMollinWalsh.P_4_3",
+      "ErdosMollinWalsh.Delta_4_3",
+      "ErdosMollinWalsh.IsPowerful",
+      "ErdosMollinWalsh.IsPowerfulTriple",
+      "ErdosMollinWalsh.IsPurePower",
+      "ErdosMollinWalsh.CatalanHypothesis",
+      "ErdosMollinWalsh.chebU",
+      "ErdosMollinWalsh.chebT",
+      "ErdosMollinWalsh.rad",
+      "ErdosMollinWalsh.radPrimeToD",
+      "ErdosMollinWalsh.localAdmissible",
+      "ErdosMollinWalsh.isLocalNonVpOne",
+      "ErdosMollinWalsh.oddLocalDensity"
+    ],
+    "domain_model_surface": [
       "ErdosMollinWalsh.IsPowerfulPoly",
       "ErdosMollinWalsh.P_4_3",
       "ErdosMollinWalsh.Delta_4_3",
@@ -3683,20 +2290,6 @@
       },
       {
         "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "ErdosMollinWalsh.radPrimeToD"
-        ],
-        "name": "ErdosMollinWalsh.radPrimeToD.eq_1",
-        "statement": "∀ (m d : ℕ), ErdosMollinWalsh.radPrimeToD m d = {p ∈ m.primeFactors | ¬p ∣ d}.prod id"
-      },
-      {
-        "axioms": [
           "propext"
         ],
         "bad_axioms": [],
@@ -4328,6 +2921,47 @@
         "statement": "∃ (n : ℕ) (d : ℕ) (m : ℕ) (_ : 1 ≤ d) (_ : Squarefree d) (_ : 1 ≤ m) (_ : n ^ 2 - 1 = d ^ 3 * m ^ 2) (_ : ErdosMollinWalsh.radPrimeToD m d ^ 3 ≤ m ^ 2) (_ : n ^ 14 ≤ ErdosMollinWalsh.rad (n * (n ^ 2 - 1)) ^ 12), True"
       }
     ],
+    "definition_tests": {
+      "affirmative": [
+        "ErdosMollinWalsh.Sanity.Delta_4_3_eval_two",
+        "ErdosMollinWalsh.Sanity.P_4_3_eval_zero",
+        "ErdosMollinWalsh.Sanity.chebT_two_four",
+        "ErdosMollinWalsh.Sanity.chebU_two_four",
+        "ErdosMollinWalsh.Sanity.isLocalNonVpOne_two_four",
+        "ErdosMollinWalsh.Sanity.isPowerfulPoly_X_sq",
+        "ErdosMollinWalsh.Sanity.isPowerfulTriple_eight_iff",
+        "ErdosMollinWalsh.Sanity.isPowerful_eight",
+        "ErdosMollinWalsh.Sanity.isPowerful_nine",
+        "ErdosMollinWalsh.Sanity.isPurePower_eight",
+        "ErdosMollinWalsh.Sanity.isPurePower_nine",
+        "ErdosMollinWalsh.Sanity.localAdmissible_two_two_card",
+        "ErdosMollinWalsh.Sanity.oddLocalDensity_three",
+        "ErdosMollinWalsh.Sanity.radPrimeToD_one_two",
+        "ErdosMollinWalsh.Sanity.radPrimeToD_three_two",
+        "ErdosMollinWalsh.Sanity.rad_six",
+        "ErdosMollinWalsh.Sanity.rad_twelve"
+      ],
+      "negative": [
+        "ErdosMollinWalsh.Sanity.Delta_4_3_ne_zero",
+        "ErdosMollinWalsh.Sanity.P_4_3_ne_zero",
+        "ErdosMollinWalsh.Sanity.chebT_two_four_ne_zero",
+        "ErdosMollinWalsh.Sanity.chebU_two_four_ne_zero",
+        "ErdosMollinWalsh.Sanity.isLocalNonVpOne_two_six_ne_true",
+        "ErdosMollinWalsh.Sanity.localAdmissible_two_two_card_ne_two",
+        "ErdosMollinWalsh.Sanity.not_isPowerfulPoly_X",
+        "ErdosMollinWalsh.Sanity.not_isPowerfulPoly_zero",
+        "ErdosMollinWalsh.Sanity.not_isPowerfulTriple_eight",
+        "ErdosMollinWalsh.Sanity.not_isPowerfulTriple_zero",
+        "ErdosMollinWalsh.Sanity.not_isPowerful_seven",
+        "ErdosMollinWalsh.Sanity.not_isPowerful_zero",
+        "ErdosMollinWalsh.Sanity.not_isPurePower_one",
+        "ErdosMollinWalsh.Sanity.not_isPurePower_six",
+        "ErdosMollinWalsh.Sanity.oddLocalDensity_three_ne_one",
+        "ErdosMollinWalsh.Sanity.radPrimeToD_one_two_ne_zero",
+        "ErdosMollinWalsh.Sanity.radPrimeToD_three_two_ne_one",
+        "ErdosMollinWalsh.Sanity.rad_twelve_ne_twelve"
+      ]
+    },
     "cited_hypotheses": [
       "ErdosMollinWalsh.CatalanHypothesis"
     ],
@@ -4336,6 +2970,1468 @@
         "hcat"
       ]
     }
+  },
+  "target": "ErdosMollinWalsh",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "ErdosMollinWalsh/Sanity.lean",
+  "source_files": 7,
+  "sources_sha256": "585cfeabad6d6430c782dab8d198c4a73b3c02345e2a0b313385ad037488a0ad",
+  "per_file_sha256": {
+    "ErdosMollinWalsh.lean": "a528660811ac12c3732b833602796f094e14399017ab9f28cb94a85fb95f63f9",
+    "ErdosMollinWalsh/ChebyshevAndPowerOfTwo.lean": "afef26daaa1b238f362f326d462c8927660672ac713b0f4dafde65722a422400",
+    "ErdosMollinWalsh/DescentAndMod8.lean": "e0dc4826fd2143939f9b774282551557d720894dd42572839f857db528168b75",
+    "ErdosMollinWalsh/PellAbcAndHensel.lean": "98205ae5eed7e7cad6dc26f3cedd231b56b2cbaffd46824b1c3157110c127d08",
+    "ErdosMollinWalsh/PolynomialWronskian.lean": "d96ecaca97cb9dd438801c5163ea53cd2d6df89ecc632f49c6f2bb0d31b9c4b3",
+    "ErdosMollinWalsh/Sanity.lean": "bd1585638062ef785eaf5e5ed88ccd9071e2f080cebc4b81cfd9c7c0588760fe",
+    "ErdosMollinWalsh/Verify.lean": "2b8031b1227791a80d4e0e3358a6032fe0b2f5316f6d182cf78e10efbaa6caec"
+  },
+  "inputs_sha256": {
+    "ErdosMollinWalsh/Verify.lean": "2b8031b1227791a80d4e0e3358a6032fe0b2f5316f6d182cf78e10efbaa6caec",
+    "ErdosMollinWalsh.lean": "a528660811ac12c3732b833602796f094e14399017ab9f28cb94a85fb95f63f9",
+    "ErdosMollinWalsh/ChebyshevAndPowerOfTwo.lean": "afef26daaa1b238f362f326d462c8927660672ac713b0f4dafde65722a422400",
+    "ErdosMollinWalsh/DescentAndMod8.lean": "e0dc4826fd2143939f9b774282551557d720894dd42572839f857db528168b75",
+    "ErdosMollinWalsh/PellAbcAndHensel.lean": "98205ae5eed7e7cad6dc26f3cedd231b56b2cbaffd46824b1c3157110c127d08",
+    "ErdosMollinWalsh/PolynomialWronskian.lean": "d96ecaca97cb9dd438801c5163ea53cd2d6df89ecc632f49c6f2bb0d31b9c4b3",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "9d231db2b1d6358edf7d881a40dce03232be7bca28cbeefe506eca90a199ff63"
+  },
+  "per_file_code_signatures": {
+    "ErdosMollinWalsh.lean": {
+      "code_sha256": "9fa9bf7dd1454a5cd0b1a47abb3cd557a41b41980b13c1a33eb1efa80b1c69ba",
+      "code_lines": 5,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ErdosMollinWalsh/ChebyshevAndPowerOfTwo.lean": {
+      "code_sha256": "d428e512f7c4b3547115f6c28ab68b3f32be9bab2ff633bd3aff23c05d9cf2d3",
+      "code_lines": 1025,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          127,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "mod_doc"
+        ],
+        [
+          152,
+          false,
+          "decl_doc"
+        ],
+        [
+          173,
+          false,
+          "decl_doc"
+        ],
+        [
+          286,
+          false,
+          "decl_doc"
+        ],
+        [
+          300,
+          false,
+          "mod_doc"
+        ],
+        [
+          300,
+          false,
+          "decl_doc"
+        ],
+        [
+          372,
+          false,
+          "decl_doc"
+        ],
+        [
+          441,
+          false,
+          "decl_doc"
+        ],
+        [
+          534,
+          false,
+          "decl_doc"
+        ],
+        [
+          553,
+          false,
+          "decl_doc"
+        ],
+        [
+          565,
+          false,
+          "mod_doc"
+        ],
+        [
+          565,
+          false,
+          "decl_doc"
+        ],
+        [
+          580,
+          false,
+          "decl_doc"
+        ],
+        [
+          617,
+          false,
+          "decl_doc"
+        ],
+        [
+          629,
+          false,
+          "decl_doc"
+        ],
+        [
+          732,
+          false,
+          "mod_doc"
+        ],
+        [
+          732,
+          false,
+          "decl_doc"
+        ],
+        [
+          739,
+          false,
+          "decl_doc"
+        ],
+        [
+          741,
+          false,
+          "decl_doc"
+        ],
+        [
+          777,
+          false,
+          "decl_doc"
+        ],
+        [
+          781,
+          false,
+          "decl_doc"
+        ],
+        [
+          784,
+          false,
+          "decl_doc"
+        ],
+        [
+          806,
+          false,
+          "decl_doc"
+        ],
+        [
+          809,
+          false,
+          "decl_doc"
+        ],
+        [
+          822,
+          false,
+          "decl_doc"
+        ],
+        [
+          825,
+          false,
+          "decl_doc"
+        ],
+        [
+          854,
+          false,
+          "decl_doc"
+        ],
+        [
+          862,
+          false,
+          "decl_doc"
+        ],
+        [
+          866,
+          false,
+          "decl_doc"
+        ],
+        [
+          869,
+          false,
+          "decl_doc"
+        ],
+        [
+          931,
+          false,
+          "decl_doc"
+        ],
+        [
+          940,
+          false,
+          "decl_doc"
+        ],
+        [
+          958,
+          false,
+          "decl_doc"
+        ],
+        [
+          960,
+          false,
+          "decl_doc"
+        ],
+        [
+          962,
+          false,
+          "decl_doc"
+        ],
+        [
+          965,
+          false,
+          "decl_doc"
+        ],
+        [
+          969,
+          false,
+          "decl_doc"
+        ],
+        [
+          976,
+          false,
+          "decl_doc"
+        ],
+        [
+          999,
+          false,
+          "mod_doc"
+        ],
+        [
+          999,
+          false,
+          "decl_doc"
+        ],
+        [
+          1002,
+          false,
+          "decl_doc"
+        ],
+        [
+          1016,
+          false,
+          "decl_doc"
+        ],
+        [
+          1020,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ErdosMollinWalsh/DescentAndMod8.lean": {
+      "code_sha256": "4029e9fcaa77c3bc0f01e5f528f70906a3d0e952754a96dc4883eb119a930479",
+      "code_lines": 633,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ],
+        [
+          163,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          211,
+          false,
+          "decl_doc"
+        ],
+        [
+          222,
+          false,
+          "mod_doc"
+        ],
+        [
+          222,
+          false,
+          "decl_doc"
+        ],
+        [
+          258,
+          false,
+          "decl_doc"
+        ],
+        [
+          269,
+          false,
+          "decl_doc"
+        ],
+        [
+          288,
+          false,
+          "decl_doc"
+        ],
+        [
+          322,
+          false,
+          "decl_doc"
+        ],
+        [
+          348,
+          false,
+          "decl_doc"
+        ],
+        [
+          360,
+          false,
+          "decl_doc"
+        ],
+        [
+          379,
+          false,
+          "mod_doc"
+        ],
+        [
+          379,
+          false,
+          "decl_doc"
+        ],
+        [
+          410,
+          false,
+          "decl_doc"
+        ],
+        [
+          430,
+          false,
+          "decl_doc"
+        ],
+        [
+          454,
+          false,
+          "decl_doc"
+        ],
+        [
+          476,
+          false,
+          "decl_doc"
+        ],
+        [
+          493,
+          false,
+          "decl_doc"
+        ],
+        [
+          513,
+          false,
+          "mod_doc"
+        ],
+        [
+          513,
+          false,
+          "decl_doc"
+        ],
+        [
+          516,
+          false,
+          "decl_doc"
+        ],
+        [
+          601,
+          false,
+          "decl_doc"
+        ],
+        [
+          604,
+          false,
+          "decl_doc"
+        ],
+        [
+          611,
+          false,
+          "decl_doc"
+        ],
+        [
+          618,
+          false,
+          "decl_doc"
+        ],
+        [
+          622,
+          false,
+          "decl_doc"
+        ],
+        [
+          626,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ErdosMollinWalsh/PellAbcAndHensel.lean": {
+      "code_sha256": "79dac64d9d44436a25d7ea6088f299e830edb1128fb45499c89eab5d5a807788",
+      "code_lines": 1675,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          115,
+          false,
+          "decl_doc"
+        ],
+        [
+          183,
+          false,
+          "decl_doc"
+        ],
+        [
+          193,
+          false,
+          "decl_doc"
+        ],
+        [
+          203,
+          false,
+          "decl_doc"
+        ],
+        [
+          213,
+          false,
+          "mod_doc"
+        ],
+        [
+          213,
+          false,
+          "decl_doc"
+        ],
+        [
+          215,
+          false,
+          "decl_doc"
+        ],
+        [
+          219,
+          false,
+          "decl_doc"
+        ],
+        [
+          225,
+          false,
+          "decl_doc"
+        ],
+        [
+          229,
+          false,
+          "decl_doc"
+        ],
+        [
+          235,
+          false,
+          "decl_doc"
+        ],
+        [
+          251,
+          false,
+          "decl_doc"
+        ],
+        [
+          256,
+          false,
+          "decl_doc"
+        ],
+        [
+          283,
+          false,
+          "decl_doc"
+        ],
+        [
+          291,
+          false,
+          "decl_doc"
+        ],
+        [
+          303,
+          false,
+          "decl_doc"
+        ],
+        [
+          314,
+          false,
+          "decl_doc"
+        ],
+        [
+          367,
+          false,
+          "decl_doc"
+        ],
+        [
+          390,
+          false,
+          "decl_doc"
+        ],
+        [
+          394,
+          false,
+          "decl_doc"
+        ],
+        [
+          464,
+          false,
+          "decl_doc"
+        ],
+        [
+          475,
+          false,
+          "decl_doc"
+        ],
+        [
+          480,
+          false,
+          "decl_doc"
+        ],
+        [
+          484,
+          false,
+          "decl_doc"
+        ],
+        [
+          486,
+          false,
+          "decl_doc"
+        ],
+        [
+          505,
+          false,
+          "decl_doc"
+        ],
+        [
+          521,
+          false,
+          "decl_doc"
+        ],
+        [
+          544,
+          false,
+          "decl_doc"
+        ],
+        [
+          547,
+          false,
+          "decl_doc"
+        ],
+        [
+          585,
+          false,
+          "decl_doc"
+        ],
+        [
+          612,
+          false,
+          "mod_doc"
+        ],
+        [
+          612,
+          false,
+          "decl_doc"
+        ],
+        [
+          613,
+          false,
+          "decl_doc"
+        ],
+        [
+          615,
+          false,
+          "decl_doc"
+        ],
+        [
+          616,
+          false,
+          "decl_doc"
+        ],
+        [
+          626,
+          false,
+          "decl_doc"
+        ],
+        [
+          630,
+          false,
+          "decl_doc"
+        ],
+        [
+          635,
+          false,
+          "decl_doc"
+        ],
+        [
+          646,
+          false,
+          "decl_doc"
+        ],
+        [
+          649,
+          false,
+          "decl_doc"
+        ],
+        [
+          655,
+          false,
+          "decl_doc"
+        ],
+        [
+          670,
+          false,
+          "decl_doc"
+        ],
+        [
+          770,
+          false,
+          "decl_doc"
+        ],
+        [
+          802,
+          false,
+          "decl_doc"
+        ],
+        [
+          828,
+          false,
+          "decl_doc"
+        ],
+        [
+          850,
+          false,
+          "decl_doc"
+        ],
+        [
+          891,
+          false,
+          "decl_doc"
+        ],
+        [
+          952,
+          false,
+          "decl_doc"
+        ],
+        [
+          987,
+          false,
+          "mod_doc"
+        ],
+        [
+          987,
+          false,
+          "decl_doc"
+        ],
+        [
+          989,
+          false,
+          "decl_doc"
+        ],
+        [
+          997,
+          false,
+          "decl_doc"
+        ],
+        [
+          1012,
+          false,
+          "decl_doc"
+        ],
+        [
+          1016,
+          false,
+          "decl_doc"
+        ],
+        [
+          1062,
+          false,
+          "decl_doc"
+        ],
+        [
+          1066,
+          false,
+          "decl_doc"
+        ],
+        [
+          1071,
+          false,
+          "decl_doc"
+        ],
+        [
+          1080,
+          false,
+          "decl_doc"
+        ],
+        [
+          1095,
+          false,
+          "decl_doc"
+        ],
+        [
+          1155,
+          false,
+          "decl_doc"
+        ],
+        [
+          1197,
+          false,
+          "decl_doc"
+        ],
+        [
+          1210,
+          false,
+          "decl_doc"
+        ],
+        [
+          1380,
+          false,
+          "decl_doc"
+        ],
+        [
+          1396,
+          false,
+          "decl_doc"
+        ],
+        [
+          1398,
+          false,
+          "decl_doc"
+        ],
+        [
+          1404,
+          false,
+          "decl_doc"
+        ],
+        [
+          1408,
+          false,
+          "decl_doc"
+        ],
+        [
+          1414,
+          false,
+          "decl_doc"
+        ],
+        [
+          1417,
+          false,
+          "decl_doc"
+        ],
+        [
+          1421,
+          false,
+          "mod_doc"
+        ],
+        [
+          1421,
+          false,
+          "decl_doc"
+        ],
+        [
+          1424,
+          false,
+          "decl_doc"
+        ],
+        [
+          1428,
+          false,
+          "decl_doc"
+        ],
+        [
+          1436,
+          false,
+          "decl_doc"
+        ],
+        [
+          1440,
+          false,
+          "decl_doc"
+        ],
+        [
+          1444,
+          false,
+          "decl_doc"
+        ],
+        [
+          1449,
+          false,
+          "decl_doc"
+        ],
+        [
+          1451,
+          false,
+          "decl_doc"
+        ],
+        [
+          1457,
+          false,
+          "decl_doc"
+        ],
+        [
+          1478,
+          false,
+          "decl_doc"
+        ],
+        [
+          1516,
+          false,
+          "decl_doc"
+        ],
+        [
+          1552,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ErdosMollinWalsh/PolynomialWronskian.lean": {
+      "code_sha256": "d051c1bf2cdd7865ebc7bca304008f8646449a998dd81603f3429753d58a8803",
+      "code_lines": 795,
+      "doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          130,
+          false,
+          "decl_doc"
+        ],
+        [
+          185,
+          false,
+          "decl_doc"
+        ],
+        [
+          189,
+          false,
+          "decl_doc"
+        ],
+        [
+          275,
+          false,
+          "decl_doc"
+        ],
+        [
+          284,
+          false,
+          "mod_doc"
+        ],
+        [
+          284,
+          false,
+          "decl_doc"
+        ],
+        [
+          302,
+          false,
+          "decl_doc"
+        ],
+        [
+          325,
+          false,
+          "decl_doc"
+        ],
+        [
+          334,
+          false,
+          "decl_doc"
+        ],
+        [
+          359,
+          false,
+          "decl_doc"
+        ],
+        [
+          369,
+          false,
+          "mod_doc"
+        ],
+        [
+          369,
+          false,
+          "decl_doc"
+        ],
+        [
+          420,
+          false,
+          "decl_doc"
+        ],
+        [
+          429,
+          false,
+          "decl_doc"
+        ],
+        [
+          442,
+          false,
+          "decl_doc"
+        ],
+        [
+          448,
+          false,
+          "mod_doc"
+        ],
+        [
+          448,
+          false,
+          "decl_doc"
+        ],
+        [
+          450,
+          false,
+          "decl_doc"
+        ],
+        [
+          455,
+          false,
+          "decl_doc"
+        ],
+        [
+          512,
+          false,
+          "decl_doc"
+        ],
+        [
+          529,
+          false,
+          "decl_doc"
+        ],
+        [
+          555,
+          false,
+          "decl_doc"
+        ],
+        [
+          588,
+          false,
+          "decl_doc"
+        ],
+        [
+          608,
+          false,
+          "decl_doc"
+        ],
+        [
+          616,
+          false,
+          "decl_doc"
+        ],
+        [
+          625,
+          false,
+          "decl_doc"
+        ],
+        [
+          634,
+          false,
+          "decl_doc"
+        ],
+        [
+          653,
+          false,
+          "decl_doc"
+        ],
+        [
+          660,
+          false,
+          "mod_doc"
+        ],
+        [
+          660,
+          false,
+          "decl_doc"
+        ],
+        [
+          661,
+          false,
+          "decl_doc"
+        ],
+        [
+          662,
+          false,
+          "decl_doc"
+        ],
+        [
+          663,
+          false,
+          "decl_doc"
+        ],
+        [
+          665,
+          false,
+          "decl_doc"
+        ],
+        [
+          667,
+          false,
+          "decl_doc"
+        ],
+        [
+          674,
+          false,
+          "decl_doc"
+        ],
+        [
+          685,
+          false,
+          "decl_doc"
+        ],
+        [
+          696,
+          false,
+          "decl_doc"
+        ],
+        [
+          725,
+          false,
+          "decl_doc"
+        ],
+        [
+          777,
+          false,
+          "decl_doc"
+        ],
+        [
+          781,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ErdosMollinWalsh/Sanity.lean": {
+      "code_sha256": "1face4d6dcc1bcc71fc9e37420a45c347cdf3a3e6df60bb95526c33d929cb353",
+      "code_lines": 490,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          35,
+          false,
+          "mod_doc"
+        ],
+        [
+          51,
+          false,
+          "mod_doc"
+        ],
+        [
+          60,
+          false,
+          "mod_doc"
+        ],
+        [
+          88,
+          false,
+          "mod_doc"
+        ],
+        [
+          92,
+          false,
+          "mod_doc"
+        ],
+        [
+          120,
+          false,
+          "mod_doc"
+        ],
+        [
+          130,
+          false,
+          "mod_doc"
+        ],
+        [
+          130,
+          false,
+          "mod_doc"
+        ],
+        [
+          316,
+          false,
+          "mod_doc"
+        ],
+        [
+          366,
+          false,
+          "mod_doc"
+        ],
+        [
+          406,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ErdosMollinWalsh/Verify.lean": {
+      "code_sha256": "72962d40943ea6b6d25341effc6d97e60f83d14e35aec36fd67df8e62d7c4102",
+      "code_lines": 174,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "9d231db2b1d6358edf7d881a40dce03232be7bca28cbeefe506eca90a199ff63",
+    "lakefile.toml": "2f698d1450589924b739f0bbb62e360db1a74b2aabcb33843e31803620d20a9c"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "ErdosMollinWalsh.Sanity.isPowerfulPoly_map_algebraMap_iff_nonvacuous",
+      "ErdosMollinWalsh.Sanity.chebT_growth_lower_bound_nonvacuous",
+      "ErdosMollinWalsh.Sanity.isPowerfulPoly_iff_forall_irreducible_sq_dvd_nonvacuous",
+      "ErdosMollinWalsh.Sanity.pell_wing1_t1_sq_bounds_nonvacuous",
+      "ErdosMollinWalsh.Sanity.radPrimeToD_one_two",
+      "ErdosMollinWalsh.Sanity.cube_middle_div3_impossible_nonvacuous",
+      "ErdosMollinWalsh.Sanity.not_isPurePower_six",
+      "ErdosMollinWalsh.Sanity.even_sq_sub_one_ne_cube_nonvacuous",
+      "ErdosMollinWalsh.Sanity.no_fourth_power_powerfulTriple_le_trillion_nonvacuous",
+      "ErdosMollinWalsh.Sanity.localAdmissible_two_two_card_ne_two",
+      "ErdosMollinWalsh.Sanity.radPrimeToD_cubed_le_sq_of_isPowerful_nonvacuous",
+      "ErdosMollinWalsh.Sanity.no_mth_power_powerfulTriple_violating_abc_cutoff_nonvacuous",
+      "ErdosMollinWalsh.Sanity.no_power_of_two_two_pow_exp_nonvacuous",
+      "ErdosMollinWalsh.Sanity.no_power_of_two_powerfulTriple_not_dvd_54_digit_nonvacuous",
+      "ErdosMollinWalsh.Sanity.isPowerful_iff_exists_sq_mul_cube_squarefree_nonvacuous",
+      "ErdosMollinWalsh.Sanity.sq_mul_cube_squarefree_unique_nonvacuous",
+      "ErdosMollinWalsh.Sanity.no_power_of_two_powerfulTriple_le_10_pow_7e52_nonvacuous",
+      "ErdosMollinWalsh.Sanity.chebT_two_four_ne_zero",
+      "ErdosMollinWalsh.Sanity.isPowerfulPoly_X_sq",
+      "ErdosMollinWalsh.Sanity.isPowerfulTriple_eight_iff",
+      "ErdosMollinWalsh.Sanity.hensel_stabilization_all_k_nonvacuous",
+      "ErdosMollinWalsh.Sanity.chebU_two_four_ne_zero",
+      "ErdosMollinWalsh.Sanity.no_two_powerful_constant_shifts_nonvacuous",
+      "ErdosMollinWalsh.Sanity.no_adjacent_pure_powers_of_catalan_elim_nonvacuous",
+      "ErdosMollinWalsh.Sanity.no_power_of_two_even_descent_nonvacuous",
+      "ErdosMollinWalsh.Sanity.rad_six",
+      "ErdosMollinWalsh.Sanity.hensel_local_count_odd_prime_nonvacuous",
+      "ErdosMollinWalsh.Sanity.wing1_analytic_gt_250000_nonvacuous",
+      "ErdosMollinWalsh.Sanity.not_isPowerfulPoly_zero",
+      "ErdosMollinWalsh.Sanity.isPurePower_eight",
+      "ErdosMollinWalsh.Sanity.no_even_power_pred_powerfulTriple_nonvacuous",
+      "ErdosMollinWalsh.Sanity.radPrimeToD_three_two",
+      "ErdosMollinWalsh.Sanity.wronskian_coprime_powerful_kap_le_three_nonvacuous",
+      "ErdosMollinWalsh.Sanity.isPowerful_eight",
+      "ErdosMollinWalsh.Sanity.chebyshev_jacobi_modulus_nonvacuous",
+      "ErdosMollinWalsh.Sanity.pell_chebyshev_invariance_nonvacuous",
+      "ErdosMollinWalsh.Sanity.isPurePower_nine",
+      "ErdosMollinWalsh.Sanity.no_powerfulTriple_le_million_nonvacuous",
+      "ErdosMollinWalsh.Sanity.Delta_4_3_ne_zero",
+      "ErdosMollinWalsh.Sanity.wronskian_coprime_powerful_3ap_bound_nonvacuous",
+      "ErdosMollinWalsh.Sanity.no_coprime_powerful_3ap_deg_1_2_3_5_nonvacuous",
+      "ErdosMollinWalsh.Sanity.oddLocalDensity_three",
+      "ErdosMollinWalsh.Sanity.isPowerful_and_four_dvd_two_pow_mul_iff_nonvacuous",
+      "ErdosMollinWalsh.Sanity.isLocalNonVpOne_two_six_ne_true",
+      "ErdosMollinWalsh.Sanity.P_4_3_ne_zero",
+      "ErdosMollinWalsh.Sanity.no_minimal_powerfulTriple_even_power_nonvacuous",
+      "ErdosMollinWalsh.Sanity.isPowerful_nine",
+      "ErdosMollinWalsh.Sanity.chebU_two_four",
+      "ErdosMollinWalsh.Sanity.radPrimeToD_one_two_ne_zero",
+      "ErdosMollinWalsh.Sanity.no_powerful_consecutive_int_poly_nonvacuous",
+      "ErdosMollinWalsh.Sanity.not_isPurePower_one",
+      "ErdosMollinWalsh.Sanity.rad_twelve_ne_twelve",
+      "ErdosMollinWalsh.Sanity.no_four_term_coprime_powerful_poly_ap_nonvacuous",
+      "ErdosMollinWalsh.Sanity.isPowerfulPoly_map_intCast_iff_primitive_sq_dvd_nonvacuous",
+      "ErdosMollinWalsh.Sanity.wronskian_coprime_powerful_3ap_odd_deg_delta_nonvacuous",
+      "ErdosMollinWalsh.Sanity.no_powerful_consecutive_poly_nonvacuous",
+      "ErdosMollinWalsh.Sanity.not_isPowerfulTriple_zero",
+      "ErdosMollinWalsh.Sanity.no_fifth_power_powerfulTriple_violating_reyssat_nonvacuous",
+      "ErdosMollinWalsh.Sanity.no_powerfulTriple_not_four_dvd_nonvacuous",
+      "ErdosMollinWalsh.Sanity.no_squared_powerfulTriple_of_not_smaller_nonvacuous",
+      "ErdosMollinWalsh.Sanity.no_powerful_triple_int_poly_nonvacuous",
+      "ErdosMollinWalsh.Sanity.not_isPowerful_zero",
+      "ErdosMollinWalsh.Sanity.wronskian_coprime_powerful_3ap_deg_delta_nonvacuous",
+      "ErdosMollinWalsh.Sanity.Delta_4_3_eval_two",
+      "ErdosMollinWalsh.Sanity.mem_localAdmissible_iff_exists_lift_nonvacuous",
+      "ErdosMollinWalsh.Sanity.radPrimeToD_three_two_ne_one",
+      "ErdosMollinWalsh.Sanity.oddLocalDensity_three_ne_one",
+      "ErdosMollinWalsh.Sanity.no_powerfulTriple_violating_abc_global_slack_nonvacuous",
+      "ErdosMollinWalsh.Sanity.outer_powerful_mod8_split_nonvacuous",
+      "ErdosMollinWalsh.Sanity.localAdmissible_two_two_card",
+      "ErdosMollinWalsh.Sanity.chebT_rank_amplification_nonvacuous",
+      "ErdosMollinWalsh.Sanity.hensel_local_count_two_nonvacuous",
+      "ErdosMollinWalsh.Sanity.no_adjacent_squares_powerfulTriple_nonvacuous",
+      "ErdosMollinWalsh.Sanity.chebyshev_jacobi_not_sq_or_two_sq_nonvacuous",
+      "ErdosMollinWalsh.Sanity.no_cube_middle_div_three_nonvacuous",
+      "ErdosMollinWalsh.Sanity.chebT_two_four",
+      "ErdosMollinWalsh.Sanity.not_isPowerfulPoly_X",
+      "ErdosMollinWalsh.Sanity.rad_twelve",
+      "ErdosMollinWalsh.Sanity.not_isPowerfulTriple_eight",
+      "ErdosMollinWalsh.Sanity.not_isPowerful_seven",
+      "ErdosMollinWalsh.Sanity.isLocalNonVpOne_two_four",
+      "ErdosMollinWalsh.Sanity.no_four_pow_mul_sq_powerfulTriple_of_not_smaller_nonvacuous",
+      "ErdosMollinWalsh.Sanity.P_4_3_eval_zero",
+      "ErdosMollinWalsh.Sanity.no_powerfulTriple_violating_abc_restricted_reyssat_nonvacuous"
+    ],
+    "nonvacuous_witnesses": 46,
+    "positive_tests": 17,
+    "negative_tests": 18,
+    "errors": []
   },
   "reader_copy_rewrites": {
     "lake-manifest.json": {

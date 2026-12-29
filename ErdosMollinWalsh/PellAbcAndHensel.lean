@@ -10,7 +10,7 @@ public import Mathlib.Data.Nat.Factors
 public import Mathlib.Data.Nat.PrimeFin
 public import Mathlib.Data.ZMod.Basic
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.Positivity
 
 /-!
 # Pell Wing-1 Bounds, Two-Wing `10^6` Sieve, Integer-Power ABC Cutoffs, & Hensel Stabilization
@@ -28,15 +28,15 @@ Generated and checked by AI systems. No human mathematician has yet refereed the
    - Unconditional in-kernel refutations of the admissible small Wing-1 lattice points
      `(d, k) = (7, 7)` (`n = 130576328`), `(d, k) = (15, 15)` (`n = 13837575261124`), and
      `(d, k) = (7, 21)` (`n = 8905398244301708746029224`).
-   - Exact in-kernel `B^3` (`101^3 > 10^6 + 1`) canonical `a^2 * b^3` two-wing scan
+   - Exact in-kernel `B^3` (`101^3 > 10^6 + 1`) two-wing scan of `a^2 * b^3` covering all canonical pairs and allowing nonsquarefree `b`
      (`no_powerfulTriple_le_million : ∀ n ≤ 10 ^ 6, ¬ IsPowerfulTriple n`), yielding
      `fourth_power_middle_gt_trillion : IsPowerfulTriple (z ^ 4) → 10 ^ 12 < z ^ 4`.
 2. **Integer-Power ABC Cutoffs & Reyssat Comparisons**:
    - Radical `rad m := m.primeFactors.prod id` satisfying `rad m ^ 2 * b ≤ m` whenever
      `m = a ^ 2 * b ^ 3` (`1 ≤ a, b`).
-   - Global radical slack (`abc_global_radical_slack`): `196 * rad (n * (n ^ 2 - 1)) ^ 4 < n ^ 6`.
+   - Global radical slack for `IsPowerfulTriple n` (`abc_global_radical_slack`): `196 * rad (n * (n ^ 2 - 1)) ^ 4 < n ^ 6`.
    - Unit cofactor exclusion (`even_sq_sub_one_ne_cube`): `2 ≤ n → Even n → n ^ 2 - 1 ≠ d ^ 3`.
-   - Restricted-radical cofactor regime (`abc_restricted_radical_beats_reyssat`): when
+   - Restricted-radical cofactor regime for `IsPowerfulTriple n` and `d, m ≥ 1` (`abc_restricted_radical_beats_reyssat`): when
      `radPrimeToD m d ^ 3 ≤ m ^ 2` (`n ^ 2 - 1 = d ^ 3 * m ^ 2`, `Squarefree d`),
      `rad (n * (n ^ 2 - 1)) ^ 12 < n ^ 14`, while Reyssat's record `(2, 3^10 * 109, 23^5)` satisfies
      `(23 ^ 5) ^ 7 < 15042 ^ 12`.
@@ -45,7 +45,7 @@ Generated and checked by AI systems. No human mathematician has yet refereed the
      `7 ^ m * rad (z ^ m * (z ^ (2 * m) - 1)) ^ (2 * m) < (z ^ (2 * m)) ^ (m + 1)`, and for every
      `m ≥ 5`, `rad ^ 5 < C ^ 3` while Reyssat satisfies `(23 ^ 5) ^ 3 < 15042 ^ 5`.
 3. **Local Hensel Stabilization at `p ^ 2` & CRT Sieve Densities**:
-   - Exact mod-`p^k` (`k ≥ 2`) locally admissible residue finset `localAdmissible p k` proved
+   - Exact mod-`p^k` (prime `p`, `k ≥ 2`) locally admissible residue finset `localAdmissible p k` proved
      equivalent to existence of a positive integer lift avoiding `v_p = 1` on `(N - 1, N, N + 1)`.
    - Unconditional all-`k ≥ 2` counts `(localAdmissible 2 k).card = 2 ^ (k - 2)` and
      `(localAdmissible p k).card = (p ^ 2 - 3 * p + 3) * p ^ (k - 2)` (`3 ≤ p ^ 2 - 3 * p + 3`)
@@ -60,7 +60,7 @@ namespace ErdosMollinWalsh
 
 open scoped BigOperators
 
-/-! ## 1. Lemma 2.1(3), Wing-1 Lattice Refutations, Analytic `d > 250,000` Bound, & `10^6` Sieve -/
+/-! ## 1. Lemma 41, Wing-1 Lattice Refutations, Analytic `d > 250,000` Bound, & `10^6` Sieve -/
 
 /-- Simultaneous modulo-`y^2` / modulo-`y^3` Taylor expansion of `chebT (2 * r) y` and
 `chebT (2 * r + 1) y` proved by 1-step induction without binomial sums. -/
@@ -92,7 +92,7 @@ theorem chebT_even_odd_mod_cube (r : ℕ) (y : ℤ) :
     push_cast
     ring
 
-/-- **Lemma 2.1(3) (Multi-Witness Chebyshev Rank Amplification)**:
+/-- **Lemma 41 (Multi-Witness Chebyshev Rank Amplification)**:
 For odd `k₀ ≥ 1`, odd `m ≥ 1`, and prime `q`, if `(chebT k₀ x) % (q : ℤ) = 0` and
 `(chebT k₀ x) % ((q : ℤ) ^ 2) ≠ 0`, then `(chebT (k₀ * m) x) % ((q : ℤ) ^ 2) = 0` forces
 `(q : ℤ) ∣ (m : ℤ)` (`q ∣ m`). -/
@@ -135,7 +135,7 @@ theorem chebT_rank_amplification {k₀ m q : ℕ} (x : ℤ)
     exact hq_int_prime.not_isUnit (isUnit_of_dvd_unit hds hunit)
   exact (hq_int_prime.dvd_or_dvd hq_left).resolve_left hq_not_sign
 
-/-- **Lemma 2.1(2b) (Pell Wing-1 `T_1` Square Bounds)**:
+/-- **Lemma 42 (Pell Wing-1 `T_1` Square Bounds)**:
 If `1 ≤ d`, `1 ≤ u1`, `d' = d / Nat.gcd d u1`, and `t1 ^ 2 - (d : ℤ) * (u1 : ℤ) ^ 2 = 1`, then
 `d' ≤ d`, `(d : ℤ) < t1 ^ 2`, and `(d : ℤ) ^ 3 < (d' : ℤ) ^ 2 * t1 ^ 2`. -/
 theorem pell_wing1_t1_sq_bounds {d u1 d' : ℕ} {t1 : ℤ}
@@ -180,7 +180,7 @@ theorem pell_wing1_t1_sq_bounds {d u1 d' : ℕ} {t1 : ℤ}
     nlinarith
   exact ⟨hdp_le, hd_lt_t1sq, hd3_lt⟩
 
-/-- **Theorem 2.2(2a) (`wing1_analytic_gt_250000`)**:
+/-- **Theorem 43 (`wing1_analytic_gt_250000`)**:
 For every Wing-1 kernel with `250000 < d`, `3 ≤ d'`, `d' ≤ d`, `Odd d'`, `1 ≤ T_1`, and
 `(d : ℤ) ^ 3 < (d' : ℤ) ^ 2 * T_1 ^ 2`, one has `(10 : ℤ) ^ 23 < chebT d' T_1`. -/
 theorem wing1_analytic_gt_250000 {d d' : ℕ} {T_1 : ℤ}
@@ -300,14 +300,14 @@ theorem wing1_d7_k21_not_powerful :
 def oddPrimesLe97 : List ℕ :=
   [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97]
 
-/-- Divide out all factors of `p` from `m` (up to `fuel` powers), returning `0` if `v_p(m) = 1`. -/
+/-- Divide `m` by `p` while divisible, at most `fuel` times. `stripPrimeBounded` detects valuation one. -/
 def stripExtraAux : ℕ → ℕ → ℕ → ℕ
   | 0, _, m => m
   | fuel + 1, p, m =>
     if m % p == 0 then stripExtraAux fuel p (m / p) else m
 
-/-- Strip a prime `p`: returns `0` if `v_p(m) = 1` (immediately certifying `¬ IsPowerful m`),
-or strips `p ^ 2` plus up to `12` additional powers (`p ^ 14 > 3 ^ 14 > 1,000,001`). -/
+/-- For prime `p ≥ 3`, keep `m` if `p ∤ m`, return zero for exact valuation one, and otherwise
+remove up to 14 factors of `p`. Here `p ^ 14 ≥ 3 ^ 14 > 1,000,001`. -/
 def stripPrimeBounded (p m : ℕ) : ℕ :=
   if m % p == 0 then
     let m1 := m / p
@@ -321,8 +321,8 @@ def stripPrimesBounded : List ℕ → ℕ → ℕ
   | p :: ps, m =>
     if stripPrimeBounded p m == 0 then 0 else stripPrimesBounded ps (stripPrimeBounded p m)
 
-/-- Pure structural 10-step binary integer square root (`⌊√target⌋` for `target < (2 ^ fuel) ^ 2`)
-avoiding `WellFounded.fix` so `by decide` reduces in O(10) primitive steps. -/
+/-- Structural binary search from `lo = 0` gives `⌊√target⌋` for `target < (2 ^ fuel) ^ 2`.
+The sieve uses `fuel = 10` to avoid `WellFounded.fix` during reduction by `decide`. -/
 def sqrtBinAux : ℕ → ℕ → ℕ → ℕ
   | 0, lo, _ => lo
   | fuel + 1, lo, target =>
@@ -348,7 +348,7 @@ theorem sqrtBinAux_eq_of_sq : ∀ (fuel lo a : ℕ), lo ≤ a → a < lo + 2 ^ f
       simp only [hnot_lt, ↓reduceIte]
       exact sqrtBinAux_eq_of_sq fuel (lo + 2 ^ fuel) a hge (by omega)
 
-/-- Exact `B ^ 3` powerfulness test on odd integers `m ≤ 1,000,001`: strips `oddPrimesLe97` and
+/-- Exact `B ^ 3` powerfulness test on odd natural numbers `m ≤ 1,000,001`: strips `oddPrimesLe97` and
 checks whether the cofactor is an exact integer square (`r * r == rem` via `sqrtBinAux 10 0 rem`). -/
 def checkOddPowerfulLeMillion (m : ℕ) : Bool :=
   let rem := stripPrimesBounded oddPrimesLe97 m
@@ -356,9 +356,8 @@ def checkOddPowerfulLeMillion (m : ℕ) : Bool :=
     let r := sqrtBinAux 10 0 rem
     r * r == rem
 
-/-- Completeness of `stripExtraAux`: for `IsPowerful m₀` (`m = m₀ / p ^ 2`, `3 ≤ p`, `m ≤ 1000001`),
-`stripExtraAux 12 p m` divides `m` by a power of `p` leaving a positive powerful cofactor not
-divisible by `p`. -/
+/-- For prime `p ≥ 3` and `1 ≤ m < p ^ fuel`, `stripExtraAux fuel p m` removes a power of `p`
+and leaves a positive cofactor prime to `p`. -/
 theorem stripExtraAux_spec : ∀ (fuel p m : ℕ), 3 ≤ p → Nat.Prime p → 1 ≤ m → m < p ^ fuel →
     ∃ k m' : ℕ, stripExtraAux fuel p m = m' ∧ m = p ^ k * m' ∧ 1 ≤ m' ∧ ¬ p ∣ m'
   | 0, _, m, _, _, hm1, hlt => by simp at hlt; omega
@@ -511,7 +510,7 @@ theorem oddPrimesLe97_complete :
       (∀ p < 101, 3 ≤ p → p % 2 = 1 → oddNoDiv2D 1 3 p = true → p ∈ oddPrimesLe97) := by
   decide
 
-/-- Soundness of `checkOddPowerfulLeMillion`: if `Odd m`, `m ≤ 1,000,001`, and `IsPowerful m`,
+/-- Completeness of `checkOddPowerfulLeMillion`: if `Odd m`, `m ≤ 1,000,001`, and `IsPowerful m`,
 then `checkOddPowerfulLeMillion m = true`. -/
 theorem checkOddPowerfulLeMillion_complete {m : ℕ}
     (hm_le : m ≤ 1000001) (hm_odd : Odd m) (hm_pow : IsPowerful m) :
@@ -686,7 +685,7 @@ theorem checkNoPowerfulTripleLeMillion_true :
   decide
 
 /-- **Unconditional In-Kernel Two-Wing Exclusion (`no_powerfulTriple_le_million`)**:
-No integer `n ≤ 10 ^ 6` is the middle of a powerful triple `(n - 1, n, n + 1)`. -/
+No natural number `n ≤ 10 ^ 6` is the middle of a powerful triple `(n - 1, n, n + 1)`. -/
 theorem no_powerfulTriple_le_million :
     ∀ n ≤ 10 ^ 6, ¬ IsPowerfulTriple n := by
   intro n hn_le ht
@@ -727,7 +726,7 @@ theorem no_powerfulTriple_le_million :
   exact hnot ⟨hm1_true, hp1_true⟩
 
 /-- **Unconditional In-Kernel Fourth-Power Middle Bound (`fourth_power_middle_gt_trillion`)**:
-Combining `squared_powerful_descent` (`Theorem 1.2(2)`) with `no_powerfulTriple_le_million` proves
+Combining `squared_powerful_descent` (`Theorem 26`) with `no_powerfulTriple_le_million` proves
 100% unconditionally inside the Lean 4 kernel that every fourth-power middle `n = z ^ 4` satisfies
 `10 ^ 12 < z ^ 4` (`10 ^ 3 < z`). -/
 theorem fourth_power_middle_gt_trillion {z : ℕ} (ht : IsPowerfulTriple (z ^ 4)) :
@@ -758,12 +757,12 @@ theorem fourth_power_middle_gt_trillion {z : ℕ} (ht : IsPowerfulTriple (z ^ 4)
     omega
   exact ⟨hz_gt, hz4_gt⟩
 
-/-! ## 2. Theorem 3.1: Integer-Power ABC Cutoffs & Reyssat Comparisons -/
+/-! ## 2. Results 49–55: Integer-Power ABC Cutoffs & Reyssat Comparisons -/
 
-/-- The radical (squarefree kernel) `rad m = ∏_{p ∣ m} p`. -/
+/-- For positive `m`, `rad m = ∏_{p ∣ m} p` over primes. The empty product gives `rad 0 = 1`. -/
 def rad (m : ℕ) : ℕ := m.primeFactors.prod id
 
-/-- Prime-to-`d` restricted radical `rad'(m) = ∏_{p ∣ m, p ∤ d} p`. -/
+/-- For positive `m`, `rad'(m) = ∏_{p ∣ m, p ∤ d} p` over primes, with `radPrimeToD 0 d = 1`. -/
 def radPrimeToD (m d : ℕ) : ℕ :=
   (m.primeFactors.filter fun p => ¬ p ∣ d).prod id
 
@@ -839,7 +838,7 @@ theorem rad_sq_mul_le_of_sq_mul_cube {m a b : ℕ}
     _ = a ^ 2 * b ^ 3 := by ring
     _ = m := hm.symm
 
-/-- **Theorem 3.1(1) (`abc_global_radical_slack` — 100% Unconditional)**:
+/-- **Theorem 49 (`abc_global_radical_slack` — 100% Unconditional)**:
 For every powerful triple `(n - 1, n, n + 1)`, setting `(A, B, C) = (n ^ 2 - 1, 1, n ^ 2)`,
 one has `196 * rad (n * (n ^ 2 - 1)) ^ 4 < n ^ 6` (`q(A, B, C) > 4 / 3` with exact 2-adic/mod-8
 slack factor `14`). -/
@@ -944,7 +943,7 @@ theorem abc_global_radical_slack {n : ℕ} (ht : IsPowerfulTriple n) :
     _ ≤ (n * (n ^ 2 - 1)) ^ 2 := hsq_both
     _ < n ^ 6 := hstrict
 
-/-- **Theorem 3.1(2) (`even_sq_sub_one_ne_cube` — 100% Unconditional)**:
+/-- **Proposition 50 (`even_sq_sub_one_ne_cube` — 100% Unconditional)**:
 No even integer `n ≥ 2` satisfies `n ^ 2 - 1 = d ^ 3` (in particular, unit Pell cofactor
 `U_k(d) = d` is unconditionally empty). -/
 theorem even_sq_sub_one_ne_cube {n d : ℕ} (hn2 : 2 ≤ n) (heven : Even n) :
@@ -1034,7 +1033,7 @@ theorem radPrimeToD_cubed_le_sq_of_isPowerful {m d : ℕ} (hm : IsPowerful m) :
         (Nat.pow_le_pow_right hv1 (by norm_num))
     _ = m ^ 2 := by rw [hm_eq]; ring
 
-/-- **Theorem 3.1(3) (`abc_restricted_radical_beats_reyssat`)**:
+/-- **Theorem 52 (`abc_restricted_radical_beats_reyssat`)**:
 Whenever `IsPowerfulTriple n` has `n ^ 2 - 1 = d ^ 3 * m ^ 2` (`1 ≤ d`, `Squarefree d`, `1 ≤ m`)
 with `radPrimeToD m d ^ 3 ≤ m ^ 2`, one has `rad (n * (n ^ 2 - 1)) ^ 12 < n ^ 14` (`q > 12 / 7`),
 while Reyssat's all-time ABC quality record `(2, 3^10 * 109, 23^5)` (`rad = 15042`) satisfies
@@ -1081,7 +1080,7 @@ theorem abc_restricted_radical_beats_reyssat {n d m : ℕ}
       _ = n ^ 14 := by ring
   exact ⟨h12, by norm_num, by norm_num⟩
 
-/-- **Theorem 3.1a (`abc_mth_power_middle_cutoff` — Non-Vacuous Both-Wing ABC Barrier)**:
+/-- **Theorem 53 (`abc_mth_power_middle_cutoff` — Non-Vacuous Both-Wing ABC Barrier)**:
 For any powerful triple centered at an `m`-th power `n = z ^ m` (`1 ≤ m`),
 `7 ^ m * rad (z ^ m * (z ^ (2 * m) - 1)) ^ (2 * m) < (z ^ (2 * m)) ^ (m + 1)`. -/
 theorem abc_mth_power_middle_cutoff {z m : ℕ} (hm1 : 1 ≤ m)
@@ -1146,7 +1145,7 @@ theorem abc_mth_power_middle_cutoff {z m : ℕ} (hm1 : 1 ≤ m)
     _ = N2 ^ (m + 1) := (pow_succ' N2 m).symm
     _ = (z ^ (2 * m)) ^ (m + 1) := by dsimp [N2]; rw [hn2_eq]
 
-/-- **Theorem 3.1b (`abc_fifth_power_middle_beats_reyssat`)**:
+/-- **Corollary 54 (`abc_fifth_power_middle_beats_reyssat`)**:
 For EVERY `m ≥ 5`, any `m`-th power middle `IsPowerfulTriple (z ^ m)` satisfies
 `rad (z ^ m * (z ^ (2 * m) - 1)) ^ 5 < (z ^ (2 * m)) ^ 3` (`q(A, B, C) > 5 / 3`) unconditionally
 across both wings, exceeding Reyssat's all-time ABC record (`(23 ^ 5) ^ 3 < 15042 ^ 5`). -/
@@ -1186,14 +1185,14 @@ theorem abc_fifth_power_middle_beats_reyssat {z m : ℕ} (hm5 : 5 ≤ m)
     omega
   exact ⟨hR5_lt, by norm_num⟩
 
-/-! ## 3. Theorem 3.2: Local Hensel Stabilization at `p ^ 2` & Sieve Density Milestones -/
+/-! ## 3. Results 56–61: Local Hensel Stabilization at `p ^ 2` & Sieve Density Milestones -/
 
 /-- Boolean test for whether `x : ℕ` avoids `v_p = 1` (`¬ (p ∣ x ∧ ¬ p ^ 2 ∣ x)`). -/
 def isLocalNonVpOne (p x : ℕ) : Bool :=
   (x % p != 0) || (x % (p ^ 2) == 0)
 
-/-- The mod-`p^k` locally admissible residue finset `A(p^k) ⊆ ZMod (p^k)` (`k ≥ 2`): residues `r`
-for which none of `r - 1, r, r + 1` has `v_p = 1`. -/
+/-- For `k ≥ 2` and `p ≥ 2`, keep residues `r` mod `p ^ k` if no least nonnegative representative
+of `r - 1, r, r + 1` is divisible by `p` but not `p²`. For `k ≥ 2` and `p = 0` the finset is empty. -/
 def localAdmissible (p k : ℕ) : Finset (ZMod (p ^ k)) :=
   if h : p ^ k = 0 then ∅
   else
@@ -1429,7 +1428,7 @@ theorem hensel_stabilization_all_k {p k : ℕ} (hp2 : 2 ≤ p) (hk : 2 ≤ k) :
           rw [Nat.add_mul_div_left rem q (by positivity), Nat.div_eq_of_lt hrem.1, zero_add]
   rw [hbij, Finset.card_product, Finset.card_range]
 
-/-- **Theorem 3.2(1) (`hensel_local_count_two` — Complete `p = 2` Hensel Law for All `k ≥ 2`)**:
+/-- **Lemma 58 (`hensel_local_count_two` — Complete `p = 2` Hensel Law for All `k ≥ 2`)**:
 For all `k ≥ 2`, `(localAdmissible 2 k).card = 2 ^ (k - 2)`, so `A(2^k) / 2^k = 1 / 4`. -/
 theorem hensel_local_count_two {k : ℕ} (hk : 2 ≤ k) :
     (localAdmissible 2 k).card = 2 ^ (k - 2) ∧
@@ -1618,7 +1617,7 @@ theorem hensel_local_count_odd_prime_sq {p : ℕ} (_hp : Nat.Prime p) (hp3 : 3 �
   have h3p_le : 3 * p ≤ p ^ 2 := by nlinarith
   exact ⟨by omega, hmin3⟩
 
-/-- **Theorem 3.2(2) (`hensel_local_count_odd_prime` — Complete Odd-Prime Hensel Stabilization)**:
+/-- **Theorem 59 (`hensel_local_count_odd_prime` — Complete Odd-Prime Hensel Stabilization)**:
 For EVERY odd prime `p` (`Nat.Prime p`, `3 ≤ p`) and EVERY `k ≥ 2`,
 `(localAdmissible p k).card = (p ^ 2 - 3 * p + 3) * p ^ (k - 2)`,
 `3 ≤ p ^ 2 - 3 * p + 3` (profinite non-emptiness), and
@@ -1646,7 +1645,7 @@ def oddLocalDensity (p : ℕ) : ℚ :=
   ((p ^ 2 - 3 * p + 3 : ℕ) : ℚ) / ((p : ℚ) ^ 2)
 
 /-- Exact CRT sieve density milestones `δ(3) = 1/12`, `δ(5) = 13/300`, `δ(7) = 403/14700`
-(companion Theorem 3.2(3), verified in `ℚ` via `norm_num`). -/
+(companion paper, Lemma 60, verified in `ℚ` via `norm_num`). -/
 theorem sieve_density_milestones :
     (1 / 4 : ℚ) * oddLocalDensity 3 = 1 / 12 ∧
       (1 / 4 : ℚ) * oddLocalDensity 3 * oddLocalDensity 5 = 13 / 300 ∧
@@ -1660,7 +1659,7 @@ def crtLeaf (p : ℕ) : ℕ × ℕ :=
     (p * p - 3 * p + 3, p * p)
   else (1, 1)
 
-/-- Balanced binary product tree of depth `d` over the `2 ^ d` odd integers
+/-- Balanced binary product tree of depth `d` over the `2 ^ d` integers of the parity of `lo`
 `lo, lo + 2, ..., lo + 2 * (2 ^ d - 1)` (expression height `9` for `d = 9`, keeping WHNF stack
 depth `< 160` inside `by decide`). -/
 def crtTree : ℕ → ℕ → ℕ × ℕ
@@ -1676,7 +1675,7 @@ def crtDensity997NumDen : ℕ × ℕ :=
   let (num, den) := crtTree 9 3
   (num, 4 * den)
 
-/-- **Theorem 3.2(3) (`sieve_density_997`)**:
+/-- **Theorem 61 (`sieve_density_997`)**:
 Exact pure-kernel verification (`by decide`, zero `native_decide`) that at `P = 997`, the
 CRT density `δ(997) = num / den` satisfies `den / num = 818` (`⌊1 / δ(997)⌋ = 818`, hence
 `δ(997) < 1 / 800`). -/
@@ -1693,7 +1692,7 @@ theorem no_fourth_power_powerfulTriple_le_trillion {z : ℕ} (hle : z ^ 4 ≤ 10
     ¬ IsPowerfulTriple (z ^ 4) :=
   fun ht => absurd (fourth_power_middle_gt_trillion ht).2 (not_lt.mpr hle)
 
-/-- Global radical slack ABC cutoff in non-existence form: no integer `n` satisfying
+/-- Global radical slack ABC cutoff in non-existence form: no natural number `n` satisfying
 `n ^ 6 ≤ 196 * rad (n * (n ^ 2 - 1)) ^ 4` is the middle of a powerful triple. -/
 theorem no_powerfulTriple_violating_abc_global_slack {n : ℕ}
     (hle : n ^ 6 ≤ 196 * rad (n * (n ^ 2 - 1)) ^ 4) :

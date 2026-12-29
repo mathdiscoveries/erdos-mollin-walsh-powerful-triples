@@ -7,21 +7,18 @@ module
 
 public import ErdosMollinWalsh
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.NormNum
 
 /-!
-# Sanity Tests & Kernel-Bound Non-Vacuity Witnesses (`ErdosMollinWalsh.Sanity`)
+# Sanity Tests, Hypothesis-Satisfiability Witnesses and Binder-Inhabitation Checks (`ErdosMollinWalsh.Sanity`)
 
 Named theorems only (no `example`), zero `sorry`, zero `native_decide`, standard axioms only.
-1. Affirmative and negative (mutant-rejecting) definition tests for every public non-closed
-   definition in `Challenge.lean` (`IsPowerfulPoly`, `P_4_3`, `Delta_4_3`, `IsPowerful`,
-   `IsPowerfulTriple`, `IsPurePower`, `chebT`, `chebU`, `rad`, `radPrimeToD`,
-   `isLocalNonVpOne`, `localAdmissible`, `oddLocalDensity`).
-2. Exact kernel-bound non-vacuity witnesses (`∃ ..., True`) for all 49 binder-bearing compared
-   theorems in `Challenge.lean` (including the exact `(7, 6)` odd-degree polynomial witness for
-   `wronskian_coprime_powerful_3ap_odd_deg_delta`, the Case A `n = 130576328` witness for
-   `outer_powerful_mod8_split`, and the cited-hypothesis-stripped witness `n = 9` for
-   `no_adjacent_pure_powers_of_catalan_elim`).
+1. Tests for the listed definitions in `Challenge.lean` include negative cases and an unfolding
+   equivalence for `IsPowerfulTriple`. They cover `IsPowerfulPoly`, `P_4_3`, `Delta_4_3`, `IsPowerful`,
+   `IsPowerfulTriple`, `IsPurePower`, `chebT`, `chebU`, `rad`, `radPrimeToD`, `isLocalNonVpOne`, `localAdmissible` and `oddLocalDensity`.
+2. The 49 binder-bearing compared theorems have 48 full witness checks and one domain check.
+   Witnesses include the odd-degree `(7, 6)` example and `n = 130576328` for `outer_powerful_mod8_split`.
+   For `no_adjacent_pure_powers_of_catalan_elim` we check `n = 9` and omit `CatalanHypothesis`.
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 -/
@@ -32,7 +29,7 @@ namespace ErdosMollinWalsh.Sanity
 
 open ErdosMollinWalsh Polynomial
 
-/-! ## 1. Affirmative and Negative Definition Tests (100% of `Challenge.lean` Surface) -/
+/-! ## 1. 35 tests covering 13 of 14 public definitions in `Challenge.lean`, excluding `CatalanHypothesis` -/
 
 /-! ### `IsPowerfulPoly` -/
 
@@ -209,7 +206,7 @@ theorem oddLocalDensity_three : oddLocalDensity 3 = 1 / 3 := by
 theorem oddLocalDensity_three_ne_one : oddLocalDensity 3 ≠ 1 := by
   rw [oddLocalDensity_three]; norm_num
 
-/-! ## 2. Exact Kernel-Bound Non-Vacuity Witnesses (All 49 Binder-Bearing Compared Theorems) -/
+/-! ## 2. Witness and domain checks for 49 theorems, omitting the cited Catalan premise -/
 
 /-! ### Group A: Polynomial Wronskian Barrier -/
 

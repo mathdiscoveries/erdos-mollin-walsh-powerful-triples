@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Structural exclusions, polynomial Wronskian barriers, and power-of-two bounds for the Erdős–Mollin–Walsh conjecture"
-  description: "The Erdős–Mollin–Walsh Conjecture (#364) asserts no natural n >= 2 makes n - 1, n, n + 1 all powerful (positive integers m where p^2 | m for every prime p | m). This pure-kernel Lean 4 package formalizes 56 compared theorems (32 main, 24 supporting; 55 unconditional, 1 assuming CatalanHypothesis; standard axioms only): polynomial Wronskian barriers (general bound attained at (4, 3), odd-degree at (7, 6)), degree {1, 2, 3, 5} exclusions, k <= 3 AP bounds; canonical a^2 b^3 uniqueness, mod-8 outer-kernel split, adjacent-square and Catalan-conditional pure-power exclusions; a least triple center cannot be z^(2k) (k >= 2), and for powerful w (r >= 2 or 2 | w) a triple at 4^r w^2 descends to 2^r w; Chebyshev-Jacobi, cube-middle FLT(3), and 54-digit LTE divisor L forcing a >= L and 2^a > 10^(7.08 x 10^52) for any power-of-two triple center; Wing-1 T_{d'}(T_1) > 10^23 for admissible parameters (d > 250,000), n <= 10^6 and fourth-power z^4 <= 10^{12} exclusions, ABC exclusions, Hensel stabilization for k >= 2, and CRT density through P = 997. https://mathdiscoveries.org/results/erdos-mollin-walsh-powerful-triples"
+  description: "The Erdős–Mollin–Walsh Conjecture (#364) asserts no natural n >= 2 makes n - 1, n, n + 1 all powerful (positive integers m where p^2 | m for every prime p | m). This pure-kernel Lean 4 package formalizes 56 compared theorems (32 main, 24 supporting; 55 unconditional, 1 assuming CatalanHypothesis; standard axioms only): polynomial Wronskian barriers (general bound attained at (4, 3)), degree {1, 2, 3, 5} exclusions, k <= 3 AP bounds; canonical a^2 b^3 uniqueness, mod-8 outer-kernel split, adjacent-square and Catalan-conditional pure-power exclusions; a least triple center cannot be z^(2k) (k >= 2), and for powerful w (r >= 2 or 2 | w) a triple at 4^r w^2 descends to 2^r w; Chebyshev-Jacobi, cube-middle FLT(3), and 54-digit LTE divisor L forcing a >= L and 2^a > 10^(7.08 x 10^52) for any power-of-two triple center; Wing-1 T_{d'}(T_1) > 10^23 for admissible parameters (d > 250,000), n <= 10^6 and fourth-power z^4 <= 10^{12} exclusions, ABC exclusions, Hensel stabilization for k >= 2, and CRT density through P = 997. https://mathdiscoveries.org/results/erdos-mollin-walsh-powerful-triples"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -21,7 +21,7 @@ sources:
     id: "https://doi.org/10.5281/zenodo.24764631"
     type: paper
     location: "https://doi.org/10.5281/zenodo.24764631"
-    relationship: other
+    relationship: formalizes
     author_endorsement: participated
     note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/erdos-mollin-walsh-powerful-triples."
   - title: "Problems and results on number theoretic properties of consecutive integers and related questions"
@@ -52,8 +52,8 @@ sources:
       - "R. C. Mason"
     type: book
     location: "LMS Lecture Note Series 96, Cambridge Univ. Press (1984)"
-    relationship: background
-    note: "Mason-Stothers polynomial ABC theorem background."
+    relationship: independently-proves
+    note: "Mason-Stothers polynomial ABC theorem; polynomial constant-shift impossibility (a consequence of Stothers-Mason) is independently proved in no_two_powerful_constant_shifts."
   - title: "A note on powerful numbers, quadratic fields and the Pellian"
     authors:
       - "R. A. Mollin"
@@ -108,8 +108,8 @@ sources:
     id: "https://doi.org/10.5281/zenodo.23271948"
     type: paper
     location: "Zenodo 10.5281/zenodo.23271948 (Oct. 2026)"
-    relationship: background
-    note: "Preprint on triples of consecutive powerful numbers, Pell addresses, height inequalities, and witnesses; primary text verified and credited in the companion paper."
+    relationship: adapts
+    note: "Preprint on triples of consecutive powerful numbers, Pell addresses, height inequalities, and witnesses; primary text verified and credited in the companion paper. C37 extends the range of exponents excluded for power-of-two centers in Sayim’s Proposition I.6.7. C39 and C40 adapt Sayim’s Pell-address method for the Wing-1 bounds. C24 uses a separate descent at a least center and complements the Pell-index restriction in Theorem I.5.4."
   - title: "Powerful numbers"
     authors:
       - "S. W. Golomb"
@@ -216,7 +216,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "Lean 4 + Mathlib formalization of 56 compared theorems, comprising 32 main and 24 supporting (56/56 compared in Challenge.lean/comparator.json), with 172 public theorems and lemmas explicitly listed in Verify.lean (9 .lean files, 6,421 lines, zero sorry in the proof implementation excluding the 56 specification placeholders in Challenge.lean, zero native_decide, standard axioms only). 55 compared theorems are unconditional and 1 (no_adjacent_pure_powers_of_catalan_elim) takes CatalanHypothesis (Mihăilescu 2004) explicitly; general Erdős #364 remains open."
+  scope: "Lean 4 + Mathlib formalization of 56 compared theorems, comprising 32 main and 24 supporting (56/56 compared in Challenge.lean/comparator.json), with 172 public theorems and lemmas explicitly listed in Verify.lean (9 .lean files, 6,406 lines, zero sorry in the proof implementation excluding the 56 specification placeholders in Challenge.lean, zero native_decide, standard axioms only). Of these, 55 are unconditional and 1 (no_adjacent_pure_powers_of_catalan_elim) takes CatalanHypothesis (Mihăilescu 2004) explicitly; general Erdős #364 remains open. ErdosMollinWalsh/Verify.lean lists the axioms of 172 declarations; 84 theorems in ErdosMollinWalsh/Sanity.lean are tests outside that list."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -226,14 +226,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud and local compute"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical checking was performed by the Lean 4 kernel and local Comparator checks (Palomar submission-pipeline checking is pending submission)."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 fidelity:
   divergences: "Of the 56 compared theorems (32 main, 24 supporting), 55 are proved unconditionally in pure-kernel Lean 4 and 1 (no_adjacent_pure_powers_of_catalan_elim) takes CatalanHypothesis (Mihăilescu 2004) as an explicit Prop hypothesis. Positive-solution generation from the fundamental Pell solution (Sentance 1981; Mollin & Walsh 1986) is cited separately outside the compared package: the compared theorems take their Pell/Chebyshev parameters explicitly, and the package does not compare a proof of fundamental-solution generation or its identification with the chebT and chebU recurrences. Bundled external zero-float Python computations certified in the companion archive at https://mathdiscoveries.org/results/erdos-mollin-walsh-powerful-triples (D_max = 250,000 CF Pell scan covering 25,334 squarefree kernels d = 7 mod 8, 10^{11} two-wing sieve checking 102,944 survivors, 18-kernel multi-witness ladders, and 17-prime 54-digit LTE cross-check) sit outside this Lean kernel package and cannot be independently confirmed from this Lean snapshot alone."
 
@@ -241,7 +241,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Checked locally via ErdosMollinWalsh/Verify.lean (172 public theorems and lemmas explicitly listed in Verify.lean) and ErdosMollinWalsh/Sanity.lean (84 public theorems: 49 hypothesis-satisfiability checks plus 35 definition tests covering 13 of the 14 Challenge.lean public definitions; zero sorry in the proof implementation excluding the 56 specification placeholders in Challenge.lean, zero native_decide, standard axioms only). Local mechanical statement comparison matched all 56/56 theorems; no Palomar registry submission has been made yet (mechanical checking and editorial review in the Palomar submission pipeline are pending submission). An automated statement-fidelity assessment mapped the 56 formal Lean theorem statements against their informal mathematical statements; the pinned ErdosMollinWalsh/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability check references, domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
+  notes: "Checked locally via ErdosMollinWalsh/Verify.lean (172 public theorems and lemmas explicitly listed in Verify.lean) and ErdosMollinWalsh/Sanity.lean (84 public theorems: 49 witness or domain checks (one omitting CatalanHypothesis) plus 35 definition tests covering 13 of the 14 Challenge.lean public definitions; zero sorry in the proof implementation excluding the 56 specification placeholders in Challenge.lean, zero native_decide, standard axioms only). Local mechanical statement comparison matched all 56/56 theorems; no Palomar registry submission has been made yet (mechanical checking and editorial review in the Palomar submission pipeline are pending submission). An automated statement-fidelity assessment mapped the 56 formal Lean theorem statements against their informal mathematical statements; the pinned ErdosMollinWalsh/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability check references, domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "ErdosMollinWalsh"

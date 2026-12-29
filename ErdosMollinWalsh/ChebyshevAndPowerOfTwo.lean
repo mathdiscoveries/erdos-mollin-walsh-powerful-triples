@@ -10,7 +10,7 @@ public import Mathlib.NumberTheory.FLT.Three
 public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
 public import Mathlib.RingTheory.Polynomial.Chebyshev
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # Chebyshev–Jacobi Obstruction, Cube-Middle `FLT(3)` Elimination, & 54-Digit `n = 2^a` LTE Cascade
@@ -23,8 +23,8 @@ Generated and checked by AI systems. No human mathematician has yet refereed the
    - Computable structural recurrences `chebT : ℕ → ℤ → ℤ` and `chebU : ℕ → ℤ → ℤ` bridged to
      `Polynomial.Chebyshev.T` and `Polynomial.Chebyshev.U` (`chebT_eq_eval_T`, `chebU_eq_eval_U`).
    - Composition `chebT (m * n) x = chebT m (chebT n x)`, cosine-sum identity
-     `2 * chebT m x * chebT k x = chebT (m + k) x + chebT (m - k) x`, odd divisibility
-     `x ∣ chebT k x`, growth lower bound `x * (2 * x - 1) ^ (k - 1) ≤ chebT k x`, and Pell
+     for `k ≤ m`, `2 * chebT m x * chebT k x = chebT (m + k) x + chebT (m - k) x`, odd divisibility
+     `x ∣ chebT k x`, growth bound `x * (2 * x - 1) ^ (k - 1) ≤ chebT k x` for `x ≥ 2` and `k ≥ 1`, and Pell
      invariance `x ^ 2 - d * y ^ 2 = 1 → (chebT k x) ^ 2 - d * (y * chebU k x) ^ 2 = 1`.
 2. **Chebyshev–Jacobi Obstruction (`chebyshev_jacobi_modulus`, `chebyshev_jacobi_not_sq_or_two_sq`)**:
    - Unconditional Quadratic Reciprocity proof: whenever `4 ≤ x`, `(4 : ℤ) ∣ x`, `Odd k`, `1 < k`,
@@ -33,7 +33,7 @@ Generated and checked by AI systems. No human mathematician has yet refereed the
      ruling out `chebT k x = X ^ 2` and `chebT k x = 2 * Z ^ 2` for all `X, Z : ℤ`.
 3. **Cube-Middle `FLT(3)` Elimination (`cube_middle_reduces_to_flt3`, `no_cube_middle_div_three`,
    `cube_middle_div3_impossible`)**:
-   - Exact algebraic reduction from `x ^ 3 = t_j * (4 * t_j ^ 2 - 3)` (`4 ∣ t_j`, `3 ∣ t_j`) to
+   - Exact algebraic reduction from `x ^ 3 = t_j * (4 * t_j ^ 2 - 3)` (`x ≥ 2`, `t_j ≥ 4`, `4 ∣ t_j`, `3 ∣ t_j`) to
      `(t - 1) ^ 3 + (B ^ 2) ^ 3 = t ^ 3` (`12 ≤ t`, `1 ≤ B`), combined unconditionally with
      Mathlib's `fermatLastTheoremThree`.
 4. **Power-of-Two LTE Cascade (`power_of_two_even_descent`, `lte_powerful_step`,
@@ -204,7 +204,7 @@ theorem chebT_mono_step {x : ℤ} (hx : 1 ≤ x) (k : ℕ) :
     have hpos : 0 ≤ chebT (n + 1) x := by linarith
     nlinarith
 
-/-- **Lemma 2.1(2) (Zero-Float Chebyshev Growth Bound)**:
+/-- **Lemma 32 (Zero-Float Chebyshev Growth Bound)**:
 For all integers `x ≥ 2` and `k ≥ 1`, `x * (2 * x - 1) ^ (k - 1) ≤ chebT k x`. -/
 theorem chebT_growth_lower_bound {x : ℤ} (hx : 2 ≤ x) {k : ℕ} (hk : 1 ≤ k) :
     x * (2 * x - 1) ^ (k - 1) ≤ chebT k x := by
@@ -232,7 +232,7 @@ theorem chebT_growth_lower_bound {x : ℤ} (hx : 2 ≤ x) {k : ℕ} (hk : 1 ≤ 
             linarith
       _ = chebT (1 + (n + 1)) x := hrec.symm
 
-/-! ## 2. Theorem 1.3(1): Chebyshev–Jacobi Obstruction for `p ≡ 3, 5 (mod 8)` -/
+/-! ## 2. Theorem 33: Chebyshev–Jacobi Obstruction for `p ≡ 3, 5 (mod 8)` -/
 
 /-- Positive 2-adic factorization helper: every `z ≥ 1` writes as `2 ^ e * v` with `Odd v`. -/
 theorem exists_two_pow_mul_odd_pos {z : ℕ} (hz : 1 ≤ z) :
@@ -257,7 +257,7 @@ theorem exists_two_pow_mul_odd_pos {z : ℕ} (hz : 1 ≤ z) :
     omega
   exact ⟨e, v, hv_odd, hv_pos, hz_eq⟩
 
-/-- **Theorem 1.3(1a) (`chebyshev_jacobi_modulus`)**:
+/-- **Theorem 33 (`chebyshev_jacobi_modulus`)**:
 Whenever `4 ≤ x`, `(4 : ℤ) ∣ x`, `Odd k`, `1 < k`, and `p ∣ k` for a prime `p` with
 `p % 8 = 3 ∨ p % 8 = 5`, there exists an explicit odd integer modulus `M : ℕ` with `1 < M`,
 `M % 8 = 7`, and `(M : ℤ) ∣ chebT k x + chebT (k / p) x` such that
@@ -376,8 +376,8 @@ theorem chebyshev_jacobi_modulus {x : ℤ} {k p : ℕ}
     norm_num
   exact ⟨M, hM_odd, hM_gt1, hM8, hM_dvd_sum, hJ_Tk, hJ_2Tk⟩
 
-/-- **Theorem 1.3(1b) (`chebyshev_jacobi_not_sq_or_two_sq`)**:
-Under the hypotheses of Theorem 1.3(1), `chebT k x` is NEVER an integer square `X ^ 2` and NEVER
+/-- **Corollary 34 (`chebyshev_jacobi_not_sq_or_two_sq`)**:
+Under the hypotheses of Theorem 33, `chebT k x` is NEVER an integer square `X ^ 2` and NEVER
 twice an integer square `2 * Z ^ 2` (nor `4 * Z ^ 4`). -/
 theorem chebyshev_jacobi_not_sq_or_two_sq {x : ℤ} {k p : ℕ}
     (hx4 : 4 ≤ x) (h4x : (4 : ℤ) ∣ x) (hk_odd : Odd k) (hk1 : 1 < k)
@@ -394,7 +394,7 @@ theorem chebyshev_jacobi_not_sq_or_two_sq {x : ℤ} {k p : ℕ}
     have h2Z : 2 * chebT k x = (2 * Z) ^ 2 := by rw [hZ]; ring
     rw [h2Z, sq, Int.cast_mul]
 
-/-! ## 3. Theorem 1.3(2): Cube-Middle `3 ∣ k, 3 ∣ T_{k/3}` Elimination via `fermatLastTheoremThree` -/
+/-! ## 3. Lemma 35: Cube-Middle `3 ∣ k, 3 ∣ T_{k/3}` Elimination via `fermatLastTheoremThree` -/
 
 /-- Coprime positive integers whose product is an `r`-th power (`1 ≤ r`) are individually `r`-th
 powers. -/
@@ -471,8 +471,8 @@ theorem coprime_mul_eq_pow {r m n x : ℕ} (hr : 1 ≤ r) (hm : 1 ≤ m) (hn : 1
         hb⟩
       rw [hm_eq, hm'_a, mul_pow, ← pow_mul, mul_comm r k]
 
-/-- First reduction step of Theorem 1.3(2): `x ^ 3 = t_j * (4 * t_j ^ 2 - 3)` with `4 ∣ t_j` and
-`3 ∣ t_j` forces `w ^ 3 + 1 = 108 * u ^ 6` for positive integers `u ≥ 2` (`2 ∣ u`) and `w ≥ 1`. -/
+/-- In Lemma 35, `x ^ 3 = t_j * (4 * t_j ^ 2 - 3)` with `x ≥ 2`, `t_j ≥ 4`, `4 ∣ t_j` and
+`3 ∣ t_j` forces `w ^ 3 + 1 = 108 * u ^ 6` for some `u ≥ 2` and `w ≥ 1`. -/
 theorem cube_middle_step1_w3 {x t_j : ℕ}
     (_hx : 2 ≤ x) (htj : 4 ≤ t_j) (h4 : 4 ∣ t_j) (h3 : 3 ∣ t_j)
     (heq : x ^ 3 = t_j * (4 * t_j ^ 2 - 3)) :
@@ -543,7 +543,7 @@ theorem cube_middle_step1_w3 {x t_j : ℕ}
   have hv2_ge1 : 1 ≤ 108 * v ^ 2 := by nlinarith
   omega
 
-/-- **Theorem 1.3(2a) (`cube_middle_reduces_to_flt3`)**:
+/-- **Lemma 35 (`cube_middle_reduces_to_flt3`)**:
 If `x ≥ 2`, `t_j ≥ 4`, `4 ∣ t_j`, `3 ∣ t_j`, and `x ^ 3 = t_j * (4 * t_j ^ 2 - 3)`, then there
 exist integers `t ≥ 12` and `B ≥ 1` such that `(t - 1) ^ 3 + (B ^ 2) ^ 3 = t ^ 3`. -/
 theorem cube_middle_reduces_to_flt3 {x t_j : ℕ}
@@ -640,7 +640,7 @@ theorem cube_middle_reduces_to_flt3 {x t_j : ℕ}
   have hB23 : (B ^ 2) ^ 3 = B ^ 6 := by ring
   rw [hB23, ← hB6, hflt_id]
 
-/-- **Theorem 1.3(2b) (`no_cube_middle_div_three` — 100% Unconditional via `fermatLastTheoremThree`)**:
+/-- **Lemma 35 (`no_cube_middle_div_three` — 100% Unconditional via `fermatLastTheoremThree`)**:
 No integers `x ≥ 2` and `t_j ≥ 4` with `4 ∣ t_j` and `3 ∣ t_j` satisfy
 `(x : ℤ) ^ 3 = chebT 3 t_j = t_j * (4 * t_j ^ 2 - 3)`. -/
 theorem no_cube_middle_div_three {x t_j : ℤ}
@@ -663,7 +663,7 @@ theorem no_cube_middle_div_three {x t_j : ℤ}
     cube_middle_reduces_to_flt3 hxn2 htn4 h4n h3n heq_nat
   exact fermatLastTheoremThree (t - 1) (B ^ 2) t (by omega) (by positivity) (by omega) hflt
 
-/-- Pell-Chebyshev formulation of Theorem 1.3(2): for any `j ≥ 1`, `d_1 ≥ 4` (`4 ∣ d_1`), and
+/-- Pell-Chebyshev formulation of Theorem 36: for any odd `j ≥ 1`, `d_1 ≥ 4` (`4 ∣ d_1`), and
 `x ≥ 2`, if `(3 : ℤ) ∣ chebT j d_1`, then `(x : ℤ) ^ 3 ≠ chebT (3 * j) d_1`. -/
 theorem cube_middle_div3_impossible {x d_1 : ℤ} {j : ℕ}
     (hx : 2 ≤ x) (hd1 : 4 ≤ d_1) (h4 : (4 : ℤ) ∣ d_1)
@@ -678,7 +678,7 @@ theorem cube_middle_div3_impossible {x d_1 : ℤ} {j : ℕ}
   rw [chebT_mul, chebT_three]
   exact no_cube_middle_div_three hx ht_ge4 h4t h3
 
-/-! ## 4. Theorem 1.4(2): Even-Exponent Descent & 54-Digit LTE Cascade on `n = 2 ^ a` -/
+/-! ## 4. Theorems 39 and 40: Even-Exponent Descent & 54-Digit LTE Cascade on `n = 2 ^ a` -/
 
 /-- One-step even-exponent descent on `n = 2 ^ (2 * c)`: rules out `c = 1` (`2 ^ 2 - 1 = 3` is not
 powerful) and descends to `IsPowerfulTriple (2 ^ c)`. -/
@@ -927,7 +927,7 @@ def oddNoDivAux : ℕ → ℕ → ℕ → Bool
   | 0, _, _ => true
   | steps + 1, cur, q => ((q ≤ cur) || (q % cur != 0)) && oddNoDivAux steps (cur + 2) q
 
-/-- Soundness of `oddNoDivAux`: every odd `f < q` in `[cur, cur + 2 * steps)` does not divide `q`. -/
+/-- If `oddNoDivAux` returns true and `cur` is odd, no odd `f < q` in `[cur, cur + 2 * steps)` divides `q`. -/
 theorem oddNoDivAux_sound : ∀ (steps cur q f : ℕ),
     oddNoDivAux steps cur q = true → Odd cur → Odd f → cur ≤ f → f < cur + 2 * steps → f < q →
     ¬ f ∣ q
@@ -957,7 +957,7 @@ def oddNoDiv2D : ℕ → ℕ → ℕ → Bool
   | 0, _, _ => true
   | blocks + 1, cur, q => oddNoDivAux 32 cur q && oddNoDiv2D blocks (cur + 64) q
 
-/-- Soundness of `oddNoDiv2D`: every odd `f < q` in `[cur, cur + 64 * blocks)` does not divide `q`. -/
+/-- If `oddNoDiv2D` returns true and `cur` is odd, no odd `f < q` in `[cur, cur + 64 * blocks)` divides `q`. -/
 theorem oddNoDiv2D_sound : ∀ (blocks cur q f : ℕ),
     oddNoDiv2D blocks cur q = true → Odd cur → Odd f → cur ≤ f → f < cur + 64 * blocks → f < q →
     ¬ f ∣ q
@@ -1128,7 +1128,7 @@ def base2CascadeSteps : List (ℕ × Bool × ℕ × ℕ) :=
   , (431, false, 863, 1)
   , (431, false, 3449, 1) ]
 
-/-- Ordered list of all 17 forced prime divisors of `a` in `IsPowerfulTriple (2 ^ a)`. -/
+/-- Ordered list of the 17 prime divisors of `a` forced here by `IsPowerfulTriple (2 ^ a)`. -/
 def base2ForcedPrimes : List ℕ :=
   [3, 7, 43, 127, 337, 431, 863, 1033, 2287, 3049, 3449, 5419, 9719, 15241, 18199, 21569, 2099863]
 
@@ -1148,7 +1148,7 @@ theorem base2ForcedDivisor_eq_prod :
       base2ForcedPrimes.prod = base2ForcedDivisor := by
   decide
 
-/-- **Theorem 1.4(2a) (`power_of_two_forced_54_digit_divisor` — 100% Unconditional)**:
+/-- **Theorem 39 (`power_of_two_forced_54_digit_divisor` — 100% Unconditional)**:
 If `(2 ^ a - 1, 2 ^ a, 2 ^ a + 1)` is a powerful triple, then
 `236292118378493202900985395194819406113736590850368283 ∣ a`. -/
 theorem power_of_two_forced_54_digit_divisor {a : ℕ} (ht : IsPowerfulTriple (2 ^ a)) :
@@ -1159,7 +1159,7 @@ theorem power_of_two_forced_54_digit_divisor {a : ℕ} (ht : IsPowerfulTriple (2
   rw [base2ForcedDivisor_eq_prod.1] at hdvd_u
   exact hdvd_u.trans ⟨2 ^ s, by rw [ha_eq, mul_comm]⟩
 
-/-- **Theorem 1.4(2b) (`power_of_two_middle_gt_10_pow_7e52` — 100% Unconditional)**:
+/-- **Theorem 40 (`power_of_two_middle_gt_10_pow_7e52` — 100% Unconditional)**:
 Every power-of-2 powerful triple `(2 ^ a - 1, 2 ^ a, 2 ^ a + 1)` satisfies both
 `236292118378493202900985395194819406113736590850368283 ∣ a` and
 `10 ^ (3 * (236292118378493202900985395194819406113736590850368283 / 10)) < 2 ^ a`
