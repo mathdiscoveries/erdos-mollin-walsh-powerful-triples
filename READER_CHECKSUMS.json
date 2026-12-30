@@ -404,25 +404,25 @@
     },
     {
       "path": "ErdosMollinWalsh/receipt.json",
-      "source_sha256": "198db1fa40abb6c6b5cf219e59289fc4ad9663ba628bf94b364e5b7d8685ead6",
-      "source_lines": 5001,
-      "reader_sha256": "c3fb6e977eb12b93d9689e530ca3ead883340fa13716595ad08150246c6bd843",
-      "reader_lines": 4443,
+      "source_sha256": "ab356643bb73dfb16021414913af58ffac8a50506a3a8d7e7a9b9f5564f60662",
+      "source_lines": 5004,
+      "reader_sha256": "f95925dc5197d1fb705e6b3a70cfc0994f7c1fd2a200af9d15705e46db77ab28",
+      "reader_lines": 4444,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "README.md",
-      "source_sha256": "554b186fcfb6dc59f10a90958d56486a88a263642f4967892cbe33755b755661",
+      "source_sha256": "3cb9e4e14421078aa047183956f04d21a24a4b15927632756f89584cc0f3d536",
       "source_lines": 49,
-      "reader_sha256": "aecccea48fe26ceedc7892b9c7bddaef5ce2c786615e75167c612dd40dd5d6b9",
+      "reader_sha256": "4ab142d235c9d3dd0709548d6e1d42eb80760deeea7179be0ada663d984b24aa",
       "reader_lines": 51,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "12f12f158a659502a0eea44aea6e318b2be6ff67da92981af8f984efd7c25d7c",
+      "source_sha256": "108890c27542fa51b1b2d4a15df5cd41029ca0f18bc7938b23842ba784d6177d",
       "source_lines": 362,
-      "reader_sha256": "d6d280ce7c156910d3a1e6866055a632db77505b8c9073123e55ef902430937c",
+      "reader_sha256": "1ebd98937575d87cc5bf9df01ac5fd9229589baf46dab1efdb9893f485fe04af",
       "reader_lines": 360,
       "summary": "standalone reader metadata export; claim counts taken from the audit receipt"
     },
