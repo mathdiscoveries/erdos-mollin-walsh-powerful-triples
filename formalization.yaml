@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Structural exclusions, polynomial Wronskian barriers, and power-of-two bounds for the Erdős–Mollin–Walsh conjecture"
+  name: "Erdos-Mollin-Walsh (#364): Lower Bound for Hypothetical 2^a Center & Wronskian Barrier"
   description: "The Erdős–Mollin–Walsh Conjecture (#364) asserts no natural n >= 2 makes n - 1, n, n + 1 all powerful (positive integers m where p^2 | m for every prime p | m). This pure-kernel Lean 4 package formalizes 56 compared theorems (32 main, 24 supporting; 55 unconditional, 1 assuming CatalanHypothesis; standard axioms only): polynomial Wronskian barriers (general bound attained at (4, 3)), degree {1, 2, 3, 5} exclusions, k <= 3 AP bounds; canonical a^2 b^3 uniqueness, mod-8 outer-kernel split, adjacent-square and Catalan-conditional pure-power exclusions; a least triple center cannot be z^(2k) (k >= 2), and for powerful w (r >= 2 or 2 | w) a triple at 4^r w^2 descends to 2^r w; Chebyshev-Jacobi, cube-middle FLT(3), and 54-digit LTE divisor L forcing a >= L and 2^a > 10^(7.08 x 10^52) for any power-of-two triple center; Wing-1 T_{d'}(T_1) > 10^23 for admissible parameters (d > 250,000), n <= 10^6 and fourth-power z^4 <= 10^{12} exclusions, ABC exclusions, Hensel stabilization for k >= 2, and CRT density through P = 997. https://mathdiscoveries.org/results/erdos-mollin-walsh-powerful-triples"
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["11D41", "11D09", "11N32"]
 
 sources:
-  - title: "Structural exclusions, polynomial Wronskian barriers, and power-of-two bounds for the Erdős–Mollin–Walsh conjecture"
+  - title: "Erdos-Mollin-Walsh (#364): Lower Bound for Hypothetical 2^a Center & Wronskian Barrier"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.24764631"

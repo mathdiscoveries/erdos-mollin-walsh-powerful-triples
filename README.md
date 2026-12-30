@@ -1,4 +1,4 @@
-# Structural Exclusions, Polynomial Wronskian Barriers, and Power-of-Two Bounds for the Erdős–Mollin–Walsh Conjecture
+# Erdos-Mollin-Walsh (#364): Lower Bound for Hypothetical 2^a Center & Wronskian Barrier
 
 Lean 4 + Mathlib formalization packaged for the Palomar Registry (`ErdosMollinWalsh`: `9` `.lean` files, `6,406` lines; `56/56` compared theorems in `Challenge.lean`, comprising `32` main and `24` supporting; `172` public theorems and lemmas explicitly listed in `ErdosMollinWalsh/Verify.lean`; `84` public theorems in `ErdosMollinWalsh/Sanity.lean` = `49` witness or domain checks (one omitting `CatalanHypothesis`) + `35` definition tests covering `13` of the `14` `Challenge.lean` public definitions; zero `sorry` in the proof implementation excluding the 56 specification placeholders in `Challenge.lean`, zero `native_decide`, standard axioms `{propext, Classical.choice, Quot.sound}` only).
 
